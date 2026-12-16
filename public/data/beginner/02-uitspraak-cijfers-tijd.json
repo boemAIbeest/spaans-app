@@ -1,0 +1,1913 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-02",
+  "title": "Uitspraak, Cijfers & Tijd",
+  "description": "Je leest Spaanse woorden hardop, telt, vraagt hoe laat het is en spreekt een dag af.",
+  "grammarSummary": "**Uitspraak in het kort**\nSpaans spreek je bijna altijd uit zoals je het schrijft.\n- h: hoor je nooit (hola, hora)\n- j, en g voor e of i: harde g (jueves, gente)\n- ll: ongeveer als j (calle)\n- ñ: nj (año)\n- z, en c voor e of i: in Spanje als de Engelse th (diez, cinco)\n- qu: k (quince)\n- v en b klinken hetzelfde\n- rr, en r aan het begin: rollend (reloj)\n\n**Klemtoon**\nEindigt een woord op een klinker, n of s? Dan ligt de klemtoon op de voorlaatste lettergreep: seMAna. Anders op de laatste: reLOJ. Een accent wijst een uitzondering aan: MIÉRcoles.\n\n**Hoe laat is het?**\nAlleen bij één uur gebruik je es, daarna altijd son.\n- Es la una. (1 uur)\n- Son las dos y cuarto. (kwart over 2)\n- Son las dos y media. (half 3!)\n- Son las tres menos diez. (10 voor 3)\nHet Spaans telt het halve uur bij het vorige uur op. 'Las dos y media' is dus 2.30 uur.\n\n**Om hoe laat en op welke dag?**\nEen tijdstip krijgt a: a las ocho. Een dag krijgt el: el lunes = (op) maandag, los lunes = elke maandag.",
+  "words": [
+    {
+      "id": "beg-02-w-001",
+      "es": "uno",
+      "nl": "één",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "uno, dos, tres",
+      "exampleNl": "één, twee, drie",
+      "note": "Voor een mannelijk woord wordt het un, voor een vrouwelijk woord una: un café, una hora.",
+      "audio": "/audio/beginner/words/beg-02-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-w-002",
+      "es": "dos",
+      "nl": "twee",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "dos días",
+      "exampleNl": "twee dagen",
+      "note": "Kort uitspreken, met een scherpe s.",
+      "audio": "/audio/beginner/words/beg-02-w-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-w-003",
+      "es": "tres",
+      "nl": "drie",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "tres amigos",
+      "exampleNl": "drie vrienden",
+      "note": "Laat de r even tikken met je tong.",
+      "audio": "/audio/beginner/words/beg-02-w-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-w-004",
+      "es": "cuatro",
+      "nl": "vier",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "cuatro horas",
+      "exampleNl": "vier uur lang",
+      "note": "Denk aan 'kwart' of 'kwartet'.",
+      "audio": "/audio/beginner/words/beg-02-w-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-w-005",
+      "es": "cinco",
+      "nl": "vijf",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "cinco minutos",
+      "exampleNl": "vijf minuten",
+      "note": "De eerste c klinkt als th, de tweede als k.",
+      "audio": "/audio/beginner/words/beg-02-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-w-006",
+      "es": "seis",
+      "nl": "zes",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "seis meses",
+      "exampleNl": "zes maanden",
+      "note": "Klinkt als 'sees' met een i-klank erin. Verwar het niet met siete.",
+      "audio": "/audio/beginner/words/beg-02-w-006.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-w-007",
+      "es": "siete",
+      "nl": "zeven",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "siete días",
+      "exampleNl": "zeven dagen",
+      "note": "Uitspraak: 'sjè-te', met een duidelijke i-klank vooraan.",
+      "audio": "/audio/beginner/words/beg-02-w-007.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-w-008",
+      "es": "ocho",
+      "nl": "acht",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "ocho personas",
+      "exampleNl": "acht personen",
+      "note": "De ch klinkt als 'tsj'.",
+      "audio": "/audio/beginner/words/beg-02-w-008.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-w-009",
+      "es": "nueve",
+      "nl": "negen",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "nueve semanas",
+      "exampleNl": "negen weken",
+      "note": "Lijkt op nuevo (nieuw). Let op de laatste letter.",
+      "audio": "/audio/beginner/words/beg-02-w-009.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-w-010",
+      "es": "diez",
+      "nl": "tien",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "diez euros",
+      "exampleNl": "tien euro",
+      "note": "Na een getal staat euro in het meervoud: euros.",
+      "audio": "/audio/beginner/words/beg-02-w-010.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-w-011",
+      "es": "quince",
+      "nl": "vijftien",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "quince años",
+      "exampleNl": "vijftien jaar",
+      "note": "Qu klinkt als k: 'kien-the'.",
+      "audio": "/audio/beginner/words/beg-02-w-011.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-w-012",
+      "es": "veinte",
+      "nl": "twintig",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "veinte minutos",
+      "exampleNl": "twintig minuten",
+      "note": "21 schrijf je aan elkaar: veintiuno.",
+      "audio": "/audio/beginner/words/beg-02-w-012.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-w-013",
+      "es": "treinta",
+      "nl": "dertig",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "treinta días",
+      "exampleNl": "dertig dagen",
+      "note": "Vanaf 31 schrijf je drie woorden: treinta y uno.",
+      "audio": "/audio/beginner/words/beg-02-w-013.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-w-014",
+      "es": "cien",
+      "nl": "honderd",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "cien años",
+      "exampleNl": "honderd jaar",
+      "note": "Precies 100 is cien. Vanaf 101 wordt het ciento: ciento uno.",
+      "audio": "/audio/beginner/words/beg-02-w-014.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-w-015",
+      "es": "la hora",
+      "nl": "het uur",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una hora y media",
+      "exampleNl": "anderhalf uur",
+      "note": "De h hoor je niet: 'ora'. ¿Qué hora es? = hoe laat is het?",
+      "audio": "/audio/beginner/words/beg-02-w-015.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-w-016",
+      "es": "el minuto",
+      "nl": "de minuut",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "un minuto, por favor",
+      "exampleNl": "een minuutje, alstublieft",
+      "note": "In het Spaans mannelijk: el minuto.",
+      "audio": "/audio/beginner/words/beg-02-w-016.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-w-017",
+      "es": "el reloj",
+      "nl": "de klok / het horloge",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "un reloj nuevo",
+      "exampleNl": "een nieuw horloge",
+      "note": "Klemtoon achteraan: re-LOJ. De j is hier heel zacht.",
+      "audio": "/audio/beginner/words/beg-02-w-017.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-w-018",
+      "es": "el día",
+      "nl": "de dag",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "todo el día",
+      "exampleNl": "de hele dag",
+      "note": "Eindigt op -a, maar is mannelijk: el día, buenos días.",
+      "audio": "/audio/beginner/words/beg-02-w-018.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-w-019",
+      "es": "la semana",
+      "nl": "de week",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "esta semana",
+      "exampleNl": "deze week",
+      "note": "Het weekend heet 'el fin de semana': het einde van de week.",
+      "audio": "/audio/beginner/words/beg-02-w-019.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-w-020",
+      "es": "el mes",
+      "nl": "de maand",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "el mes de mayo",
+      "exampleNl": "de maand mei",
+      "note": "Meervoud: los meses.",
+      "audio": "/audio/beginner/words/beg-02-w-020.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-w-021",
+      "es": "el año",
+      "nl": "het jaar",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "este año",
+      "exampleNl": "dit jaar",
+      "note": "De ñ is echt belangrijk: 'ano' betekent 'anus'.",
+      "audio": "/audio/beginner/words/beg-02-w-021.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-w-022",
+      "es": "la mañana",
+      "nl": "de ochtend",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "por la mañana",
+      "exampleNl": "'s ochtends",
+      "note": "Zonder lidwoord betekent mañana 'morgen'.",
+      "audio": "/audio/beginner/words/beg-02-w-022.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-w-023",
+      "es": "la tarde",
+      "nl": "de middag",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "por la tarde",
+      "exampleNl": "'s middags",
+      "note": "Als bijwoord betekent tarde 'laat'.",
+      "audio": "/audio/beginner/words/beg-02-w-023.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-w-024",
+      "es": "la noche",
+      "nl": "de avond / de nacht",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "por la noche",
+      "exampleNl": "'s avonds",
+      "note": "Eén woord voor avond en nacht.",
+      "audio": "/audio/beginner/words/beg-02-w-024.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-w-025",
+      "es": "el lunes",
+      "nl": "(op) maandag",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "el lunes por la mañana",
+      "exampleNl": "maandagochtend",
+      "note": "Alle dagen zijn mannelijk en krijgen een kleine letter.",
+      "audio": "/audio/beginner/words/beg-02-w-025.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-w-026",
+      "es": "el miércoles",
+      "nl": "(op) woensdag",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "todos los miércoles",
+      "exampleNl": "elke woensdag",
+      "note": "Het accent geeft de klemtoon aan: MIÉR-co-les.",
+      "audio": "/audio/beginner/words/beg-02-w-026.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-w-027",
+      "es": "el jueves",
+      "nl": "(op) donderdag",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "este jueves",
+      "exampleNl": "deze donderdag",
+      "note": "De j klinkt als onze harde g: 'gwé-bes'.",
+      "audio": "/audio/beginner/words/beg-02-w-027.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-w-028",
+      "es": "el sábado",
+      "nl": "(op) zaterdag",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "el sábado por la noche",
+      "exampleNl": "zaterdagavond",
+      "note": "Denk aan 'sabbat'.",
+      "audio": "/audio/beginner/words/beg-02-w-028.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-w-029",
+      "es": "hoy",
+      "nl": "vandaag",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "Hoy es lunes.",
+      "exampleNl": "Vandaag is het maandag.",
+      "note": "Klinkt als 'oj', zonder h.",
+      "audio": "/audio/beginner/words/beg-02-w-029.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-w-030",
+      "es": "ahora",
+      "nl": "nu",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "ahora mismo",
+      "exampleNl": "nu meteen",
+      "note": "Bevat het woord hora: op dit uur.",
+      "audio": "/audio/beginner/words/beg-02-w-030.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-w-031",
+      "es": "ayer",
+      "nl": "gisteren",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "ayer por la tarde",
+      "exampleNl": "gistermiddag",
+      "note": "De y klinkt als onze j: 'a-JER'.",
+      "audio": "/audio/beginner/words/beg-02-w-031.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-w-032",
+      "es": "temprano",
+      "nl": "vroeg",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "muy temprano",
+      "exampleNl": "heel vroeg",
+      "note": "Het tegenovergestelde is tarde (laat).",
+      "audio": "/audio/beginner/words/beg-02-w-032.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-w-033",
+      "es": "la letra",
+      "nl": "de letter",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "la letra eñe",
+      "exampleNl": "de letter ñ",
+      "note": "Betekent ook 'songtekst' en 'handschrift'.",
+      "audio": "/audio/beginner/words/beg-02-w-033.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-w-034",
+      "es": "pronunciar",
+      "nl": "uitspreken",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "pronunciar bien",
+      "exampleNl": "goed uitspreken",
+      "note": "Regelmatig werkwoord op -ar: pronuncio, pronuncias.",
+      "audio": "/audio/beginner/words/beg-02-w-034.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-w-035",
+      "es": "escribir",
+      "nl": "schrijven",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "escribir un mensaje",
+      "exampleNl": "een bericht schrijven",
+      "note": "Regelmatig werkwoord op -ir: escribo, escribes.",
+      "audio": "/audio/beginner/words/beg-02-w-035.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-w-036",
+      "es": "empezar",
+      "nl": "beginnen",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "La clase empieza.",
+      "exampleNl": "De les begint.",
+      "note": "De e wordt ie als de klemtoon erop valt: empiezo, empieza.",
+      "audio": "/audio/beginner/words/beg-02-w-036.mp3",
+      "voiceId": "es-m-diego"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-02-c-001",
+      "linkedWordId": "beg-02-w-015",
+      "category": "zinnetje",
+      "frontEs": "¿Qué hora es?",
+      "backNl": "Hoe laat is het?",
+      "hint": "Je hebt geen horloge om.",
+      "explanation": "Letterlijk: welk uur is het? In Spanje stel je de vraag in het enkelvoud.",
+      "audio": "/audio/beginner/cards/beg-02-c-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-c-002",
+      "linkedWordId": "beg-02-w-015",
+      "category": "zinnetje",
+      "frontEs": "Es la una.",
+      "backNl": "Het is één uur.",
+      "hint": "Een kloktijd met een bijzondere werkwoordsvorm.",
+      "explanation": "Alleen bij één uur gebruik je es. Vanaf twee uur is het son las.",
+      "audio": "/audio/beginner/cards/beg-02-c-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-c-003",
+      "linkedWordId": "beg-02-w-005",
+      "category": "zinnetje",
+      "frontEs": "Son las cinco.",
+      "backNl": "Het is vijf uur.",
+      "hint": "Een heel uur op de klok.",
+      "explanation": "Las slaat op het weggelaten woord horas: (las) cinco horas.",
+      "audio": "/audio/beginner/cards/beg-02-c-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-c-004",
+      "linkedWordId": "beg-02-w-002",
+      "category": "zinnetje",
+      "frontEs": "Son las dos y media.",
+      "backNl": "Het is half drie.",
+      "hint": "Pas op: wij tellen het halve uur anders.",
+      "explanation": "Letterlijk: het zijn de twee en een half. Dus 2.30 uur.",
+      "audio": "/audio/beginner/cards/beg-02-c-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-c-005",
+      "linkedWordId": "beg-02-w-003",
+      "category": "zinnetje",
+      "frontEs": "Son las tres y cuarto.",
+      "backNl": "Het is kwart over drie.",
+      "hint": "Vijftien minuten na het hele uur.",
+      "explanation": "Met y tel je minuten bij het uur op.",
+      "audio": "/audio/beginner/cards/beg-02-c-005.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-c-006",
+      "linkedWordId": "beg-02-w-008",
+      "category": "zinnetje",
+      "frontEs": "Son las ocho menos cuarto.",
+      "backNl": "Het is kwart voor acht.",
+      "hint": "Vijftien minuten vóór het hele uur.",
+      "explanation": "Met menos (min) trek je minuten van het uur af.",
+      "audio": "/audio/beginner/cards/beg-02-c-006.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-c-007",
+      "linkedWordId": "beg-02-w-036",
+      "category": "zinnetje",
+      "frontEs": "¿A qué hora empieza?",
+      "backNl": "Hoe laat begint het?",
+      "hint": "Handig voor een film of een les.",
+      "explanation": "Voor een tijdstip staat a. Het antwoord begint ook met a: A las nueve.",
+      "audio": "/audio/beginner/cards/beg-02-c-007.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-c-008",
+      "linkedWordId": "beg-02-w-022",
+      "category": "zinnetje",
+      "frontEs": "A las nueve de la mañana.",
+      "backNl": "Om negen uur 's ochtends.",
+      "hint": "Antwoord op een vraag over een tijdstip.",
+      "explanation": "Met een precieze tijd gebruik je de la mañana. Zonder tijd zeg je por la mañana.",
+      "audio": "/audio/beginner/cards/beg-02-c-008.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-c-009",
+      "linkedWordId": "beg-02-w-018",
+      "category": "zinnetje",
+      "frontEs": "¿Qué día es hoy?",
+      "backNl": "Welke dag is het vandaag?",
+      "hint": "Je weet niet meer hoe ver de week is.",
+      "explanation": "Het antwoord heeft geen lidwoord: Hoy es martes.",
+      "audio": "/audio/beginner/cards/beg-02-c-009.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-c-010",
+      "linkedWordId": "beg-02-w-028",
+      "category": "zinnetje",
+      "frontEs": "Nos vemos el sábado.",
+      "backNl": "We zien elkaar zaterdag.",
+      "hint": "Je spreekt iets af.",
+      "explanation": "El voor een dag betekent 'op'. Het Spaans gebruikt hier geen voorzetsel.",
+      "audio": "/audio/beginner/cards/beg-02-c-010.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-c-011",
+      "linkedWordId": "beg-02-w-025",
+      "category": "zinnetje",
+      "frontEs": "Trabajo los lunes.",
+      "backNl": "Ik werk op maandag (elke week).",
+      "hint": "Let op enkelvoud of meervoud van het lidwoord.",
+      "explanation": "El lunes is één bepaalde maandag, los lunes is elke maandag.",
+      "audio": "/audio/beginner/cards/beg-02-c-011.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-c-012",
+      "linkedWordId": "beg-02-w-035",
+      "category": "zinnetje",
+      "frontEs": "¿Cómo se escribe?",
+      "backNl": "Hoe schrijf je dat?",
+      "hint": "Je wilt de spelling weten.",
+      "explanation": "Letterlijk: hoe schrijft het zich?",
+      "audio": "/audio/beginner/cards/beg-02-c-012.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-c-013",
+      "linkedWordId": "beg-02-w-034",
+      "category": "zinnetje",
+      "frontEs": "¿Cómo se pronuncia?",
+      "backNl": "Hoe spreek je dat uit?",
+      "hint": "Je ziet een woord, maar weet niet hoe het klinkt.",
+      "explanation": "Zelfde bouw als ¿Cómo se dice? (hoe zeg je dat?).",
+      "audio": "/audio/beginner/cards/beg-02-c-013.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-c-014",
+      "linkedWordId": "beg-02-w-013",
+      "category": "zinnetje",
+      "frontEs": "Tengo treinta años.",
+      "backNl": "Ik ben dertig jaar.",
+      "hint": "Gaat over leeftijd.",
+      "explanation": "Het Spaans 'heeft' jaren: tener in plaats van ser.",
+      "audio": "/audio/beginner/cards/beg-02-c-014.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-c-015",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Mi número de teléfono es...",
+      "backNl": "Mijn telefoonnummer is...",
+      "hint": "Iemand wil je bellen.",
+      "explanation": "Spanjaarden lezen een nummer vaak in groepjes van twee of drie cijfers voor.",
+      "audio": "/audio/beginner/cards/beg-02-c-015.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-c-016",
+      "linkedWordId": "beg-02-w-006",
+      "category": "woordenschat",
+      "frontEs": "dieciséis",
+      "backNl": "zestien",
+      "hint": "Een getal tussen vijftien en twintig.",
+      "explanation": "Samengetrokken uit diez y seis. Zo werken ook diecisiete, dieciocho en diecinueve.",
+      "audio": "/audio/beginner/cards/beg-02-c-016.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-c-017",
+      "linkedWordId": "beg-02-w-012",
+      "category": "woordenschat",
+      "frontEs": "veintiuno",
+      "backNl": "eenentwintig",
+      "hint": "Een getal dat je in het Spaans aan elkaar schrijft.",
+      "explanation": "Het Spaans noemt eerst het tiental en dan de eenheid, omgekeerd aan het Nederlands.",
+      "audio": "/audio/beginner/cards/beg-02-c-017.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-c-018",
+      "linkedWordId": "beg-02-w-005",
+      "category": "woordenschat",
+      "frontEs": "cuarenta y cinco",
+      "backNl": "vijfenveertig",
+      "hint": "Een getal onder de vijftig, in drie woorden.",
+      "explanation": "Vanaf 31 schrijf je tiental + y + eenheid los: cuarenta y cinco.",
+      "audio": "/audio/beginner/cards/beg-02-c-018.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-c-019",
+      "linkedWordId": "beg-02-w-019",
+      "category": "woordenschat",
+      "frontEs": "el fin de semana",
+      "backNl": "het weekend",
+      "hint": "De meeste mensen zijn dan vrij.",
+      "explanation": "Letterlijk: het einde van de week.",
+      "audio": "/audio/beginner/cards/beg-02-c-019.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-c-020",
+      "linkedWordId": null,
+      "category": "woordenschat",
+      "frontEs": "el martes",
+      "backNl": "(op) dinsdag",
+      "hint": "De tweede dag van de week.",
+      "explanation": "Genoemd naar Mars, net als het Franse mardi.",
+      "audio": "/audio/beginner/cards/beg-02-c-020.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-c-021",
+      "linkedWordId": null,
+      "category": "woordenschat",
+      "frontEs": "el viernes",
+      "backNl": "(op) vrijdag",
+      "hint": "De laatste werkdag.",
+      "explanation": "De dag van Venus. De v klinkt als een b.",
+      "audio": "/audio/beginner/cards/beg-02-c-021.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-02-c-022",
+      "linkedWordId": null,
+      "category": "woordenschat",
+      "frontEs": "el domingo",
+      "backNl": "(op) zondag",
+      "hint": "De rustdag.",
+      "explanation": "Komt van het Latijnse woord voor 'de dag van de Heer'.",
+      "audio": "/audio/beginner/cards/beg-02-c-022.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-02-c-023",
+      "linkedWordId": "beg-02-w-036",
+      "category": "werkwoordsvorm",
+      "frontEs": "empieza",
+      "backNl": "het begint",
+      "hint": "Een werkwoord waarvan de klinker verandert.",
+      "explanation": "Empezar: de e wordt ie in empiezo, empiezas, empieza, empiezan.",
+      "audio": "/audio/beginner/cards/beg-02-c-023.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-02-c-024",
+      "linkedWordId": "beg-02-w-035",
+      "category": "werkwoordsvorm",
+      "frontEs": "yo escribo",
+      "backNl": "ik schrijf",
+      "hint": "Een regelmatig werkwoord op -ir.",
+      "explanation": "Escribo, escribes, escribe, escribimos, escribís, escriben.",
+      "audio": "/audio/beginner/cards/beg-02-c-024.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-02-c-025",
+      "linkedWordId": "beg-02-w-015",
+      "category": "werkwoordsvorm",
+      "frontEs": "son las...",
+      "backNl": "het is ... uur (vanaf twee uur)",
+      "hint": "Een vorm van ser die je bij de klok gebruikt.",
+      "explanation": "Letterlijk 'zijn de ...'. Voor één uur zeg je es la una.",
+      "audio": "/audio/beginner/cards/beg-02-c-025.mp3",
+      "voiceId": "es-f-sofia"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-02-s-001",
+      "es": "Perdón, ¿qué hora es?",
+      "nl": "Pardon, hoe laat is het?",
+      "literalNl": "Pardon, welk uur is?",
+      "wordBreakdown": [
+        {
+          "es": "Perdón",
+          "nl": "pardon"
+        },
+        {
+          "es": "¿qué hora",
+          "nl": "hoe laat (letterlijk: welk uur)"
+        },
+        {
+          "es": "es?",
+          "nl": "is het"
+        }
+      ],
+      "grammarTip": "Het Spaans heeft geen los woord voor 'het' in deze zin. Es is genoeg.",
+      "linkedWordIds": [
+        "beg-02-w-015"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-02-s-001.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-02-s-001__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Vraag een voorbijganger hoe laat het is.",
+      "acceptedAlternatives": [
+        "Perdone, ¿qué hora es?",
+        "Disculpe, ¿qué hora es?",
+        "Perdón, ¿tiene hora?"
+      ]
+    },
+    {
+      "id": "beg-02-s-002",
+      "es": "Son las diez y cuarto de la mañana.",
+      "nl": "Het is kwart over tien 's ochtends.",
+      "literalNl": "Zijn de tien en kwart van de ochtend.",
+      "wordBreakdown": [
+        {
+          "es": "Son",
+          "nl": "het is (letterlijk: zijn)"
+        },
+        {
+          "es": "las diez",
+          "nl": "tien uur"
+        },
+        {
+          "es": "y cuarto",
+          "nl": "kwart over (letterlijk: en kwart)"
+        },
+        {
+          "es": "de la mañana",
+          "nl": "'s ochtends"
+        }
+      ],
+      "grammarTip": "Vanaf twee uur gebruik je son las. Bij een precieze tijd zeg je de la mañana, niet por la mañana.",
+      "linkedWordIds": [
+        "beg-02-w-010",
+        "beg-02-w-022"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-02-s-002.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-02-s-002__es-m-diego.mp3"
+      },
+      "productionPrompt": "Het is 10.15 uur 's ochtends. Zeg hoe laat het is.",
+      "acceptedAlternatives": [
+        "Son las diez y cuarto.",
+        "Son las diez y quince de la mañana."
+      ]
+    },
+    {
+      "id": "beg-02-s-003",
+      "es": "Son las siete y media, es muy temprano.",
+      "nl": "Het is half acht, het is heel vroeg.",
+      "literalNl": "Zijn de zeven en half, is heel vroeg.",
+      "wordBreakdown": [
+        {
+          "es": "Son las siete",
+          "nl": "het is zeven uur"
+        },
+        {
+          "es": "y media",
+          "nl": "en een half"
+        },
+        {
+          "es": "es",
+          "nl": "het is"
+        },
+        {
+          "es": "muy temprano",
+          "nl": "heel vroeg"
+        }
+      ],
+      "grammarTip": "Let op de valkuil: siete y media is 7.30 uur, en dat noemen wij half ácht.",
+      "linkedWordIds": [
+        "beg-02-w-007",
+        "beg-02-w-032"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-02-s-003.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-02-s-003__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Het is 7.30 uur. Zeg hoe laat het is en dat het heel vroeg is.",
+      "acceptedAlternatives": [
+        "Son las siete y media y es muy temprano.",
+        "Son las siete y media, es muy pronto."
+      ]
+    },
+    {
+      "id": "beg-02-s-004",
+      "es": "Hoy es miércoles y mañana es jueves.",
+      "nl": "Vandaag is het woensdag en morgen is het donderdag.",
+      "literalNl": "Vandaag is woensdag en morgen is donderdag.",
+      "wordBreakdown": [
+        {
+          "es": "Hoy",
+          "nl": "vandaag"
+        },
+        {
+          "es": "es",
+          "nl": "is het"
+        },
+        {
+          "es": "miércoles",
+          "nl": "woensdag"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "mañana",
+          "nl": "morgen"
+        },
+        {
+          "es": "es",
+          "nl": "is het"
+        },
+        {
+          "es": "jueves",
+          "nl": "donderdag"
+        }
+      ],
+      "grammarTip": "Na ser staat een dag zonder lidwoord. Mañana zonder lidwoord betekent 'morgen'.",
+      "linkedWordIds": [
+        "beg-02-w-022",
+        "beg-02-w-026",
+        "beg-02-w-027",
+        "beg-02-w-029"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-02-s-004.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-02-s-004__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Vertel dat het vandaag woensdag is en morgen donderdag.",
+      "acceptedAlternatives": [
+        "Hoy es miércoles, mañana es jueves.",
+        "Hoy es miércoles y mañana jueves."
+      ]
+    },
+    {
+      "id": "beg-02-s-005",
+      "es": "La clase de español empieza a las nueve.",
+      "nl": "De Spaanse les begint om negen uur.",
+      "literalNl": "De les van Spaans begint op de negen.",
+      "wordBreakdown": [
+        {
+          "es": "La clase",
+          "nl": "de les"
+        },
+        {
+          "es": "de español",
+          "nl": "Spaans (letterlijk: van Spaans)"
+        },
+        {
+          "es": "empieza",
+          "nl": "begint"
+        },
+        {
+          "es": "a las nueve",
+          "nl": "om negen uur"
+        }
+      ],
+      "grammarTip": "'Spaanse les' wordt 'les van Spaans'. Empezar verandert van klinker: empieza.",
+      "linkedWordIds": [
+        "beg-02-w-009",
+        "beg-02-w-036"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-02-s-005.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-02-s-005__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Vertel dat de Spaanse les om negen uur begint.",
+      "acceptedAlternatives": [
+        "La clase de español comienza a las nueve.",
+        "A las nueve empieza la clase de español."
+      ]
+    },
+    {
+      "id": "beg-02-s-006",
+      "es": "Tengo veinte años y mi amiga tiene quince.",
+      "nl": "Ik ben twintig en mijn vriendin is vijftien.",
+      "literalNl": "Ik-heb twintig jaren en mijn vriendin heeft vijftien.",
+      "wordBreakdown": [
+        {
+          "es": "Tengo",
+          "nl": "ik ben (letterlijk: ik heb)"
+        },
+        {
+          "es": "veinte años",
+          "nl": "twintig jaar"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "mi amiga",
+          "nl": "mijn vriendin"
+        },
+        {
+          "es": "tiene",
+          "nl": "is (letterlijk: heeft)"
+        },
+        {
+          "es": "quince",
+          "nl": "vijftien"
+        }
+      ],
+      "grammarTip": "Leeftijd zeg je met tener (hebben). In het tweede deel mag je años weglaten.",
+      "linkedWordIds": [
+        "beg-02-w-011",
+        "beg-02-w-012",
+        "beg-02-w-021"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-02-s-006.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-02-s-006__es-m-diego.mp3"
+      },
+      "productionPrompt": "Vertel dat je twintig bent en je vriendin vijftien.",
+      "acceptedAlternatives": [
+        "Tengo veinte años y mi amiga quince.",
+        "Yo tengo veinte años y mi amiga tiene quince.",
+        "Tengo veinte años y mi amiga tiene quince años."
+      ]
+    },
+    {
+      "id": "beg-02-s-007",
+      "es": "¿Cómo se escribe tu nombre?",
+      "nl": "Hoe schrijf je jouw naam?",
+      "literalNl": "Hoe zich schrijft jouw naam?",
+      "wordBreakdown": [
+        {
+          "es": "¿Cómo",
+          "nl": "hoe"
+        },
+        {
+          "es": "se escribe",
+          "nl": "schrijf je (letterlijk: schrijft zich)"
+        },
+        {
+          "es": "tu nombre?",
+          "nl": "jouw naam"
+        }
+      ],
+      "grammarTip": "Met se + werkwoord zeg je hoe iets in het algemeen gaat. Tu zonder accent betekent 'jouw'.",
+      "linkedWordIds": [
+        "beg-02-w-035"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-02-s-007.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-02-s-007__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Vraag iemand hoe je zijn of haar naam schrijft.",
+      "acceptedAlternatives": [
+        "¿Cómo se escribe su nombre?",
+        "¿Cómo escribes tu nombre?"
+      ]
+    },
+    {
+      "id": "beg-02-s-008",
+      "es": "Se escribe con la letra eñe.",
+      "nl": "Je schrijft het met de letter ñ.",
+      "literalNl": "Zich schrijft met de letter ñ.",
+      "wordBreakdown": [
+        {
+          "es": "Se escribe",
+          "nl": "je schrijft het"
+        },
+        {
+          "es": "con",
+          "nl": "met"
+        },
+        {
+          "es": "la letra eñe",
+          "nl": "de letter ñ"
+        }
+      ],
+      "grammarTip": "De ñ is een eigen letter van het Spaanse alfabet en komt na de n.",
+      "linkedWordIds": [
+        "beg-02-w-033",
+        "beg-02-w-035"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-02-s-008.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-02-s-008__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Iemand vraagt naar de spelling. Leg uit dat je het met de letter ñ schrijft.",
+      "acceptedAlternatives": [
+        "Se escribe con eñe.",
+        "Se escribe con la eñe."
+      ]
+    },
+    {
+      "id": "beg-02-s-009",
+      "es": "La semana tiene siete días.",
+      "nl": "De week heeft zeven dagen.",
+      "literalNl": "De week heeft zeven dagen.",
+      "wordBreakdown": [
+        {
+          "es": "La semana",
+          "nl": "de week"
+        },
+        {
+          "es": "tiene",
+          "nl": "heeft"
+        },
+        {
+          "es": "siete días",
+          "nl": "zeven dagen"
+        }
+      ],
+      "grammarTip": "Día is mannelijk, al eindigt het op -a. Het meervoud is días.",
+      "linkedWordIds": [
+        "beg-02-w-007",
+        "beg-02-w-018",
+        "beg-02-w-019"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-02-s-009.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-02-s-009__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Vertel hoeveel dagen een week heeft.",
+      "acceptedAlternatives": [
+        "Una semana tiene siete días.",
+        "Hay siete días en una semana."
+      ]
+    },
+    {
+      "id": "beg-02-s-010",
+      "es": "Los lunes trabajo por la mañana.",
+      "nl": "Op maandag werk ik 's ochtends.",
+      "literalNl": "De maandagen ik-werk door de ochtend.",
+      "wordBreakdown": [
+        {
+          "es": "Los lunes",
+          "nl": "op maandag (elke week)"
+        },
+        {
+          "es": "trabajo",
+          "nl": "werk ik"
+        },
+        {
+          "es": "por la mañana",
+          "nl": "'s ochtends"
+        }
+      ],
+      "grammarTip": "Los lunes betekent elke maandag. Zonder precieze kloktijd zeg je por la mañana.",
+      "linkedWordIds": [
+        "beg-02-w-022",
+        "beg-02-w-025"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-02-s-010.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-02-s-010__es-m-diego.mp3"
+      },
+      "productionPrompt": "Vertel dat je elke maandagochtend werkt.",
+      "acceptedAlternatives": [
+        "Trabajo los lunes por la mañana.",
+        "Los lunes por la mañana trabajo."
+      ]
+    },
+    {
+      "id": "beg-02-s-011",
+      "es": "El sábado por la noche cenamos a las nueve.",
+      "nl": "Zaterdagavond eten we om negen uur.",
+      "literalNl": "De zaterdag door de avond avondeten-wij op de negen.",
+      "wordBreakdown": [
+        {
+          "es": "El sábado",
+          "nl": "(op) zaterdag"
+        },
+        {
+          "es": "por la noche",
+          "nl": "'s avonds"
+        },
+        {
+          "es": "cenamos",
+          "nl": "eten we (het avondeten)"
+        },
+        {
+          "es": "a las nueve",
+          "nl": "om negen uur"
+        }
+      ],
+      "grammarTip": "Het Spaans heeft een apart werkwoord voor avondeten: cenar. Negen uur is in Spanje heel gewoon.",
+      "linkedWordIds": [
+        "beg-02-w-009",
+        "beg-02-w-024",
+        "beg-02-w-028"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-02-s-011.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-02-s-011__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Vertel dat jullie zaterdagavond om negen uur eten.",
+      "acceptedAlternatives": [
+        "Cenamos a las nueve el sábado por la noche.",
+        "El sábado cenamos a las nueve de la noche."
+      ]
+    },
+    {
+      "id": "beg-02-s-012",
+      "es": "Mi reloj no funciona bien.",
+      "nl": "Mijn horloge loopt niet goed.",
+      "literalNl": "Mijn horloge niet functioneert goed.",
+      "wordBreakdown": [
+        {
+          "es": "Mi reloj",
+          "nl": "mijn horloge"
+        },
+        {
+          "es": "no funciona",
+          "nl": "werkt niet"
+        },
+        {
+          "es": "bien",
+          "nl": "goed"
+        }
+      ],
+      "grammarTip": "Funcionar gebruik je voor alles wat het wel of niet doet: een horloge, een telefoon of de wifi.",
+      "linkedWordIds": [
+        "beg-02-w-017"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-02-s-012.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-02-s-012__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Vertel dat je horloge het niet goed doet.",
+      "acceptedAlternatives": [
+        "Mi reloj no va bien.",
+        "Mi reloj funciona mal."
+      ]
+    },
+    {
+      "id": "beg-02-s-013",
+      "es": "Un minuto, por favor, ahora escribo el número.",
+      "nl": "Een minuutje alstublieft, ik schrijf het nummer nu op.",
+      "literalNl": "Eén minuut, alstublieft, nu ik-schrijf het nummer.",
+      "wordBreakdown": [
+        {
+          "es": "Un minuto",
+          "nl": "een minuutje"
+        },
+        {
+          "es": "por favor",
+          "nl": "alstublieft"
+        },
+        {
+          "es": "ahora",
+          "nl": "nu"
+        },
+        {
+          "es": "escribo",
+          "nl": "schrijf ik (op)"
+        },
+        {
+          "es": "el número",
+          "nl": "het nummer"
+        }
+      ],
+      "grammarTip": "Voor een mannelijk woord wordt uno ingekort tot un.",
+      "linkedWordIds": [
+        "beg-02-w-001",
+        "beg-02-w-016",
+        "beg-02-w-030",
+        "beg-02-w-035"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-02-s-013.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-02-s-013__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Vraag om een minuutje geduld: je schrijft het nummer nu op.",
+      "acceptedAlternatives": [
+        "Un momento, por favor, ahora escribo el número.",
+        "Un minuto, por favor, escribo el número ahora."
+      ]
+    },
+    {
+      "id": "beg-02-s-014",
+      "es": "Ayer fue el cumpleaños de mi madre.",
+      "nl": "Gisteren was mijn moeder jarig.",
+      "literalNl": "Gisteren was de verjaardag van mijn moeder.",
+      "wordBreakdown": [
+        {
+          "es": "Ayer",
+          "nl": "gisteren"
+        },
+        {
+          "es": "fue",
+          "nl": "was"
+        },
+        {
+          "es": "el cumpleaños",
+          "nl": "de verjaardag"
+        },
+        {
+          "es": "de mi madre",
+          "nl": "van mijn moeder"
+        }
+      ],
+      "grammarTip": "Bezit geef je aan met de: el cumpleaños de mi madre. Fue is hier de verleden tijd van es.",
+      "linkedWordIds": [
+        "beg-02-w-031"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-02-s-014.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-02-s-014__es-m-diego.mp3"
+      },
+      "productionPrompt": "Vertel dat je moeder gisteren jarig was.",
+      "acceptedAlternatives": [
+        "El cumpleaños de mi madre fue ayer.",
+        "Ayer mi madre cumplió años."
+      ]
+    },
+    {
+      "id": "beg-02-s-015",
+      "es": "¿A qué hora nos vemos el jueves?",
+      "nl": "Hoe laat zien we elkaar donderdag?",
+      "literalNl": "Op welk uur ons zien-wij de donderdag?",
+      "wordBreakdown": [
+        {
+          "es": "¿A qué hora",
+          "nl": "hoe laat (letterlijk: op welk uur)"
+        },
+        {
+          "es": "nos vemos",
+          "nl": "zien we elkaar"
+        },
+        {
+          "es": "el jueves?",
+          "nl": "(op) donderdag"
+        }
+      ],
+      "grammarTip": "Nos vemos betekent 'we zien elkaar'. Het voorzetsel a staat helemaal vooraan.",
+      "linkedWordIds": [
+        "beg-02-w-015",
+        "beg-02-w-027"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-02-s-015.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-02-s-015__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Vraag hoe laat jullie elkaar donderdag zien.",
+      "acceptedAlternatives": [
+        "¿A qué hora quedamos el jueves?",
+        "El jueves, ¿a qué hora nos vemos?"
+      ]
+    },
+    {
+      "id": "beg-02-s-016",
+      "es": "El año tiene doce meses y cincuenta y dos semanas.",
+      "nl": "Het jaar heeft twaalf maanden en tweeënvijftig weken.",
+      "literalNl": "Het jaar heeft twaalf maanden en vijftig en twee weken.",
+      "wordBreakdown": [
+        {
+          "es": "El año",
+          "nl": "het jaar"
+        },
+        {
+          "es": "tiene",
+          "nl": "heeft"
+        },
+        {
+          "es": "doce meses",
+          "nl": "twaalf maanden"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "cincuenta y dos",
+          "nl": "tweeënvijftig (letterlijk: vijftig en twee)"
+        },
+        {
+          "es": "semanas",
+          "nl": "weken"
+        }
+      ],
+      "grammarTip": "Bij getallen vanaf 31 noem je eerst het tiental: cincuenta y dos. Wij draaien dat om.",
+      "linkedWordIds": [
+        "beg-02-w-002",
+        "beg-02-w-019",
+        "beg-02-w-020",
+        "beg-02-w-021"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-02-s-016.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-02-s-016__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Vertel hoeveel maanden en weken een jaar heeft.",
+      "acceptedAlternatives": [
+        "Un año tiene doce meses y cincuenta y dos semanas."
+      ]
+    },
+    {
+      "id": "beg-02-s-017",
+      "es": "La jota se pronuncia como la ge neerlandesa.",
+      "nl": "De j spreek je uit als de Nederlandse g.",
+      "literalNl": "De jota zich spreekt-uit als de g Nederlandse.",
+      "wordBreakdown": [
+        {
+          "es": "La jota",
+          "nl": "de j"
+        },
+        {
+          "es": "se pronuncia",
+          "nl": "spreek je uit"
+        },
+        {
+          "es": "como",
+          "nl": "zoals"
+        },
+        {
+          "es": "la ge neerlandesa",
+          "nl": "de Nederlandse g"
+        }
+      ],
+      "grammarTip": "Letters zijn in het Spaans vrouwelijk: la jota, la ge, la eñe.",
+      "linkedWordIds": [
+        "beg-02-w-034"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-02-s-017.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-02-s-017__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Leg uit dat de j klinkt als de Nederlandse g.",
+      "acceptedAlternatives": [
+        "La jota se pronuncia como la ge holandesa.",
+        "La jota suena como la ge neerlandesa."
+      ]
+    },
+    {
+      "id": "beg-02-s-018",
+      "es": "Son las cuatro menos diez, todavía tenemos tiempo.",
+      "nl": "Het is tien voor vier, we hebben nog tijd.",
+      "literalNl": "Zijn de vier min tien, nog hebben-wij tijd.",
+      "wordBreakdown": [
+        {
+          "es": "Son las cuatro",
+          "nl": "het is vier uur"
+        },
+        {
+          "es": "menos diez",
+          "nl": "min tien"
+        },
+        {
+          "es": "todavía",
+          "nl": "nog"
+        },
+        {
+          "es": "tenemos",
+          "nl": "hebben we"
+        },
+        {
+          "es": "tiempo",
+          "nl": "tijd"
+        }
+      ],
+      "grammarTip": "Eerst noem je het uur, dan trek je de minuten eraf met menos.",
+      "linkedWordIds": [
+        "beg-02-w-004",
+        "beg-02-w-010"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-02-s-018.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-02-s-018__es-m-diego.mp3"
+      },
+      "productionPrompt": "Het is 15.50 uur. Zeg hoe laat het is en dat jullie nog tijd hebben.",
+      "acceptedAlternatives": [
+        "Son las cuatro menos diez, aún tenemos tiempo.",
+        "Son las cuatro menos diez y todavía tenemos tiempo."
+      ]
+    },
+    {
+      "id": "beg-02-s-019",
+      "es": "El billete cuesta treinta y cinco euros.",
+      "nl": "Het kaartje kost vijfendertig euro.",
+      "literalNl": "Het kaartje kost dertig en vijf euro's.",
+      "wordBreakdown": [
+        {
+          "es": "El billete",
+          "nl": "het kaartje"
+        },
+        {
+          "es": "cuesta",
+          "nl": "kost"
+        },
+        {
+          "es": "treinta y cinco",
+          "nl": "vijfendertig (letterlijk: dertig en vijf)"
+        },
+        {
+          "es": "euros",
+          "nl": "euro"
+        }
+      ],
+      "grammarTip": "Na een getal staat euro in het meervoud. In het Nederlands doen we dat niet.",
+      "linkedWordIds": [
+        "beg-02-w-005",
+        "beg-02-w-013"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-02-s-019.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-02-s-019__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Vertel dat het kaartje 35 euro kost.",
+      "acceptedAlternatives": [
+        "El billete vale treinta y cinco euros."
+      ]
+    },
+    {
+      "id": "beg-02-s-020",
+      "es": "Por la tarde estudio una hora y por la noche veo una serie.",
+      "nl": "'s Middags studeer ik een uur en 's avonds kijk ik een serie.",
+      "literalNl": "Door de middag ik-studeer een uur en door de avond ik-zie een serie.",
+      "wordBreakdown": [
+        {
+          "es": "Por la tarde",
+          "nl": "'s middags"
+        },
+        {
+          "es": "estudio",
+          "nl": "studeer ik"
+        },
+        {
+          "es": "una hora",
+          "nl": "een uur"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "por la noche",
+          "nl": "'s avonds"
+        },
+        {
+          "es": "veo",
+          "nl": "kijk ik (letterlijk: zie ik)"
+        },
+        {
+          "es": "una serie",
+          "nl": "een serie"
+        }
+      ],
+      "grammarTip": "Hoe lang iets duurt, zeg je zonder voorzetsel: una hora. Voor een serie kijken gebruik je ver (zien).",
+      "linkedWordIds": [
+        "beg-02-w-015",
+        "beg-02-w-023",
+        "beg-02-w-024"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-02-s-020.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-02-s-020__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Vertel wat je doet: 's middags een uur studeren en 's avonds een serie kijken.",
+      "acceptedAlternatives": [
+        "Estudio una hora por la tarde y veo una serie por la noche."
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "beg-02-d-001",
+      "title": "Een avondje naar de bioscoop",
+      "situationNl": "Ana belt Luis om iets af te spreken voor het weekend.",
+      "speakers": {
+        "A": {
+          "name": "Ana",
+          "voiceId": "es-f-sofia"
+        },
+        "B": {
+          "name": "Luis",
+          "voiceId": "es-m-mateo"
+        }
+      },
+      "lines": [
+        {
+          "lineId": "beg-02-d-001-l-01",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "Hola, Luis. ¿Qué haces el sábado?",
+          "nl": "Hoi Luis. Wat doe je zaterdag?",
+          "literalNl": "Hallo, Luis. Wat doe-je de zaterdag?",
+          "grammarNote": "El sábado betekent (aanstaande) zaterdag. Er staat geen voorzetsel voor.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-001-l-01.mp3"
+        },
+        {
+          "lineId": "beg-02-d-001-l-02",
+          "speaker": "B",
+          "voiceId": "es-m-mateo",
+          "es": "Por la mañana trabajo, pero por la tarde estoy libre.",
+          "nl": "'s Ochtends werk ik, maar 's middags ben ik vrij.",
+          "literalNl": "Door de ochtend ik-werk, maar door de middag ik-ben vrij.",
+          "grammarNote": "Zonder kloktijd gebruik je por la mañana en por la tarde.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-001-l-02.mp3"
+        },
+        {
+          "lineId": "beg-02-d-001-l-03",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "¿Vamos al cine?",
+          "nl": "Zullen we naar de bioscoop gaan?",
+          "literalNl": "Gaan-wij naar-de bioscoop?",
+          "grammarNote": "Een voorstel doe je gewoon met een vraag in de wij-vorm. A + el wordt al.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-001-l-03.mp3"
+        },
+        {
+          "lineId": "beg-02-d-001-l-04",
+          "speaker": "B",
+          "voiceId": "es-m-mateo",
+          "es": "¡Vale! ¿A qué hora empieza la película?",
+          "nl": "Oké! Hoe laat begint de film?",
+          "literalNl": "Oké! Op welk uur begint de film?",
+          "grammarNote": "Vale hoor je in Spanje de hele dag door.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-001-l-04.mp3"
+        },
+        {
+          "lineId": "beg-02-d-001-l-05",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "Empieza a las ocho y media.",
+          "nl": "Hij begint om half negen.",
+          "literalNl": "Begint op de acht en half.",
+          "grammarNote": "Pas op: ocho y media is 8.30 uur, dus half négen.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-001-l-05.mp3"
+        },
+        {
+          "lineId": "beg-02-d-001-l-06",
+          "speaker": "B",
+          "voiceId": "es-m-mateo",
+          "es": "Perfecto. ¿Nos vemos a las ocho?",
+          "nl": "Perfect. Zien we elkaar om acht uur?",
+          "literalNl": "Perfect. Ons zien-wij op de acht?",
+          "grammarNote": "Nos vemos is we zien elkaar.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-001-l-06.mp3"
+        },
+        {
+          "lineId": "beg-02-d-001-l-07",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "Sí, a las ocho en la puerta del cine.",
+          "nl": "Ja, om acht uur bij de ingang van de bioscoop.",
+          "literalNl": "Ja, op de acht in de deur van-de bioscoop.",
+          "grammarNote": "De + el wordt del. En la puerta is bij de ingang.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-001-l-07.mp3"
+        },
+        {
+          "lineId": "beg-02-d-001-l-08",
+          "speaker": "B",
+          "voiceId": "es-m-mateo",
+          "es": "Muy bien. ¡Hasta el sábado!",
+          "nl": "Prima. Tot zaterdag!",
+          "literalNl": "Heel goed. Tot de zaterdag!",
+          "grammarNote": "Na hasta houdt de dag zijn lidwoord: hasta el sábado.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-001-l-08.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "beg-02-d-001-q-1",
+          "questionNl": "Hoe laat begint de film?",
+          "options": [
+            "Om acht uur",
+            "Om half negen",
+            "Om half acht"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "id": "beg-02-d-001-q-2",
+          "questionNl": "Wat doet Luis zaterdagochtend?",
+          "options": [
+            "Hij werkt",
+            "Hij slaapt uit",
+            "Hij gaat naar de bioscoop"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "beg-02-d-002",
+      "title": "Inschrijven voor yogales",
+      "situationNl": "Rubén belt een sportschool en moet zijn telefoonnummer doorgeven.",
+      "speakers": {
+        "A": {
+          "name": "Receptioniste",
+          "voiceId": "es-f-valeria"
+        },
+        "B": {
+          "name": "Rubén",
+          "voiceId": "es-m-diego"
+        }
+      },
+      "lines": [
+        {
+          "lineId": "beg-02-d-002-l-01",
+          "speaker": "A",
+          "voiceId": "es-f-valeria",
+          "es": "Buenas tardes. ¿En qué puedo ayudarle?",
+          "nl": "Goedemiddag. Waarmee kan ik u helpen?",
+          "literalNl": "Goede middagen. In wat kan-ik helpen-u?",
+          "grammarNote": "Le (u) plakt vast achter het hele werkwoord: ayudarle.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-002-l-01.mp3"
+        },
+        {
+          "lineId": "beg-02-d-002-l-02",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "Quiero apuntarme a la clase de yoga.",
+          "nl": "Ik wil me inschrijven voor de yogales.",
+          "literalNl": "Ik-wil inschrijven-mij naar de les van yoga.",
+          "grammarNote": "Apuntarse a is je inschrijven voor. Me plakt achter het hele werkwoord.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-002-l-02.mp3"
+        },
+        {
+          "lineId": "beg-02-d-002-l-03",
+          "speaker": "A",
+          "voiceId": "es-f-valeria",
+          "es": "Muy bien. ¿Cuál es su número de teléfono?",
+          "nl": "Prima. Wat is uw telefoonnummer?",
+          "literalNl": "Heel goed. Welke is uw nummer van telefoon?",
+          "grammarNote": "Bij gegevens vraag je met cuál, niet met qué.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-002-l-03.mp3"
+        },
+        {
+          "lineId": "beg-02-d-002-l-04",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "Es el seis, uno, dos, treinta y cuatro, cincuenta y seis, setenta y ocho.",
+          "nl": "Het is 6-1-2, 34, 56, 78.",
+          "literalNl": "Is de zes, een, twee, dertig en vier, vijftig en zes, zeventig en acht.",
+          "grammarNote": "Mobiele nummers hebben in Spanje negen cijfers en beginnen met een 6 of 7.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-002-l-04.mp3"
+        },
+        {
+          "lineId": "beg-02-d-002-l-05",
+          "speaker": "A",
+          "voiceId": "es-f-valeria",
+          "es": "¿Puede repetir, más despacio?",
+          "nl": "Kunt u het herhalen, wat langzamer?",
+          "literalNl": "Kunt-u herhalen, meer langzaam?",
+          "grammarNote": "Ook Spanjaarden vragen dit elkaar. Je hoeft je er dus niet voor te schamen.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-002-l-05.mp3"
+        },
+        {
+          "lineId": "beg-02-d-002-l-06",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "Sí, claro. Seis, uno, dos, treinta y cuatro, cincuenta y seis, setenta y ocho.",
+          "nl": "Ja, natuurlijk. 6-1-2, 34, 56, 78.",
+          "literalNl": "Ja, duidelijk. Zes, een, twee, dertig en vier, vijftig en zes, zeventig en acht.",
+          "grammarNote": "Het Spaans noemt eerst het tiental: treinta y cuatro is 34, niet 43.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-002-l-06.mp3"
+        },
+        {
+          "lineId": "beg-02-d-002-l-07",
+          "speaker": "A",
+          "voiceId": "es-f-valeria",
+          "es": "Gracias. La clase es los martes a las siete.",
+          "nl": "Dank u. De les is op dinsdag om zeven uur.",
+          "literalNl": "Bedankt. De les is de dinsdagen op de zeven.",
+          "grammarNote": "Los martes: elke dinsdag. Een gebeurtenis krijgt ser, niet estar.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-002-l-07.mp3"
+        },
+        {
+          "lineId": "beg-02-d-002-l-08",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "¿De la tarde?",
+          "nl": "'s Avonds?",
+          "literalNl": "Van de middag?",
+          "grammarNote": "La tarde loopt in Spanje tot een uur of acht. Wij noemen zeven uur al avond.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-002-l-08.mp3"
+        },
+        {
+          "lineId": "beg-02-d-002-l-09",
+          "speaker": "A",
+          "voiceId": "es-f-valeria",
+          "es": "Sí, de la tarde. ¡Hasta el martes!",
+          "nl": "Ja, 's avonds. Tot dinsdag!",
+          "literalNl": "Ja, van de middag. Tot de dinsdag!",
+          "grammarNote": "Met een precieze tijd zeg je de la tarde, niet por la tarde.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-002-l-09.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "beg-02-d-002-q-1",
+          "questionNl": "Op welke dag is de yogales?",
+          "options": [
+            "Maandag",
+            "Dinsdag",
+            "Donderdag"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "id": "beg-02-d-002-q-2",
+          "questionNl": "Hoe laat is de les?",
+          "options": [
+            "Om zeven uur 's ochtends",
+            "Om acht uur 's avonds",
+            "Om zeven uur 's avonds"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "beg-02-d-003",
+      "title": "Verslapen of niet?",
+      "situationNl": "Hugo ligt nog in bed. Zijn moeder roept hem.",
+      "speakers": {
+        "A": {
+          "name": "Moeder",
+          "voiceId": "es-f-sofia"
+        },
+        "B": {
+          "name": "Hugo",
+          "voiceId": "es-m-mateo"
+        }
+      },
+      "lines": [
+        {
+          "lineId": "beg-02-d-003-l-01",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "¡Hugo! ¿Sabes qué hora es?",
+          "nl": "Hugo! Weet je hoe laat het is?",
+          "literalNl": "Hugo! Weet-je welk uur is?",
+          "grammarNote": "Na sabes blijft de vraag precies hetzelfde: qué hora es.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-003-l-01.mp3"
+        },
+        {
+          "lineId": "beg-02-d-003-l-02",
+          "speaker": "B",
+          "voiceId": "es-m-mateo",
+          "es": "No sé. ¿Las siete?",
+          "nl": "Weet ik niet. Zeven uur?",
+          "literalNl": "Niet ik-weet. De zeven?",
+          "grammarNote": "Sé is de ik-vorm van saber (weten). Het accent hoort erbij.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-003-l-02.mp3"
+        },
+        {
+          "lineId": "beg-02-d-003-l-03",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "¡No! Son las ocho menos cuarto.",
+          "nl": "Nee! Het is kwart voor acht.",
+          "literalNl": "Nee! Zijn de acht min kwart.",
+          "grammarNote": "Met menos trek je minuten van het volgende uur af.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-003-l-03.mp3"
+        },
+        {
+          "lineId": "beg-02-d-003-l-04",
+          "speaker": "B",
+          "voiceId": "es-m-mateo",
+          "es": "¿Qué? ¡El autobús sale a las ocho!",
+          "nl": "Wat? De bus vertrekt om acht uur!",
+          "literalNl": "Wat? De bus vertrekt op de acht!",
+          "grammarNote": "Salir is vertrekken of uitgaan: salgo, sales, sale.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-003-l-04.mp3"
+        },
+        {
+          "lineId": "beg-02-d-003-l-05",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "Tranquilo. Hoy es domingo.",
+          "nl": "Rustig maar. Vandaag is het zondag.",
+          "literalNl": "Rustig. Vandaag is zondag.",
+          "grammarNote": "Tranquilo zeg je tegen een man of jongen, tranquila tegen een vrouw of meisje.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-003-l-05.mp3"
+        },
+        {
+          "lineId": "beg-02-d-003-l-06",
+          "speaker": "B",
+          "voiceId": "es-m-mateo",
+          "es": "¿Domingo? ¿De verdad?",
+          "nl": "Zondag? Echt waar?",
+          "literalNl": "Zondag? Van waarheid?",
+          "grammarNote": "¿De verdad? is een handige reactie als je verbaasd bent.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-003-l-06.mp3"
+        },
+        {
+          "lineId": "beg-02-d-003-l-07",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "Sí. Hoy no hay clase.",
+          "nl": "Ja. Vandaag is er geen les.",
+          "literalNl": "Ja. Vandaag niet er-is les.",
+          "grammarNote": "Na no hay staat meestal geen lidwoord: no hay clase.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-003-l-07.mp3"
+        },
+        {
+          "lineId": "beg-02-d-003-l-08",
+          "speaker": "B",
+          "voiceId": "es-m-mateo",
+          "es": "¡Uf! Entonces duermo una hora más.",
+          "nl": "Oef! Dan slaap ik nog een uurtje.",
+          "literalNl": "Oef! Dan ik-slaap een uur meer.",
+          "grammarNote": "Más staat achter het aantal: una hora más is een uur langer.",
+          "audio": "/audio/beginner/dialogues/beg-02-d-003-l-08.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "beg-02-d-003-q-1",
+          "questionNl": "Hoe laat is het?",
+          "options": [
+            "Zeven uur",
+            "Kwart voor acht",
+            "Kwart over acht"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "id": "beg-02-d-003-q-2",
+          "questionNl": "Waarom hoeft Hugo zich niet te haasten?",
+          "options": [
+            "De bus is te laat",
+            "Hij is ziek",
+            "Het is zondag"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    }
+  ]
+}

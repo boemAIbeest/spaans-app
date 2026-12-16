@@ -1,0 +1,303 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-05",
+  "title": "Dagelijkse Routine & Werkwoorden",
+  "description": "Je vertelt hoe je dag eruitziet, van opstaan tot naar bed gaan.",
+  "grammarSummary": "**Regelmatige werkwoorden**\nHaal -ar, -er of -ir van het hele werkwoord af en zet de uitgang erachter.\n- hablar: hablo, hablas, habla, hablamos, habláis, hablan\n- comer: como, comes, come, comemos, coméis, comen\n- vivir: vivo, vives, vive, vivimos, vivís, viven\nDe groepen -er en -ir verschillen alleen bij nosotros en vosotros.\n\n**Wederkerende werkwoorden**\nVeel handelingen uit je ochtend doe je 'jezelf' aan.\n- me levanto (ik sta op)\n- te levantas\n- se levanta\n- nos levantamos\n- os levantáis\n- se levantan\nHet voornaamwoord staat vóór het vervoegde werkwoord, of vast achter het hele werkwoord: levantarse.\n\n**Klinkerwisseling**\n- e wordt ie: despertarse, me despierto\n- o wordt ue: acostarse, me acuesto / dormir, duermo\n- e wordt i: vestirse, me visto\nBij nosotros en vosotros verandert er niets.\n\n**Hoe vaak?**\nsiempre (altijd), normalmente (meestal), a veces (soms), nunca (nooit).",
+  "words": [
+    {
+      "id": "beg-05-w-001",
+      "es": "levantarse",
+      "nl": "opstaan",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Me levanto a las siete.",
+      "exampleNl": "Ik sta om zeven uur op.",
+      "note": "Zonder se betekent levantar 'optillen'.",
+      "audio": "/audio/beginner/words/beg-05-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-05-w-002",
+      "es": "ducharse",
+      "nl": "douchen",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Me ducho por la mañana.",
+      "exampleNl": "Ik douche 's ochtends.",
+      "note": "Regelmatig en wederkerend: me ducho, te duchas.",
+      "audio": "/audio/beginner/words/beg-05-w-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-05-w-003",
+      "es": "trabajar",
+      "nl": "werken",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Trabajo en casa.",
+      "exampleNl": "Ik werk thuis.",
+      "note": "De j klinkt als onze harde g.",
+      "audio": "/audio/beginner/words/beg-05-w-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-05-w-004",
+      "es": "dormir",
+      "nl": "slapen",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "dormir ocho horas",
+      "exampleNl": "acht uur slapen",
+      "note": "De o wordt ue: duermo, duermes, duerme.",
+      "audio": "/audio/beginner/words/beg-05-w-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-05-w-005",
+      "es": "siempre",
+      "nl": "altijd",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "Siempre desayuno en casa.",
+      "exampleNl": "Ik ontbijt altijd thuis.",
+      "note": "Het tegenovergestelde is nunca (nooit).",
+      "audio": "/audio/beginner/words/beg-05-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-05-c-001",
+      "linkedWordId": "beg-05-w-001",
+      "category": "zinnetje",
+      "frontEs": "¿A qué hora te levantas?",
+      "backNl": "Hoe laat sta je op?",
+      "hint": "Een vraag over iemands ochtend.",
+      "explanation": "Te hoort bij jij. Het staat direct voor het werkwoord.",
+      "audio": "/audio/beginner/cards/beg-05-c-001.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-05-c-002",
+      "linkedWordId": null,
+      "category": "werkwoordsvorm",
+      "frontEs": "me acuesto",
+      "backNl": "ik ga naar bed",
+      "hint": "Wederkerend, met klinkerwisseling o naar ue.",
+      "explanation": "Van acostarse: me acuesto, te acuestas, se acuesta, nos acostamos.",
+      "audio": "/audio/beginner/cards/beg-05-c-002.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-05-c-003",
+      "linkedWordId": "beg-05-w-004",
+      "category": "werkwoordsvorm",
+      "frontEs": "ella duerme",
+      "backNl": "zij slaapt",
+      "hint": "Een werkwoord met klinkerwisseling o naar ue.",
+      "explanation": "Duermo, duermes, duerme, dormimos, dormís, duermen.",
+      "audio": "/audio/beginner/cards/beg-05-c-003.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-05-c-004",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Desayuno a las ocho.",
+      "backNl": "Ik ontbijt om acht uur.",
+      "hint": "Gaat over je eerste maaltijd.",
+      "explanation": "Het Spaans heeft een eigen werkwoord voor elke maaltijd: desayunar, comer, cenar.",
+      "audio": "/audio/beginner/cards/beg-05-c-004.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-05-c-005",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Nunca tomo café por la noche.",
+      "backNl": "Ik drink 's avonds nooit koffie.",
+      "hint": "Een gewoonte die je níét hebt.",
+      "explanation": "Staat nunca voor het werkwoord, dan heb je geen no nodig.",
+      "audio": "/audio/beginner/cards/beg-05-c-005.mp3",
+      "voiceId": "es-m-mateo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-05-s-001",
+      "es": "Me levanto a las siete y me ducho.",
+      "nl": "Ik sta om zeven uur op en ik douche.",
+      "literalNl": "Mij ik-sta-op op de zeven en mij ik-douche.",
+      "wordBreakdown": [
+        {
+          "es": "Me levanto",
+          "nl": "ik sta op"
+        },
+        {
+          "es": "a las siete",
+          "nl": "om zeven uur"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "me ducho",
+          "nl": "ik douche"
+        }
+      ],
+      "grammarTip": "Bij elk wederkerend werkwoord herhaal je me. Je kunt het niet één keer weglaten.",
+      "linkedWordIds": [
+        "beg-05-w-001",
+        "beg-05-w-002"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-05-s-001.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-05-s-001__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-05-s-002",
+      "es": "Siempre desayuno con mi familia.",
+      "nl": "Ik ontbijt altijd met mijn gezin.",
+      "literalNl": "Altijd ik-ontbijt met mijn gezin.",
+      "wordBreakdown": [
+        {
+          "es": "Siempre",
+          "nl": "altijd"
+        },
+        {
+          "es": "desayuno",
+          "nl": "ontbijt ik"
+        },
+        {
+          "es": "con mi familia",
+          "nl": "met mijn gezin"
+        }
+      ],
+      "grammarTip": "Siempre kan voor of na het werkwoord staan. Vooraan komt het meest voor.",
+      "linkedWordIds": [
+        "beg-05-w-005"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-05-s-002.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-05-s-002__es-f-sofia.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-05-s-003",
+      "es": "Trabajo de nueve a cinco en una oficina.",
+      "nl": "Ik werk van negen tot vijf op een kantoor.",
+      "literalNl": "Ik-werk van negen tot vijf in een kantoor.",
+      "wordBreakdown": [
+        {
+          "es": "Trabajo",
+          "nl": "ik werk"
+        },
+        {
+          "es": "de nueve",
+          "nl": "van negen"
+        },
+        {
+          "es": "a cinco",
+          "nl": "tot vijf"
+        },
+        {
+          "es": "en una oficina",
+          "nl": "op een kantoor"
+        }
+      ],
+      "grammarTip": "Van ... tot ... is de ... a ... Zonder lidwoord mag hier ook, al zijn het kloktijden.",
+      "linkedWordIds": [
+        "beg-05-w-003"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-05-s-003.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-05-s-003__es-m-mateo.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-05-s-004",
+      "es": "¿Cuántas horas duermes normalmente?",
+      "nl": "Hoeveel uur slaap je meestal?",
+      "literalNl": "Hoeveel uren slaap-je normaal?",
+      "wordBreakdown": [
+        {
+          "es": "¿Cuántas horas",
+          "nl": "hoeveel uur"
+        },
+        {
+          "es": "duermes",
+          "nl": "slaap je"
+        },
+        {
+          "es": "normalmente?",
+          "nl": "meestal"
+        }
+      ],
+      "grammarTip": "Cuántas eindigt op -as, omdat horas vrouwelijk meervoud is.",
+      "linkedWordIds": [
+        "beg-05-w-004"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-05-s-004.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-05-s-004__es-f-valeria.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-05-s-005",
+      "es": "Después de cenar, vemos la tele y nos acostamos a las once.",
+      "nl": "Na het avondeten kijken we tv en om elf uur gaan we naar bed.",
+      "literalNl": "Na van avondeten, zien-wij de tv en ons wij-leggen-neer op de elf.",
+      "wordBreakdown": [
+        {
+          "es": "Después de cenar",
+          "nl": "na het avondeten"
+        },
+        {
+          "es": "vemos",
+          "nl": "kijken we"
+        },
+        {
+          "es": "la tele",
+          "nl": "tv"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "nos acostamos",
+          "nl": "gaan we naar bed"
+        },
+        {
+          "es": "a las once",
+          "nl": "om elf uur"
+        }
+      ],
+      "grammarTip": "Na después de volgt het hele werkwoord. Bij nosotros is er geen klinkerwisseling: nos acostamos.",
+      "linkedWordIds": [],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-05-s-005.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-05-s-005__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    }
+  ],
+  "dialogues": []
+}

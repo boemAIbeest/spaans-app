@@ -1,0 +1,315 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-06",
+  "title": "Wonen, Huis & Stad",
+  "description": "Je beschrijft je huis en je buurt, en vertelt waar iets staat of ligt.",
+  "grammarSummary": "**Ser of estar?**\nBeide betekenen 'zijn'.\n- Ser: wat iets ís. La casa es grande. (Het huis is groot.)\n- Estar: waar iets is, of hoe het er nu bij staat. La casa está en el centro. / La puerta está abierta. (De deur is open.)\n\n**Estar**\n- estoy, estás, está\n- estamos, estáis, están\n\n**Hay of estar?**\n- Hay: er is, er zijn. Voor iets nieuws of onbekends. Hay un parque. / Hay dos baños.\n- Estar: voor iets bekends. El parque está cerca.\nNa hay komt nooit el, la, los of las.\n\n**Voorzetsels van plaats**\n- en (in, op)\n- encima de (op, boven op)\n- debajo de (onder)\n- al lado de (naast)\n- delante de (voor)\n- detrás de (achter)\n- entre (tussen)\n- cerca de (dicht bij)\n- lejos de (ver van)\nLet op: de + el wordt del. Al lado del banco (naast de bank).",
+  "words": [
+    {
+      "id": "beg-06-w-001",
+      "es": "la casa",
+      "nl": "het huis",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "en casa",
+      "exampleNl": "thuis",
+      "note": "En casa betekent 'thuis', en la casa 'in het huis'.",
+      "audio": "/audio/beginner/words/beg-06-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-06-w-002",
+      "es": "la cocina",
+      "nl": "de keuken",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una cocina moderna",
+      "exampleNl": "een moderne keuken",
+      "note": "Cocinar is koken. De c voor i klinkt als th.",
+      "audio": "/audio/beginner/words/beg-06-w-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-06-w-003",
+      "es": "el baño",
+      "nl": "de badkamer / het toilet",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "¿Dónde está el baño?",
+      "exampleNl": "Waar is het toilet?",
+      "note": "In een café vraag je vaak naar 'los servicios'.",
+      "audio": "/audio/beginner/words/beg-06-w-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-06-w-004",
+      "es": "el barrio",
+      "nl": "de buurt",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "un barrio tranquilo",
+      "exampleNl": "een rustige buurt",
+      "note": "Rollende rr: ba-rrio.",
+      "audio": "/audio/beginner/words/beg-06-w-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-06-w-005",
+      "es": "estar",
+      "nl": "zijn / zich bevinden",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Estoy en casa.",
+      "exampleNl": "Ik ben thuis.",
+      "note": "Voor plaats en toestand: estoy, estás, está.",
+      "audio": "/audio/beginner/words/beg-06-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-06-c-001",
+      "linkedWordId": "beg-06-w-003",
+      "category": "zinnetje",
+      "frontEs": "¿Dónde está el baño?",
+      "backNl": "Waar is het toilet?",
+      "hint": "Een dringende vraag in een café.",
+      "explanation": "Voor een plaats gebruik je altijd estar, niet ser.",
+      "audio": "/audio/beginner/cards/beg-06-c-001.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-06-c-002",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Vivo en el segundo piso.",
+      "backNl": "Ik woon op de tweede verdieping.",
+      "hint": "Je legt uit waar je in het gebouw zit.",
+      "explanation": "Piso betekent zowel 'verdieping' als 'appartement'.",
+      "audio": "/audio/beginner/cards/beg-06-c-002.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-06-c-003",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Hay un supermercado cerca.",
+      "backNl": "Er is een supermarkt in de buurt.",
+      "hint": "Je vertelt wat er te vinden is.",
+      "explanation": "Na hay komt un of una, nooit el of la.",
+      "audio": "/audio/beginner/cards/beg-06-c-003.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-06-c-004",
+      "linkedWordId": null,
+      "category": "woordenschat",
+      "frontEs": "la habitación",
+      "backNl": "de (slaap)kamer",
+      "hint": "Hier staat je bed.",
+      "explanation": "Meervoud zonder accent: habitaciones. Woorden op -ción zijn vrouwelijk.",
+      "audio": "/audio/beginner/cards/beg-06-c-004.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-06-c-005",
+      "linkedWordId": null,
+      "category": "woordenschat",
+      "frontEs": "al lado de",
+      "backNl": "naast",
+      "hint": "Een voorzetsel van plaats.",
+      "explanation": "Voor een mannelijk woord wordt het al lado del: al lado del banco.",
+      "audio": "/audio/beginner/cards/beg-06-c-005.mp3",
+      "voiceId": "es-m-mateo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-06-s-001",
+      "es": "Mi casa es pequeña, pero tiene un jardín.",
+      "nl": "Mijn huis is klein, maar het heeft een tuin.",
+      "literalNl": "Mijn huis is klein, maar heeft een tuin.",
+      "wordBreakdown": [
+        {
+          "es": "Mi casa",
+          "nl": "mijn huis"
+        },
+        {
+          "es": "es",
+          "nl": "is"
+        },
+        {
+          "es": "pequeña",
+          "nl": "klein"
+        },
+        {
+          "es": "pero",
+          "nl": "maar"
+        },
+        {
+          "es": "tiene",
+          "nl": "het heeft"
+        },
+        {
+          "es": "un jardín",
+          "nl": "een tuin"
+        }
+      ],
+      "grammarTip": "Ser, omdat klein zijn een eigenschap van het huis is. 'Het' vertaal je niet.",
+      "linkedWordIds": [
+        "beg-06-w-001"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-06-s-001.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-06-s-001__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-06-s-002",
+      "es": "La cocina está al lado del salón.",
+      "nl": "De keuken is naast de woonkamer.",
+      "literalNl": "De keuken bevindt-zich aan-de zijde van-de woonkamer.",
+      "wordBreakdown": [
+        {
+          "es": "La cocina",
+          "nl": "de keuken"
+        },
+        {
+          "es": "está",
+          "nl": "is / bevindt zich"
+        },
+        {
+          "es": "al lado del",
+          "nl": "naast de"
+        },
+        {
+          "es": "salón",
+          "nl": "woonkamer"
+        }
+      ],
+      "grammarTip": "Estar vertelt waar iets is. De + el wordt del.",
+      "linkedWordIds": [
+        "beg-06-w-002",
+        "beg-06-w-005"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-06-s-002.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-06-s-002__es-f-sofia.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-06-s-003",
+      "es": "En mi barrio hay dos parques y una farmacia.",
+      "nl": "In mijn buurt zijn twee parken en een apotheek.",
+      "literalNl": "In mijn buurt er-zijn twee parken en een apotheek.",
+      "wordBreakdown": [
+        {
+          "es": "En mi barrio",
+          "nl": "in mijn buurt"
+        },
+        {
+          "es": "hay",
+          "nl": "zijn er"
+        },
+        {
+          "es": "dos parques",
+          "nl": "twee parken"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "una farmacia",
+          "nl": "een apotheek"
+        }
+      ],
+      "grammarTip": "Hay blijft hetzelfde bij één ding en bij meer dingen.",
+      "linkedWordIds": [
+        "beg-06-w-004"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-06-s-003.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-06-s-003__es-m-mateo.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-06-s-004",
+      "es": "Las llaves están encima de la mesa.",
+      "nl": "De sleutels liggen op de tafel.",
+      "literalNl": "De sleutels bevinden-zich boven-op van de tafel.",
+      "wordBreakdown": [
+        {
+          "es": "Las llaves",
+          "nl": "de sleutels"
+        },
+        {
+          "es": "están",
+          "nl": "liggen (letterlijk: zijn)"
+        },
+        {
+          "es": "encima de",
+          "nl": "op"
+        },
+        {
+          "es": "la mesa",
+          "nl": "de tafel"
+        }
+      ],
+      "grammarTip": "Het Spaans zegt niet of iets ligt, staat of hangt. Je gebruikt gewoon estar.",
+      "linkedWordIds": [
+        "beg-06-w-005"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-06-s-004.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-06-s-004__es-f-valeria.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-06-s-005",
+      "es": "Busco un piso con dos habitaciones cerca del centro.",
+      "nl": "Ik zoek een appartement met twee slaapkamers dicht bij het centrum.",
+      "literalNl": "Ik-zoek een appartement met twee kamers dichtbij van-het centrum.",
+      "wordBreakdown": [
+        {
+          "es": "Busco",
+          "nl": "ik zoek"
+        },
+        {
+          "es": "un piso",
+          "nl": "een appartement"
+        },
+        {
+          "es": "con dos habitaciones",
+          "nl": "met twee slaapkamers"
+        },
+        {
+          "es": "cerca del centro",
+          "nl": "dicht bij het centrum"
+        }
+      ],
+      "grammarTip": "Buscar betekent 'zoeken' en heeft bij dingen geen voorzetsel nodig: busco un piso.",
+      "linkedWordIds": [],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-06-s-005.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-06-s-005__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    }
+  ],
+  "dialogues": []
+}

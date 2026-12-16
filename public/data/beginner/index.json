@@ -1,0 +1,134 @@
+[
+  {
+    "moduleId": "beg-01",
+    "slug": "01-begroetingen-voorstellen",
+    "file": "/data/beginner/01-begroetingen-voorstellen.json",
+    "order": 1,
+    "title": "Begroetingen & Voorstellen",
+    "description": "Je begroet mensen, stelt jezelf voor en vertelt waar je vandaan komt en welke talen je spreekt.",
+    "grammarFocus": "Werkwoorden ser & llamarse, persoonlijke voornaamwoorden, tú en usted",
+    "isUnlocked": true,
+    "status": "ready"
+  },
+  {
+    "moduleId": "beg-02",
+    "slug": "02-uitspraak-cijfers-tijd",
+    "file": "/data/beginner/02-uitspraak-cijfers-tijd.json",
+    "order": 2,
+    "title": "Uitspraak, Cijfers & Tijd",
+    "description": "Je leest Spaanse woorden hardop, telt, vraagt hoe laat het is en spreekt een dag af.",
+    "grammarFocus": "Uitspraakregels, klemtoon, getallen, kloktijden en dagen",
+    "isUnlocked": true,
+    "status": "ready"
+  },
+  {
+    "moduleId": "beg-03",
+    "slug": "03-eten-drinken-restaurant",
+    "file": "/data/beginner/03-eten-drinken-restaurant.json",
+    "order": 3,
+    "title": "Eten, Drinken & Restaurant",
+    "description": "Je reserveert een tafel, bestelt eten en drinken, zegt wat je lekker vindt en vraagt de rekening.",
+    "grammarFocus": "Werkwoorden querer & gustar, lidwoorden, beleefd bestellen",
+    "isUnlocked": true,
+    "status": "ready"
+  },
+  {
+    "moduleId": "beg-04",
+    "slug": "04-familie-mensen-beschrijven",
+    "file": "/data/beginner/04-familie-mensen-beschrijven.json",
+    "order": 4,
+    "title": "Familie & Mensen Beschrijven",
+    "description": "Je vertelt over je familie en beschrijft hoe iemand eruitziet en wat voor persoon het is.",
+    "grammarFocus": "Werkwoord tener, bezittelijke voornaamwoorden, bijvoeglijke naamwoorden",
+    "isUnlocked": true,
+    "status": "uitbreidbaar"
+  },
+  {
+    "moduleId": "beg-05",
+    "slug": "05-dagelijkse-routine-werkwoorden",
+    "file": "/data/beginner/05-dagelijkse-routine-werkwoorden.json",
+    "order": 5,
+    "title": "Dagelijkse Routine & Werkwoorden",
+    "description": "Je vertelt hoe je dag eruitziet, van opstaan tot naar bed gaan.",
+    "grammarFocus": "Regelmatige werkwoorden op -ar, -er, -ir en wederkerende werkwoorden",
+    "isUnlocked": true,
+    "status": "uitbreidbaar"
+  },
+  {
+    "moduleId": "beg-06",
+    "slug": "06-wonen-huis-stad",
+    "file": "/data/beginner/06-wonen-huis-stad.json",
+    "order": 6,
+    "title": "Wonen, Huis & Stad",
+    "description": "Je beschrijft je huis en je buurt, en vertelt waar iets staat of ligt.",
+    "grammarFocus": "Ser, estar & hay, voorzetsels van plaats",
+    "isUnlocked": true,
+    "status": "uitbreidbaar"
+  },
+  {
+    "moduleId": "beg-07",
+    "slug": "07-reizen-richting-vervoer",
+    "file": "/data/beginner/07-reizen-richting-vervoer.json",
+    "order": 7,
+    "title": "Reizen, Richting & Vervoer",
+    "description": "Je koopt een kaartje, vraagt de weg en begrijpt aanwijzingen onderweg.",
+    "grammarFocus": "Werkwoord ir + a / en, richtingen en de gebiedende wijs bij usted",
+    "isUnlocked": true,
+    "status": "uitbreidbaar"
+  },
+  {
+    "moduleId": "beg-08",
+    "slug": "08-winkelen-kleding-prijzen",
+    "file": "/data/beginner/08-winkelen-kleding-prijzen.json",
+    "order": 8,
+    "title": "Winkelen, Kleding & Prijzen",
+    "description": "Je vraagt naar prijzen en maten, past kleding en rekent af.",
+    "grammarFocus": "Aanwijzende voornaamwoorden, lo / la / los / las, costar en kleuren",
+    "isUnlocked": true,
+    "status": "uitbreidbaar"
+  },
+  {
+    "moduleId": "beg-09",
+    "slug": "09-weer-seizoenen-vrije-tijd",
+    "file": "/data/beginner/09-weer-seizoenen-vrije-tijd.json",
+    "order": 9,
+    "title": "Weer, Seizoenen & Vrije Tijd",
+    "description": "Je praat over het weer, de seizoenen en wat je graag doet in je vrije tijd.",
+    "grammarFocus": "Hacer bij het weer, gustar + heel werkwoord, estar + gerundio",
+    "isUnlocked": true,
+    "status": "uitbreidbaar"
+  },
+  {
+    "moduleId": "beg-10",
+    "slug": "10-gezondheid-lichaam-noodgevallen",
+    "file": "/data/beginner/10-gezondheid-lichaam-noodgevallen.json",
+    "order": 10,
+    "title": "Gezondheid, Lichaam & Noodgevallen",
+    "description": "Je vertelt wat er pijn doet, redt je bij de dokter of apotheek en vraagt om hulp in nood.",
+    "grammarFocus": "Doler, tener + klacht, estar bij toestand en tener que",
+    "isUnlocked": true,
+    "status": "uitbreidbaar"
+  },
+  {
+    "moduleId": "beg-11",
+    "slug": "11-werk-studie-afspraken",
+    "file": "/data/beginner/11-werk-studie-afspraken.json",
+    "order": 11,
+    "title": "Werk, Studie & Afspraken",
+    "description": "Je vertelt wat je doet, maakt een afspraak en voert een eenvoudig telefoongesprek.",
+    "grammarFocus": "Poder, tener que, beroepen zonder lidwoord en afspraken maken",
+    "isUnlocked": true,
+    "status": "uitbreidbaar"
+  },
+  {
+    "moduleId": "beg-12",
+    "slug": "12-verleden-toekomst-basisgesprekken",
+    "file": "/data/beginner/12-verleden-toekomst-basisgesprekken.json",
+    "order": 12,
+    "title": "Verleden, Toekomst & Basisgesprekken",
+    "description": "Je vertelt wat je hebt gedaan en wat je gaat doen, en houdt een eenvoudig gesprek gaande.",
+    "grammarFocus": "Ir a + heel werkwoord, pretérito perfecto en een eerste blik op het indefinido",
+    "isUnlocked": true,
+    "status": "uitbreidbaar"
+  }
+]

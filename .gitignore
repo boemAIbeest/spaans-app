@@ -1,0 +1,5 @@
+node_modules
+dist
+voiceover-queue.json
+voiceover-queue.csv
+.claude

@@ -1,0 +1,34 @@
+[
+  {
+    "voiceId": "es-f-sofia",
+    "name": "Sofía",
+    "gender": "v",
+    "region": "Spanje (Madrid)",
+    "style": "helder & rustig",
+    "generatorVoice": "ef_dora"
+  },
+  {
+    "voiceId": "es-m-mateo",
+    "name": "Mateo",
+    "gender": "m",
+    "region": "Spanje",
+    "style": "natuurlijk gesprek",
+    "generatorVoice": "em_alex"
+  },
+  {
+    "voiceId": "es-f-valeria",
+    "name": "Valeria",
+    "gender": "v",
+    "region": "Latijns-Amerika / Neutraal",
+    "style": "warm & vlot",
+    "generatorVoice": "ef_dora:0.45+if_sara:0.55"
+  },
+  {
+    "voiceId": "es-m-diego",
+    "name": "Diego",
+    "gender": "m",
+    "region": "Spanje (Zuid/Informeel)",
+    "style": "vlot",
+    "generatorVoice": "em_santa"
+  }
+]

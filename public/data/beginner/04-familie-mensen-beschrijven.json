@@ -1,0 +1,305 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-04",
+  "title": "Familie & Mensen Beschrijven",
+  "description": "Je vertelt over je familie en beschrijft hoe iemand eruitziet en wat voor persoon het is.",
+  "grammarSummary": "**Tener (hebben)**\n- tengo, tienes, tiene\n- tenemos, tenéis, tienen\nJe gebruikt tener ook voor leeftijd: Mi hija tiene cinco años.\n\n**Bezittelijke voornaamwoorden**\n- mi / mis (mijn)\n- tu / tus (jouw)\n- su / sus (zijn, haar, uw, hun)\n- nuestro / nuestra (ons, onze)\n- vuestro / vuestra (jullie)\nBij meer dingen of personen komt er een -s achter: mi hermano, mis hermanos. Alleen nuestro en vuestro hebben ook een vrouwelijke vorm: nuestra casa.\n\n**Bijvoeglijke naamwoorden**\nZe staan meestal áchter het zelfstandig naamwoord en passen zich aan.\n- un chico alto, una chica alta\n- unos chicos altos, unas chicas altas\nWoorden op -e veranderen alleen in het meervoud: inteligente, inteligentes.\n\n**Ser of tener bij uiterlijk?**\nSer + eigenschap: Es alta (ze is lang). Tener + lichaamsdeel: Tiene los ojos azules (ze heeft blauwe ogen).",
+  "words": [
+    {
+      "id": "beg-04-w-001",
+      "es": "la familia",
+      "nl": "de familie / het gezin",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una familia grande",
+      "exampleNl": "een grote familie",
+      "note": "Het werkwoord blijft enkelvoud: mi familia es grande.",
+      "audio": "/audio/beginner/words/beg-04-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-04-w-002",
+      "es": "el hermano",
+      "nl": "de broer",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "mi hermano mayor",
+      "exampleNl": "mijn oudere broer",
+      "note": "De h hoor je niet. Zus is 'la hermana'.",
+      "audio": "/audio/beginner/words/beg-04-w-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-04-w-003",
+      "es": "la madre",
+      "nl": "de moeder",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "mi madre y mi padre",
+      "exampleNl": "mijn moeder en mijn vader",
+      "note": "Ouders samen: los padres.",
+      "audio": "/audio/beginner/words/beg-04-w-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-04-w-004",
+      "es": "alto",
+      "nl": "lang (van persoon) / hoog",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "un hombre alto",
+      "exampleNl": "een lange man",
+      "note": "Vrouwelijk: alta. Pas op: 'largo' gebruik je voor dingen, zoals haar.",
+      "audio": "/audio/beginner/words/beg-04-w-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-04-w-005",
+      "es": "tener",
+      "nl": "hebben",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Tengo dos hijos.",
+      "exampleNl": "Ik heb twee kinderen.",
+      "note": "Onregelmatig: tengo, tienes, tiene.",
+      "audio": "/audio/beginner/words/beg-04-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-04-c-001",
+      "linkedWordId": "beg-04-w-002",
+      "category": "zinnetje",
+      "frontEs": "¿Tienes hermanos?",
+      "backNl": "Heb je broers of zussen?",
+      "hint": "Een vraag over iemands familie.",
+      "explanation": "Het mannelijke meervoud hermanos omvat broers én zussen.",
+      "audio": "/audio/beginner/cards/beg-04-c-001.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-04-c-002",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Estoy casado.",
+      "backNl": "Ik ben getrouwd.",
+      "hint": "Gaat over je burgerlijke staat.",
+      "explanation": "Een vrouw zegt casada. Ongetrouwd is soltero of soltera.",
+      "audio": "/audio/beginner/cards/beg-04-c-002.mp3",
+      "voiceId": "es-m-mateo",
+      "speakerGender": "m"
+    },
+    {
+      "id": "beg-04-c-003",
+      "linkedWordId": "beg-04-w-005",
+      "category": "werkwoordsvorm",
+      "frontEs": "nosotros tenemos",
+      "backNl": "wij hebben",
+      "hint": "Een onregelmatig werkwoord, hier zonder klinkerwisseling.",
+      "explanation": "Tengo, tienes, tiene, tenemos, tenéis, tienen.",
+      "audio": "/audio/beginner/cards/beg-04-c-003.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-04-c-004",
+      "linkedWordId": null,
+      "category": "woordenschat",
+      "frontEs": "los abuelos",
+      "backNl": "de grootouders",
+      "hint": "De ouders van je ouders.",
+      "explanation": "Opa is el abuelo, oma is la abuela.",
+      "audio": "/audio/beginner/cards/beg-04-c-004.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-04-c-005",
+      "linkedWordId": "beg-04-w-005",
+      "category": "zinnetje",
+      "frontEs": "Tiene el pelo largo.",
+      "backNl": "Hij / zij heeft lang haar.",
+      "hint": "Een beschrijving van iemands uiterlijk.",
+      "explanation": "Haar is in het Spaans mannelijk: el pelo. Daarom largo.",
+      "audio": "/audio/beginner/cards/beg-04-c-005.mp3",
+      "voiceId": "es-m-mateo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-04-s-001",
+      "es": "Mi hermano tiene veinte años.",
+      "nl": "Mijn broer is twintig jaar.",
+      "literalNl": "Mijn broer heeft twintig jaren.",
+      "wordBreakdown": [
+        {
+          "es": "Mi hermano",
+          "nl": "mijn broer"
+        },
+        {
+          "es": "tiene",
+          "nl": "is (letterlijk: heeft)"
+        },
+        {
+          "es": "veinte años",
+          "nl": "twintig jaar"
+        }
+      ],
+      "grammarTip": "Leeftijd druk je uit met tener. Voor familieleden met mi staat geen lidwoord.",
+      "linkedWordIds": [
+        "beg-04-w-002",
+        "beg-04-w-005"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-04-s-001.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-04-s-001__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-04-s-002",
+      "es": "Mi madre es alta y muy simpática.",
+      "nl": "Mijn moeder is lang en heel aardig.",
+      "literalNl": "Mijn moeder is lang en heel sympathiek.",
+      "wordBreakdown": [
+        {
+          "es": "Mi madre",
+          "nl": "mijn moeder"
+        },
+        {
+          "es": "es",
+          "nl": "is"
+        },
+        {
+          "es": "alta",
+          "nl": "lang"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "muy simpática",
+          "nl": "heel aardig"
+        }
+      ],
+      "grammarTip": "Beide bijvoeglijke naamwoorden eindigen op -a, omdat madre vrouwelijk is.",
+      "linkedWordIds": [
+        "beg-04-w-003",
+        "beg-04-w-004"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-04-s-002.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-04-s-002__es-f-sofia.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-04-s-003",
+      "es": "Somos cinco en mi familia.",
+      "nl": "We zijn thuis met z'n vijven.",
+      "literalNl": "Wij-zijn vijf in mijn gezin.",
+      "wordBreakdown": [
+        {
+          "es": "Somos",
+          "nl": "we zijn"
+        },
+        {
+          "es": "cinco",
+          "nl": "met z'n vijven (letterlijk: vijf)"
+        },
+        {
+          "es": "en mi familia",
+          "nl": "in mijn gezin"
+        }
+      ],
+      "grammarTip": "Voor een aantal personen gebruik je ser, zonder voorzetsel voor het getal.",
+      "linkedWordIds": [
+        "beg-04-w-001"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-04-s-003.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-04-s-003__es-m-mateo.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-04-s-004",
+      "es": "Nuestra hija tiene los ojos azules.",
+      "nl": "Onze dochter heeft blauwe ogen.",
+      "literalNl": "Onze dochter heeft de ogen blauwe.",
+      "wordBreakdown": [
+        {
+          "es": "Nuestra hija",
+          "nl": "onze dochter"
+        },
+        {
+          "es": "tiene",
+          "nl": "heeft"
+        },
+        {
+          "es": "los ojos",
+          "nl": "de ogen"
+        },
+        {
+          "es": "azules",
+          "nl": "blauwe"
+        }
+      ],
+      "grammarTip": "Nuestra past zich aan hija aan. Bij lichaamsdelen staat een lidwoord: los ojos.",
+      "linkedWordIds": [
+        "beg-04-w-005"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-04-s-004.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-04-s-004__es-f-valeria.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-04-s-005",
+      "es": "Mis abuelos viven en un pueblo pequeño cerca del mar.",
+      "nl": "Mijn grootouders wonen in een klein dorp vlak bij zee.",
+      "literalNl": "Mijn grootouders wonen in een dorp klein dichtbij van-de zee.",
+      "wordBreakdown": [
+        {
+          "es": "Mis abuelos",
+          "nl": "mijn grootouders"
+        },
+        {
+          "es": "viven",
+          "nl": "wonen"
+        },
+        {
+          "es": "en un pueblo",
+          "nl": "in een dorp"
+        },
+        {
+          "es": "pequeño",
+          "nl": "klein"
+        },
+        {
+          "es": "cerca del mar",
+          "nl": "vlak bij zee"
+        }
+      ],
+      "grammarTip": "De + el smelt samen tot del. Dat is verplicht, net als a + el = al.",
+      "linkedWordIds": [],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-04-s-005.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-04-s-005__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    }
+  ],
+  "dialogues": []
+}

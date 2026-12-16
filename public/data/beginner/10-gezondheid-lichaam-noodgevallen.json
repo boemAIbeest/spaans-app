@@ -1,0 +1,305 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-10",
+  "title": "Gezondheid, Lichaam & Noodgevallen",
+  "description": "Je vertelt wat er pijn doet, redt je bij de dokter of apotheek en vraagt om hulp in nood.",
+  "grammarSummary": "**Doler (pijn doen)**\nDoler werkt net als gustar: het lichaamsdeel is het onderwerp.\n- Me duele la cabeza. (Mijn hoofd doet pijn.)\n- Me duelen los pies. (Mijn voeten doen pijn.)\nJe zegt la cabeza en niet mi cabeza. Me maakt al duidelijk om wie het gaat.\n\n**Tener + klacht**\n- Tengo fiebre. (Ik heb koorts.)\n- Tengo tos. (Ik moet hoesten.)\n- Tengo frío / calor. (Ik heb het koud / warm.)\n- Tengo sueño. (Ik heb slaap.)\n\n**Estar + toestand**\n- Estoy enfermo / enferma. (Ik ben ziek.)\n- Estoy cansado / cansada. (Ik ben moe.)\n\n**Advies en verplichting**\n- Tener que + heel werkwoord: Tiene que descansar. (U moet rusten.)\n- Hay que + heel werkwoord: Hay que beber mucha agua. (Je moet veel water drinken.)\n\n**In nood**\nHet alarmnummer in Spanje en in de hele EU is 112.\n- ¡Socorro! / ¡Ayuda! (Help!)\n- Llame a una ambulancia. (Bel een ambulance.)\n- Necesito un médico. (Ik heb een dokter nodig.)",
+  "words": [
+    {
+      "id": "beg-10-w-001",
+      "es": "la cabeza",
+      "nl": "het hoofd",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "dolor de cabeza",
+      "exampleNl": "hoofdpijn",
+      "note": "De z klinkt als th.",
+      "audio": "/audio/beginner/words/beg-10-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-10-w-002",
+      "es": "el médico",
+      "nl": "de dokter",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "ir al médico",
+      "exampleNl": "naar de dokter gaan",
+      "note": "Een vrouwelijke arts: la médica. 'El doctor' kan ook.",
+      "audio": "/audio/beginner/words/beg-10-w-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-10-w-003",
+      "es": "la farmacia",
+      "nl": "de apotheek",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una farmacia de guardia",
+      "exampleNl": "een apotheek met nachtdienst",
+      "note": "Te herkennen aan het groene kruis.",
+      "audio": "/audio/beginner/words/beg-10-w-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-10-w-004",
+      "es": "enfermo",
+      "nl": "ziek",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "Estoy enfermo.",
+      "exampleNl": "Ik ben ziek.",
+      "note": "Met estar. Een vrouw zegt enferma.",
+      "audio": "/audio/beginner/words/beg-10-w-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-10-w-005",
+      "es": "doler",
+      "nl": "pijn doen",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Me duele la espalda.",
+      "exampleNl": "Mijn rug doet pijn.",
+      "note": "De o wordt ue: duele, duelen.",
+      "audio": "/audio/beginner/words/beg-10-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-10-c-001",
+      "linkedWordId": "beg-10-w-005",
+      "category": "zinnetje",
+      "frontEs": "Me duele la cabeza.",
+      "backNl": "Ik heb hoofdpijn.",
+      "hint": "Je klacht bij de apotheek.",
+      "explanation": "Letterlijk: mij doet pijn het hoofd. Ook goed: Tengo dolor de cabeza.",
+      "audio": "/audio/beginner/cards/beg-10-c-001.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-10-c-002",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¡Llame a una ambulancia!",
+      "backNl": "Bel een ambulance!",
+      "hint": "Een noodgeval.",
+      "explanation": "Llame is de gebiedende wijs bij usted. Tegen een vriend zeg je: ¡Llama!",
+      "audio": "/audio/beginner/cards/beg-10-c-002.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-10-c-003",
+      "linkedWordId": "beg-10-w-002",
+      "category": "zinnetje",
+      "frontEs": "Necesito un médico.",
+      "backNl": "Ik heb een dokter nodig.",
+      "hint": "Er is snel hulp nodig.",
+      "explanation": "Necesitar krijgt het lijdend voorwerp direct achter zich, zonder voorzetsel.",
+      "audio": "/audio/beginner/cards/beg-10-c-003.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-10-c-004",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Tengo fiebre.",
+      "backNl": "Ik heb koorts.",
+      "hint": "De thermometer wijst 39 graden aan.",
+      "explanation": "Net als in het Nederlands: hebben + klacht, zonder lidwoord.",
+      "audio": "/audio/beginner/cards/beg-10-c-004.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-10-c-005",
+      "linkedWordId": null,
+      "category": "woordenschat",
+      "frontEs": "la receta",
+      "backNl": "het recept",
+      "hint": "Krijg je van de dokter.",
+      "explanation": "Het is ook het recept om mee te koken.",
+      "audio": "/audio/beginner/cards/beg-10-c-005.mp3",
+      "voiceId": "es-m-mateo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-10-s-001",
+      "es": "Estoy enferma y tengo fiebre.",
+      "nl": "Ik ben ziek en ik heb koorts.",
+      "literalNl": "Ik-ben ziek en ik-heb koorts.",
+      "wordBreakdown": [
+        {
+          "es": "Estoy",
+          "nl": "ik ben"
+        },
+        {
+          "es": "enferma",
+          "nl": "ziek (een vrouw spreekt)"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "tengo",
+          "nl": "ik heb"
+        },
+        {
+          "es": "fiebre",
+          "nl": "koorts"
+        }
+      ],
+      "grammarTip": "Ziek zijn is een toestand, dus estar. Een man zegt enfermo.",
+      "linkedWordIds": [
+        "beg-10-w-004"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-10-s-001.mp3",
+      "voiceId": "es-f-valeria",
+      "speakerGender": "v",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-10-s-001__es-f-sofia.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-10-s-002",
+      "es": "¿Dónde hay una farmacia?",
+      "nl": "Waar is er een apotheek?",
+      "literalNl": "Waar er-is een apotheek?",
+      "wordBreakdown": [
+        {
+          "es": "¿Dónde",
+          "nl": "waar"
+        },
+        {
+          "es": "hay",
+          "nl": "is er"
+        },
+        {
+          "es": "una farmacia?",
+          "nl": "een apotheek"
+        }
+      ],
+      "grammarTip": "Je weet niet of er een is, dus hay + una. Zoek je een bepaalde, dan zeg je: ¿Dónde está la farmacia?",
+      "linkedWordIds": [
+        "beg-10-w-003"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-10-s-002.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-10-s-002__es-f-sofia.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-10-s-003",
+      "es": "Me duelen mucho los pies.",
+      "nl": "Mijn voeten doen erg pijn.",
+      "literalNl": "Mij doen-pijn veel de voeten.",
+      "wordBreakdown": [
+        {
+          "es": "Me duelen",
+          "nl": "mij doen pijn"
+        },
+        {
+          "es": "mucho",
+          "nl": "erg"
+        },
+        {
+          "es": "los pies",
+          "nl": "de voeten"
+        }
+      ],
+      "grammarTip": "Los pies is meervoud en het onderwerp, dus duelen in plaats van duele.",
+      "linkedWordIds": [
+        "beg-10-w-005"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-10-s-003.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-10-s-003__es-m-mateo.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-10-s-004",
+      "es": "Tiene que tomar esta pastilla dos veces al día.",
+      "nl": "U moet deze pil twee keer per dag innemen.",
+      "literalNl": "U-heeft te nemen deze pil twee keren op-de dag.",
+      "wordBreakdown": [
+        {
+          "es": "Tiene que",
+          "nl": "u moet"
+        },
+        {
+          "es": "tomar",
+          "nl": "innemen"
+        },
+        {
+          "es": "esta pastilla",
+          "nl": "deze pil"
+        },
+        {
+          "es": "dos veces",
+          "nl": "twee keer"
+        },
+        {
+          "es": "al día",
+          "nl": "per dag"
+        }
+      ],
+      "grammarTip": "Tener que is 'moeten'. 'Per dag' is al día.",
+      "linkedWordIds": [],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-10-s-004.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-10-s-004__es-f-valeria.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-10-s-005",
+      "es": "¡Socorro! Me han robado el móvil y la cartera.",
+      "nl": "Help! Mijn telefoon en portemonnee zijn gestolen.",
+      "literalNl": "Help! Mij zij-hebben gestolen de mobiel en de portemonnee.",
+      "wordBreakdown": [
+        {
+          "es": "¡Socorro!",
+          "nl": "help"
+        },
+        {
+          "es": "Me han robado",
+          "nl": "ze hebben van mij gestolen"
+        },
+        {
+          "es": "el móvil",
+          "nl": "de mobiele telefoon"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "la cartera",
+          "nl": "de portemonnee"
+        }
+      ],
+      "grammarTip": "Het Spaans zegt 'ze hebben mij ... gestolen'. Wie 'ze' zijn, blijft open.",
+      "linkedWordIds": [],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-10-s-005.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-10-s-005__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    }
+  ],
+  "dialogues": []
+}

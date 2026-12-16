@@ -1,0 +1,290 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-07",
+  "title": "Reizen, Richting & Vervoer",
+  "description": "Je koopt een kaartje, vraagt de weg en begrijpt aanwijzingen onderweg.",
+  "grammarSummary": "**Ir (gaan)**\n- voy, vas, va\n- vamos, vais, van\nNa ir komt a voor je bestemming: Voy a Madrid. A + el wordt al: Voy al aeropuerto.\n\n**Vervoer**\nMet en zeg je waarmee je reist: en tren, en coche, en autobús, en avión. Uitzondering: a pie (te voet).\n\n**De weg vragen**\n- ¿Dónde está la estación? (Waar is het station?)\n- ¿Cómo llego a la playa? (Hoe kom ik bij het strand?)\n- ¿Está lejos? (Is het ver?)\n\n**Aanwijzingen begrijpen (usted)**\n- Siga todo recto. (Ga rechtdoor.)\n- Gire a la derecha. (Sla rechtsaf.)\n- Gire a la izquierda. (Sla linksaf.)\n- Tome la primera calle. (Neem de eerste straat.)\n- Cruce la plaza. (Steek het plein over.)\nInformeel hoor je: sigue, gira, toma, cruza.\n\n**Pas op**\nDerecho kan 'rechtdoor' of 'recht' betekenen, a la derecha is altijd 'rechtsaf'.",
+  "words": [
+    {
+      "id": "beg-07-w-001",
+      "es": "el tren",
+      "nl": "de trein",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "El tren sale a las diez.",
+      "exampleNl": "De trein vertrekt om tien uur.",
+      "note": "De hogesnelheidstrein heet AVE.",
+      "audio": "/audio/beginner/words/beg-07-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-07-w-002",
+      "es": "la estación",
+      "nl": "het station",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "la estación de tren",
+      "exampleNl": "het treinstation",
+      "note": "Betekent ook 'seizoen'. Meervoud: estaciones.",
+      "audio": "/audio/beginner/words/beg-07-w-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-07-w-003",
+      "es": "el billete",
+      "nl": "het kaartje",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "un billete de ida y vuelta",
+      "exampleNl": "een retourtje",
+      "note": "Betekent ook 'bankbiljet'.",
+      "audio": "/audio/beginner/words/beg-07-w-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-07-w-004",
+      "es": "la calle",
+      "nl": "de straat",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "la segunda calle",
+      "exampleNl": "de tweede straat",
+      "note": "Eindigt op -e en is vrouwelijk: la calle.",
+      "audio": "/audio/beginner/words/beg-07-w-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-07-w-005",
+      "es": "ir",
+      "nl": "gaan",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Voy a la playa.",
+      "exampleNl": "Ik ga naar het strand.",
+      "note": "Heel onregelmatig: voy, vas, va, vamos, vais, van.",
+      "audio": "/audio/beginner/words/beg-07-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-07-c-001",
+      "linkedWordId": "beg-07-w-002",
+      "category": "zinnetje",
+      "frontEs": "¿Cómo llego a la estación?",
+      "backNl": "Hoe kom ik bij het station?",
+      "hint": "Je vraagt de weg.",
+      "explanation": "Llegar betekent 'aankomen'. Letterlijk: hoe kom ik aan bij het station?",
+      "audio": "/audio/beginner/cards/beg-07-c-001.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-07-c-002",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Todo recto.",
+      "backNl": "Rechtdoor.",
+      "hint": "Een aanwijzing onderweg.",
+      "explanation": "Vaak hoor je: Siga todo recto (ga rechtdoor).",
+      "audio": "/audio/beginner/cards/beg-07-c-002.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-07-c-003",
+      "linkedWordId": "beg-07-w-003",
+      "category": "zinnetje",
+      "frontEs": "Un billete de ida y vuelta, por favor.",
+      "backNl": "Een retourtje, alstublieft.",
+      "hint": "Je staat aan het loket.",
+      "explanation": "Ida is de heenreis, vuelta de terugreis. Een enkeltje is un billete de ida.",
+      "audio": "/audio/beginner/cards/beg-07-c-003.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-07-c-004",
+      "linkedWordId": null,
+      "category": "woordenschat",
+      "frontEs": "a la izquierda",
+      "backNl": "naar links / aan de linkerkant",
+      "hint": "Een richting.",
+      "explanation": "Het tegenovergestelde is a la derecha (rechts).",
+      "audio": "/audio/beginner/cards/beg-07-c-004.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-07-c-005",
+      "linkedWordId": "beg-07-w-005",
+      "category": "werkwoordsvorm",
+      "frontEs": "nosotros vamos",
+      "backNl": "wij gaan",
+      "hint": "Een heel onregelmatig werkwoord.",
+      "explanation": "¡Vamos! betekent ook: kom op, we gaan!",
+      "audio": "/audio/beginner/cards/beg-07-c-005.mp3",
+      "voiceId": "es-m-mateo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-07-s-001",
+      "es": "¿A qué hora sale el tren a Sevilla?",
+      "nl": "Hoe laat vertrekt de trein naar Sevilla?",
+      "literalNl": "Op welk uur vertrekt de trein naar Sevilla?",
+      "wordBreakdown": [
+        {
+          "es": "¿A qué hora",
+          "nl": "hoe laat"
+        },
+        {
+          "es": "sale",
+          "nl": "vertrekt"
+        },
+        {
+          "es": "el tren",
+          "nl": "de trein"
+        },
+        {
+          "es": "a Sevilla?",
+          "nl": "naar Sevilla"
+        }
+      ],
+      "grammarTip": "Salir is vertrekken, llegar is aankomen. A betekent hier eerst 'om' en daarna 'naar'.",
+      "linkedWordIds": [
+        "beg-07-w-001"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-07-s-001.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-07-s-001__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-07-s-002",
+      "es": "Vamos a la playa en autobús.",
+      "nl": "We gaan met de bus naar het strand.",
+      "literalNl": "Wij-gaan naar het strand in bus.",
+      "wordBreakdown": [
+        {
+          "es": "Vamos",
+          "nl": "we gaan"
+        },
+        {
+          "es": "a la playa",
+          "nl": "naar het strand"
+        },
+        {
+          "es": "en autobús",
+          "nl": "met de bus"
+        }
+      ],
+      "grammarTip": "Voor een vervoermiddel gebruik je en zonder lidwoord.",
+      "linkedWordIds": [
+        "beg-07-w-005"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-07-s-002.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-07-s-002__es-f-sofia.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-07-s-003",
+      "es": "Gire a la derecha en la segunda calle.",
+      "nl": "Sla bij de tweede straat rechtsaf.",
+      "literalNl": "Draai naar de rechterkant in de tweede straat.",
+      "wordBreakdown": [
+        {
+          "es": "Gire",
+          "nl": "sla af (beleefd)"
+        },
+        {
+          "es": "a la derecha",
+          "nl": "naar rechts"
+        },
+        {
+          "es": "en la segunda calle",
+          "nl": "bij de tweede straat"
+        }
+      ],
+      "grammarTip": "Gire is de gebiedende wijs bij usted. Een vriend zou gira zeggen.",
+      "linkedWordIds": [
+        "beg-07-w-004"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-07-s-003.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-07-s-003__es-m-mateo.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-07-s-004",
+      "es": "Perdone, ¿está lejos el aeropuerto?",
+      "nl": "Pardon, is het vliegveld ver weg?",
+      "literalNl": "Pardon, bevindt-zich ver het vliegveld?",
+      "wordBreakdown": [
+        {
+          "es": "Perdone",
+          "nl": "pardon (beleefd)"
+        },
+        {
+          "es": "¿está",
+          "nl": "is"
+        },
+        {
+          "es": "lejos",
+          "nl": "ver weg"
+        },
+        {
+          "es": "el aeropuerto?",
+          "nl": "het vliegveld"
+        }
+      ],
+      "grammarTip": "In een vraag staat het onderwerp vaak achteraan. Estar, omdat het om een plaats gaat.",
+      "linkedWordIds": [],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-07-s-004.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-07-s-004__es-f-valeria.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-07-s-005",
+      "es": "Tiene que cambiar de tren en Zaragoza.",
+      "nl": "U moet in Zaragoza overstappen.",
+      "literalNl": "U-heeft te wisselen van trein in Zaragoza.",
+      "wordBreakdown": [
+        {
+          "es": "Tiene que",
+          "nl": "u moet"
+        },
+        {
+          "es": "cambiar de tren",
+          "nl": "overstappen (letterlijk: van trein wisselen)"
+        },
+        {
+          "es": "en Zaragoza",
+          "nl": "in Zaragoza"
+        }
+      ],
+      "grammarTip": "Tener que + heel werkwoord betekent 'moeten'. Je hoort het veel op reis.",
+      "linkedWordIds": [
+        "beg-07-w-001"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-07-s-005.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-07-s-005__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    }
+  ],
+  "dialogues": []
+}

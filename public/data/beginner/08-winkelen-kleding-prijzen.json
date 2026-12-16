@@ -1,0 +1,307 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-08",
+  "title": "Winkelen, Kleding & Prijzen",
+  "description": "Je vraagt naar prijzen en maten, past kleding en rekent af.",
+  "grammarSummary": "**Dit en dat**\n- este / esta (deze, dit), estos / estas (meervoud)\n- ese / esa (die, dat), esos / esas (meervoud)\n- aquel / aquella (die daar, verder weg)\nHet woord past zich aan het zelfstandig naamwoord aan: esta camisa, estos zapatos.\n\n**Hem, haar, het, ze**\n- lo (hem, het), la (haar, het)\n- los / las (ze)\nDeze woorden staan vóór het werkwoord. ¿La camisa? La compro. (Het overhemd? Ik koop het.)\n\n**Prijzen vragen**\n- ¿Cuánto cuesta? (Wat kost het? Eén ding.)\n- ¿Cuánto cuestan? (Wat kosten ze? Meer dingen.)\n- ¿Cuánto es? (Hoeveel is het samen?)\nCostar wisselt van klinker: o wordt ue.\n\n**Kleuren**\nKleuren passen zich aan: rojo, roja, rojos, rojas. Kleuren op -e of een medeklinker krijgen alleen een meervoud: verde, verdes en azul, azules.\n\n**Vergelijken**\n- más barato que (goedkoper dan)\n- menos caro que (minder duur dan)\n- demasiado grande (te groot)",
+  "words": [
+    {
+      "id": "beg-08-w-001",
+      "es": "la tienda",
+      "nl": "de winkel",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una tienda de ropa",
+      "exampleNl": "een kledingwinkel",
+      "note": "Betekent ook 'tent'.",
+      "audio": "/audio/beginner/words/beg-08-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-08-w-002",
+      "es": "la camisa",
+      "nl": "het overhemd",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una camisa blanca",
+      "exampleNl": "een wit overhemd",
+      "note": "Een T-shirt is 'una camiseta'.",
+      "audio": "/audio/beginner/words/beg-08-w-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-08-w-003",
+      "es": "los zapatos",
+      "nl": "de schoenen",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "zapatos negros",
+      "exampleNl": "zwarte schoenen",
+      "note": "Eén schoen: el zapato. De z klinkt als th.",
+      "audio": "/audio/beginner/words/beg-08-w-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-08-w-004",
+      "es": "barato",
+      "nl": "goedkoop",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "una falda barata",
+      "exampleNl": "een goedkope rok",
+      "note": "Het tegenovergestelde is caro (duur).",
+      "audio": "/audio/beginner/words/beg-08-w-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-08-w-005",
+      "es": "comprar",
+      "nl": "kopen",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "comprar ropa",
+      "exampleNl": "kleren kopen",
+      "note": "Regelmatig op -ar. Verkopen is 'vender'.",
+      "audio": "/audio/beginner/words/beg-08-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-08-c-001",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Cuánto cuesta?",
+      "backNl": "Hoeveel kost het?",
+      "hint": "Er hangt geen prijskaartje aan.",
+      "explanation": "Gaat het om meer dingen, dan zeg je: ¿Cuánto cuestan?",
+      "audio": "/audio/beginner/cards/beg-08-c-001.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-08-c-002",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Me lo puedo probar?",
+      "backNl": "Mag ik het passen?",
+      "hint": "Je wilt naar het pashokje.",
+      "explanation": "Lo slaat op iets mannelijks. Bij la camisa zeg je: ¿Me la puedo probar?",
+      "audio": "/audio/beginner/cards/beg-08-c-002.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-08-c-003",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Solo estoy mirando, gracias.",
+      "backNl": "Ik kijk alleen even, dank u.",
+      "hint": "De verkoper biedt hulp aan.",
+      "explanation": "Estar + mirando beschrijft wat je op dit moment aan het doen bent.",
+      "audio": "/audio/beginner/cards/beg-08-c-003.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-08-c-004",
+      "linkedWordId": null,
+      "category": "woordenschat",
+      "frontEs": "la talla",
+      "backNl": "de (kleding)maat",
+      "hint": "Bijvoorbeeld M of 38.",
+      "explanation": "Voor schoenen gebruik je el número: ¿Qué número tiene?",
+      "audio": "/audio/beginner/cards/beg-08-c-004.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-08-c-005",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Me queda grande.",
+      "backNl": "Het is me te groot.",
+      "hint": "Je staat in het pashokje.",
+      "explanation": "Quedar gaat over hoe iets past. Te klein: me queda pequeño.",
+      "audio": "/audio/beginner/cards/beg-08-c-005.mp3",
+      "voiceId": "es-m-mateo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-08-s-001",
+      "es": "¿Cuánto cuesta esta camisa?",
+      "nl": "Hoeveel kost dit overhemd?",
+      "literalNl": "Hoeveel kost dit overhemd?",
+      "wordBreakdown": [
+        {
+          "es": "¿Cuánto",
+          "nl": "hoeveel"
+        },
+        {
+          "es": "cuesta",
+          "nl": "kost"
+        },
+        {
+          "es": "esta camisa?",
+          "nl": "dit overhemd"
+        }
+      ],
+      "grammarTip": "Camisa is vrouwelijk, dus esta. Voor een mannelijk woord zeg je este.",
+      "linkedWordIds": [
+        "beg-08-w-002"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-08-s-001.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-08-s-001__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-08-s-002",
+      "es": "Los zapatos negros son muy baratos.",
+      "nl": "De zwarte schoenen zijn heel goedkoop.",
+      "literalNl": "De schoenen zwarte zijn heel goedkope.",
+      "wordBreakdown": [
+        {
+          "es": "Los zapatos",
+          "nl": "de schoenen"
+        },
+        {
+          "es": "negros",
+          "nl": "zwarte"
+        },
+        {
+          "es": "son",
+          "nl": "zijn"
+        },
+        {
+          "es": "muy baratos",
+          "nl": "heel goedkoop"
+        }
+      ],
+      "grammarTip": "Alles staat in het mannelijk meervoud: los, negros, baratos.",
+      "linkedWordIds": [
+        "beg-08-w-003",
+        "beg-08-w-004"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-08-s-002.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-08-s-002__es-f-sofia.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-08-s-003",
+      "es": "¿Tiene esta falda en una talla más grande?",
+      "nl": "Heeft u deze rok in een grotere maat?",
+      "literalNl": "Heeft-u deze rok in een maat meer grote?",
+      "wordBreakdown": [
+        {
+          "es": "¿Tiene",
+          "nl": "heeft u"
+        },
+        {
+          "es": "esta falda",
+          "nl": "deze rok"
+        },
+        {
+          "es": "en una talla",
+          "nl": "in een maat"
+        },
+        {
+          "es": "más grande?",
+          "nl": "groter (letterlijk: meer groot)"
+        }
+      ],
+      "grammarTip": "Een vergrotende trap maak je met más: más grande is 'groter'.",
+      "linkedWordIds": [],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-08-s-003.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-08-s-003__es-m-mateo.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-08-s-004",
+      "es": "Me gusta el abrigo azul, lo compro.",
+      "nl": "Ik vind de blauwe jas mooi, ik neem hem.",
+      "literalNl": "Mij bevalt de jas blauwe, hem ik-koop.",
+      "wordBreakdown": [
+        {
+          "es": "Me gusta",
+          "nl": "ik vind mooi (letterlijk: mij bevalt)"
+        },
+        {
+          "es": "el abrigo azul",
+          "nl": "de blauwe jas"
+        },
+        {
+          "es": "lo",
+          "nl": "hem"
+        },
+        {
+          "es": "compro",
+          "nl": "ik koop"
+        }
+      ],
+      "grammarTip": "Lo vervangt el abrigo en staat vóór het werkwoord.",
+      "linkedWordIds": [
+        "beg-08-w-005"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-08-s-004.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-08-s-004__es-f-valeria.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-08-s-005",
+      "es": "Esta tienda es más cara que la otra, pero la ropa es mejor.",
+      "nl": "Deze winkel is duurder dan de andere, maar de kleren zijn beter.",
+      "literalNl": "Deze winkel is meer dure dan de andere, maar de kleding is beter.",
+      "wordBreakdown": [
+        {
+          "es": "Esta tienda",
+          "nl": "deze winkel"
+        },
+        {
+          "es": "es más cara",
+          "nl": "is duurder"
+        },
+        {
+          "es": "que la otra",
+          "nl": "dan de andere"
+        },
+        {
+          "es": "pero",
+          "nl": "maar"
+        },
+        {
+          "es": "la ropa",
+          "nl": "de kleren"
+        },
+        {
+          "es": "es mejor",
+          "nl": "zijn beter (letterlijk: is beter)"
+        }
+      ],
+      "grammarTip": "Más ... que betekent '...er dan'. Mejor (beter) is onregelmatig, net als peor (slechter). Ropa is enkelvoud.",
+      "linkedWordIds": [
+        "beg-08-w-001"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-08-s-005.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-08-s-005__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    }
+  ],
+  "dialogues": []
+}

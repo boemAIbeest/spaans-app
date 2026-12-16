@@ -1,0 +1,1992 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-01",
+  "title": "Begroetingen & Voorstellen",
+  "description": "Je begroet mensen, stelt jezelf voor en vertelt waar je vandaan komt en welke talen je spreekt.",
+  "grammarSummary": "**Persoonlijke voornaamwoorden**\nyo (ik), tú (jij), él / ella / usted (hij / zij / u), nosotros (wij), vosotros (jullie), ellos / ellas / ustedes (zij / u, meervoud).\nIn het Spaans laat je het voornaamwoord meestal weg: de uitgang van het werkwoord zegt al wie het is. 'Soy Ana' is dus compleet.\n\n**Ser (zijn): wie of wat je bent**\n- yo soy\n- tú eres\n- él / ella / usted es\n- nosotros somos\n- vosotros sois\n- ellos / ellas / ustedes son\nGebruik ser voor je naam, herkomst, beroep en eigenschappen.\n\n**Llamarse (heten)**\n- me llamo (ik heet)\n- te llamas (jij heet)\n- se llama (hij, zij heet / u heet)\nLetterlijk zeg je 'ik noem mij'. Daarom staat er altijd me, te of se voor.\n\n**Tú of usted?**\nTú is informeel, usted is beleefd. Bij usted hoort de werkwoordsvorm van hij/zij: ¿Cómo se llama usted?\n\n**Leestekens**\nEen vraag begint met ¿ en een uitroep met ¡.",
+  "words": [
+    {
+      "id": "beg-01-w-001",
+      "es": "hola",
+      "nl": "hallo",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "¡Hola, Marta!",
+      "exampleNl": "Hallo, Marta!",
+      "note": "De h spreek je nooit uit: 'ola'.",
+      "audio": "/audio/beginner/words/beg-01-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-w-002",
+      "es": "buenos días",
+      "nl": "goedemorgen",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "Buenos días, señor.",
+      "exampleNl": "Goedemorgen, meneer.",
+      "note": "Letterlijk 'goede dagen'. Je zegt het tot aan de lunch, rond 14 uur.",
+      "audio": "/audio/beginner/words/beg-01-w-002.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-w-003",
+      "es": "buenas tardes",
+      "nl": "goedemiddag",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "Buenas tardes a todos.",
+      "exampleNl": "Goedemiddag allemaal.",
+      "note": "Van de lunch tot het donker wordt, dus ook vroeg in de avond.",
+      "audio": "/audio/beginner/words/beg-01-w-003.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-w-004",
+      "es": "buenas noches",
+      "nl": "goedenavond / welterusten",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "Buenas noches, mamá.",
+      "exampleNl": "Welterusten, mama.",
+      "note": "Zowel begroeting in de avond als wens voor het slapengaan.",
+      "audio": "/audio/beginner/words/beg-01-w-004.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-w-005",
+      "es": "adiós",
+      "nl": "dag / tot ziens",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "Adiós, Pedro.",
+      "exampleNl": "Dag, Pedro.",
+      "note": "De klemtoon ligt op de laatste lettergreep: a-DIÓS.",
+      "audio": "/audio/beginner/words/beg-01-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-w-006",
+      "es": "hasta luego",
+      "nl": "tot straks / tot later",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "¡Hasta luego, Ana!",
+      "exampleNl": "Tot later, Ana!",
+      "note": "Spanjaarden zeggen dit ook als ze je niet per se terugzien.",
+      "audio": "/audio/beginner/words/beg-01-w-006.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-w-007",
+      "es": "hasta mañana",
+      "nl": "tot morgen",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "Hasta mañana, chicos.",
+      "exampleNl": "Tot morgen, jongens.",
+      "note": "De ñ klinkt als 'nj' in 'oranje'.",
+      "audio": "/audio/beginner/words/beg-01-w-007.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-w-008",
+      "es": "por favor",
+      "nl": "alstublieft / alsjeblieft",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "Un café, por favor.",
+      "exampleNl": "Een koffie, alstublieft.",
+      "note": "Alleen als je iets vraagt, niet als je iets aangeeft.",
+      "audio": "/audio/beginner/words/beg-01-w-008.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-w-009",
+      "es": "gracias",
+      "nl": "bedankt",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "Muchas gracias.",
+      "exampleNl": "Heel erg bedankt.",
+      "note": "In Spanje klinkt de c als de Engelse 'th' in 'think'.",
+      "audio": "/audio/beginner/words/beg-01-w-009.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-w-010",
+      "es": "de nada",
+      "nl": "graag gedaan",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "Gracias. — De nada.",
+      "exampleNl": "Bedankt. — Graag gedaan.",
+      "note": "Letterlijk 'van niets'.",
+      "audio": "/audio/beginner/words/beg-01-w-010.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-w-011",
+      "es": "perdón",
+      "nl": "sorry / pardon",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "Perdón, ¿habla español?",
+      "exampleNl": "Pardon, spreekt u Spaans?",
+      "note": "Handig om iemand aan te spreken én om je te verontschuldigen.",
+      "audio": "/audio/beginner/words/beg-01-w-011.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-w-012",
+      "es": "encantado",
+      "nl": "aangenaam",
+      "pos": "uitdrukking",
+      "gender": null,
+      "exampleEs": "Encantado, soy Luis.",
+      "exampleNl": "Aangenaam, ik ben Luis.",
+      "note": "Een man zegt encantado, een vrouw zegt encantada.",
+      "audio": "/audio/beginner/words/beg-01-w-012.mp3",
+      "voiceId": "es-m-diego",
+      "speakerGender": "m"
+    },
+    {
+      "id": "beg-01-w-013",
+      "es": "sí",
+      "nl": "ja",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "Sí, claro.",
+      "exampleNl": "Ja, natuurlijk.",
+      "note": "Mét accent. Zonder accent betekent 'si' als of indien.",
+      "audio": "/audio/beginner/words/beg-01-w-013.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-w-014",
+      "es": "no",
+      "nl": "nee / niet",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "No, gracias.",
+      "exampleNl": "Nee, bedankt.",
+      "note": "Eén woord voor zowel 'nee' als 'niet'.",
+      "audio": "/audio/beginner/words/beg-01-w-014.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-w-015",
+      "es": "bien",
+      "nl": "goed",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "Estoy bien.",
+      "exampleNl": "Het gaat goed met me.",
+      "note": "Zegt hóé iets gaat. Een goed boek is 'un buen libro'.",
+      "audio": "/audio/beginner/words/beg-01-w-015.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-w-016",
+      "es": "mal",
+      "nl": "slecht",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "Hoy estoy mal.",
+      "exampleNl": "Vandaag gaat het slecht met me.",
+      "note": "Het tegenovergestelde van bien.",
+      "audio": "/audio/beginner/words/beg-01-w-016.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-w-017",
+      "es": "muy",
+      "nl": "heel / erg",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "muy bien",
+      "exampleNl": "heel goed",
+      "note": "Staat voor een bijvoeglijk naamwoord of bijwoord.",
+      "audio": "/audio/beginner/words/beg-01-w-017.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-w-018",
+      "es": "también",
+      "nl": "ook",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "Yo también.",
+      "exampleNl": "Ik ook.",
+      "note": "Samengesteld uit tan + bien: 'even goed'.",
+      "audio": "/audio/beginner/words/beg-01-w-018.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-w-019",
+      "es": "el nombre",
+      "nl": "de naam",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "mi nombre",
+      "exampleNl": "mijn naam",
+      "note": "Meestal de voornaam. Eindigt op -e, dus leer 'el' mee.",
+      "audio": "/audio/beginner/words/beg-01-w-019.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-w-020",
+      "es": "el apellido",
+      "nl": "de achternaam",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "mi apellido",
+      "exampleNl": "mijn achternaam",
+      "note": "Spanjaarden hebben er twee: een van elke ouder. De ll klinkt ongeveer als 'j'.",
+      "audio": "/audio/beginner/words/beg-01-w-020.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-w-021",
+      "es": "el señor",
+      "nl": "de meneer",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "el señor García",
+      "exampleNl": "meneer García",
+      "note": "Als je iemand rechtstreeks aanspreekt, valt 'el' weg.",
+      "audio": "/audio/beginner/words/beg-01-w-021.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-w-022",
+      "es": "la señora",
+      "nl": "de mevrouw",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "la señora López",
+      "exampleNl": "mevrouw López",
+      "note": "Afkorting: Sra. Een meneer is Sr.",
+      "audio": "/audio/beginner/words/beg-01-w-022.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-w-023",
+      "es": "el amigo",
+      "nl": "de vriend",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "mi amigo Juan",
+      "exampleNl": "mijn vriend Juan",
+      "note": "Een gewone vriend. Je partner is 'mi novio'.",
+      "audio": "/audio/beginner/words/beg-01-w-023.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-w-024",
+      "es": "la amiga",
+      "nl": "de vriendin",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una buena amiga",
+      "exampleNl": "een goede vriendin",
+      "note": "Een gewone vriendin. Je partner is 'mi novia'.",
+      "audio": "/audio/beginner/words/beg-01-w-024.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-w-025",
+      "es": "el país",
+      "nl": "het land",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "un país bonito",
+      "exampleNl": "een mooi land",
+      "note": "Twee lettergrepen: pa-ÍS.",
+      "audio": "/audio/beginner/words/beg-01-w-025.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-w-026",
+      "es": "la ciudad",
+      "nl": "de stad",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una ciudad grande",
+      "exampleNl": "een grote stad",
+      "note": "Woorden op -dad zijn vrouwelijk.",
+      "audio": "/audio/beginner/words/beg-01-w-026.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-w-027",
+      "es": "el idioma",
+      "nl": "de taal",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "un idioma nuevo",
+      "exampleNl": "een nieuwe taal",
+      "note": "Let op: eindigt op -a, maar is mannelijk!",
+      "audio": "/audio/beginner/words/beg-01-w-027.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-w-028",
+      "es": "ser",
+      "nl": "zijn",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Soy Thomas.",
+      "exampleNl": "Ik ben Thomas.",
+      "note": "Voor wie of wat je bent. Onregelmatig: soy, eres, es.",
+      "audio": "/audio/beginner/words/beg-01-w-028.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-w-029",
+      "es": "llamarse",
+      "nl": "heten",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Me llamo Eva.",
+      "exampleNl": "Ik heet Eva.",
+      "note": "Letterlijk 'zichzelf noemen'.",
+      "audio": "/audio/beginner/words/beg-01-w-029.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-w-030",
+      "es": "vivir",
+      "nl": "wonen / leven",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Vivo en Gante.",
+      "exampleNl": "Ik woon in Gent.",
+      "note": "Regelmatig werkwoord op -ir. De v klinkt als een zachte b.",
+      "audio": "/audio/beginner/words/beg-01-w-030.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-w-031",
+      "es": "hablar",
+      "nl": "spreken / praten",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Hablo español.",
+      "exampleNl": "Ik spreek Spaans.",
+      "note": "Regelmatig werkwoord op -ar. De h hoor je niet.",
+      "audio": "/audio/beginner/words/beg-01-w-031.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-w-032",
+      "es": "aprender",
+      "nl": "leren",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Aprendo español.",
+      "exampleNl": "Ik leer Spaans.",
+      "note": "Leren als leerling. Lesgeven is 'enseñar'.",
+      "audio": "/audio/beginner/words/beg-01-w-032.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-w-033",
+      "es": "neerlandés",
+      "nl": "Nederlands",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "un amigo neerlandés",
+      "exampleNl": "een Nederlandse vriend",
+      "note": "Vrouwelijk: neerlandesa. Holandés hoor je ook veel.",
+      "audio": "/audio/beginner/words/beg-01-w-033.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-w-034",
+      "es": "español",
+      "nl": "Spaans",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "la comida española",
+      "exampleNl": "het Spaanse eten",
+      "note": "Talen en nationaliteiten krijgen in het Spaans een kleine letter.",
+      "audio": "/audio/beginner/words/beg-01-w-034.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-w-035",
+      "es": "de",
+      "nl": "van / uit",
+      "pos": "voorzetsel",
+      "gender": null,
+      "exampleEs": "Soy de Utrecht.",
+      "exampleNl": "Ik kom uit Utrecht.",
+      "note": "Ser + de vertelt waar je vandaan komt.",
+      "audio": "/audio/beginner/words/beg-01-w-035.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-w-036",
+      "es": "en",
+      "nl": "in / op",
+      "pos": "voorzetsel",
+      "gender": null,
+      "exampleEs": "en Madrid",
+      "exampleNl": "in Madrid",
+      "note": "Werkt voor zowel 'in' als 'op'.",
+      "audio": "/audio/beginner/words/beg-01-w-036.mp3",
+      "voiceId": "es-f-valeria"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-01-c-001",
+      "linkedWordId": "beg-01-w-029",
+      "category": "zinnetje",
+      "frontEs": "¿Cómo te llamas?",
+      "backNl": "Hoe heet je?",
+      "hint": "Een vraag aan iemand van je eigen leeftijd.",
+      "explanation": "Letterlijk: hoe noem jij je? Te hoort bij tú, dus dit is informeel.",
+      "audio": "/audio/beginner/cards/beg-01-c-001.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-c-002",
+      "linkedWordId": "beg-01-w-029",
+      "category": "zinnetje",
+      "frontEs": "¿Cómo se llama usted?",
+      "backNl": "Hoe heet u?",
+      "hint": "De beleefde vorm.",
+      "explanation": "Met usted gebruik je se llama, dezelfde vorm als bij hij en zij.",
+      "audio": "/audio/beginner/cards/beg-01-c-002.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-c-003",
+      "linkedWordId": "beg-01-w-029",
+      "category": "zinnetje",
+      "frontEs": "Me llamo Sofía.",
+      "backNl": "Ik heet Sofía.",
+      "hint": "Zo stel je jezelf voor.",
+      "explanation": "Je hebt 'yo' niet nodig: llamo kan hier alleen ik zijn.",
+      "audio": "/audio/beginner/cards/beg-01-c-003.mp3",
+      "voiceId": "es-f-sofia",
+      "speakerGender": "v"
+    },
+    {
+      "id": "beg-01-c-004",
+      "linkedWordId": "beg-01-w-035",
+      "category": "zinnetje",
+      "frontEs": "¿De dónde eres?",
+      "backNl": "Waar kom je vandaan?",
+      "hint": "Gaat over iemands herkomst.",
+      "explanation": "Letterlijk: van waar ben je? Het voorzetsel de staat vooraan.",
+      "audio": "/audio/beginner/cards/beg-01-c-004.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-c-005",
+      "linkedWordId": "beg-01-w-028",
+      "category": "zinnetje",
+      "frontEs": "Soy de los Países Bajos.",
+      "backNl": "Ik kom uit Nederland.",
+      "hint": "Het antwoord op een vraag over je herkomst.",
+      "explanation": "Los Países Bajos betekent letterlijk 'de lage landen'.",
+      "audio": "/audio/beginner/cards/beg-01-c-005.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-c-006",
+      "linkedWordId": "beg-01-w-028",
+      "category": "zinnetje",
+      "frontEs": "Soy de Bélgica.",
+      "backNl": "Ik kom uit België.",
+      "hint": "Je vertelt uit welk land je komt.",
+      "explanation": "De g voor een i klinkt als onze harde g.",
+      "audio": "/audio/beginner/cards/beg-01-c-006.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-c-007",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Qué tal?",
+      "backNl": "Hoe gaat het?",
+      "hint": "Korte, informele vraag na een begroeting.",
+      "explanation": "Je kunt het tegen bijna iedereen zeggen. Antwoord: Muy bien, ¿y tú?",
+      "audio": "/audio/beginner/cards/beg-01-c-007.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-c-008",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Cómo está usted?",
+      "backNl": "Hoe gaat het met u?",
+      "hint": "De beleefde manier om te vragen hoe iemand zich voelt.",
+      "explanation": "Hier staat estar en niet ser, omdat het over een toestand gaat.",
+      "audio": "/audio/beginner/cards/beg-01-c-008.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-c-009",
+      "linkedWordId": "beg-01-w-017",
+      "category": "zinnetje",
+      "frontEs": "Muy bien, gracias. ¿Y tú?",
+      "backNl": "Heel goed, dank je. En met jou?",
+      "hint": "Een antwoord met een vraag terug.",
+      "explanation": "Tegen iemand die je met u aanspreekt, zeg je: ¿Y usted?",
+      "audio": "/audio/beginner/cards/beg-01-c-009.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-c-010",
+      "linkedWordId": "beg-01-w-012",
+      "category": "zinnetje",
+      "frontEs": "Mucho gusto.",
+      "backNl": "Aangenaam kennis te maken.",
+      "hint": "Zeg je bij een eerste ontmoeting.",
+      "explanation": "Letterlijk: veel genoegen. Mannen en vrouwen zeggen precies hetzelfde.",
+      "audio": "/audio/beginner/cards/beg-01-c-010.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-c-011",
+      "linkedWordId": "beg-01-w-031",
+      "category": "zinnetje",
+      "frontEs": "¿Hablas inglés?",
+      "backNl": "Spreek je Engels?",
+      "hint": "Een vraag over een taal.",
+      "explanation": "Een vraag heeft vaak dezelfde woordvolgorde als een gewone zin. Je stem gaat omhoog.",
+      "audio": "/audio/beginner/cards/beg-01-c-011.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-01-c-012",
+      "linkedWordId": "beg-01-w-031",
+      "category": "zinnetje",
+      "frontEs": "Hablo un poco de español.",
+      "backNl": "Ik spreek een beetje Spaans.",
+      "hint": "Handig om bescheiden te zijn over je niveau.",
+      "explanation": "Un poco de + zelfstandig naamwoord: een beetje van iets.",
+      "audio": "/audio/beginner/cards/beg-01-c-012.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-c-013",
+      "linkedWordId": "beg-01-w-014",
+      "category": "zinnetje",
+      "frontEs": "No entiendo.",
+      "backNl": "Ik begrijp het niet.",
+      "hint": "Handig als iemand te snel praat.",
+      "explanation": "No staat voor het werkwoord.",
+      "audio": "/audio/beginner/cards/beg-01-c-013.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-c-014",
+      "linkedWordId": "beg-01-w-008",
+      "category": "zinnetje",
+      "frontEs": "¿Puedes repetir, por favor?",
+      "backNl": "Kun je het herhalen, alsjeblieft?",
+      "hint": "Je wilt iets nog een keer horen.",
+      "explanation": "Beleefd, met usted: ¿Puede repetir, por favor?",
+      "audio": "/audio/beginner/cards/beg-01-c-014.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-c-015",
+      "linkedWordId": "beg-01-w-008",
+      "category": "zinnetje",
+      "frontEs": "Más despacio, por favor.",
+      "backNl": "Langzamer, alstublieft.",
+      "hint": "Het gesprek gaat te snel.",
+      "explanation": "Más = meer, despacio = langzaam. Samen: langzamer.",
+      "audio": "/audio/beginner/cards/beg-01-c-015.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-c-016",
+      "linkedWordId": "beg-01-w-023",
+      "category": "zinnetje",
+      "frontEs": "Este es mi amigo Pablo.",
+      "backNl": "Dit is mijn vriend Pablo.",
+      "hint": "Je stelt iemand anders voor.",
+      "explanation": "Voor een vrouw zeg je: Esta es mi amiga Laura.",
+      "audio": "/audio/beginner/cards/beg-01-c-016.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-c-017",
+      "linkedWordId": "beg-01-w-006",
+      "category": "zinnetje",
+      "frontEs": "¡Hasta pronto!",
+      "backNl": "Tot gauw!",
+      "hint": "Een afscheid.",
+      "explanation": "Hasta betekent 'tot'. Je kunt er van alles achter zetten: hasta el lunes.",
+      "audio": "/audio/beginner/cards/beg-01-c-017.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-c-018",
+      "linkedWordId": "beg-01-w-028",
+      "category": "werkwoordsvorm",
+      "frontEs": "yo soy",
+      "backNl": "ik ben",
+      "hint": "Het werkwoord ser, eerste persoon.",
+      "explanation": "Ser is onregelmatig. Deze vorm leer je uit je hoofd.",
+      "audio": "/audio/beginner/cards/beg-01-c-018.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-c-019",
+      "linkedWordId": "beg-01-w-028",
+      "category": "werkwoordsvorm",
+      "frontEs": "tú eres",
+      "backNl": "jij bent",
+      "hint": "Het werkwoord ser, informeel.",
+      "explanation": "Zonder nadruk laat je tú weg: Eres muy amable.",
+      "audio": "/audio/beginner/cards/beg-01-c-019.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-c-020",
+      "linkedWordId": "beg-01-w-028",
+      "category": "werkwoordsvorm",
+      "frontEs": "nosotros somos",
+      "backNl": "wij zijn",
+      "hint": "Het werkwoord ser, eerste persoon meervoud.",
+      "explanation": "Een groep van alleen vrouwen zegt: nosotras somos.",
+      "audio": "/audio/beginner/cards/beg-01-c-020.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-c-021",
+      "linkedWordId": "beg-01-w-030",
+      "category": "werkwoordsvorm",
+      "frontEs": "yo vivo",
+      "backNl": "ik woon",
+      "hint": "Een regelmatig werkwoord op -ir.",
+      "explanation": "De ik-vorm van de meeste werkwoorden eindigt op -o.",
+      "audio": "/audio/beginner/cards/beg-01-c-021.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-c-022",
+      "linkedWordId": "beg-01-w-031",
+      "category": "werkwoordsvorm",
+      "frontEs": "usted habla",
+      "backNl": "u spreekt",
+      "hint": "Een regelmatig werkwoord op -ar, beleefd.",
+      "explanation": "Usted krijgt dezelfde vorm als él en ella: habla.",
+      "audio": "/audio/beginner/cards/beg-01-c-022.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-01-c-023",
+      "linkedWordId": "beg-01-w-020",
+      "category": "woordenschat",
+      "frontEs": "el apellido",
+      "backNl": "de achternaam",
+      "hint": "Staat naast je voornaam in je paspoort.",
+      "explanation": "Op een formulier staat vaak 'apellidos', omdat Spanjaarden er twee hebben.",
+      "audio": "/audio/beginner/cards/beg-01-c-023.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-01-c-024",
+      "linkedWordId": "beg-01-w-026",
+      "category": "woordenschat",
+      "frontEs": "la ciudad",
+      "backNl": "de stad",
+      "hint": "Groter dan een dorp.",
+      "explanation": "Woorden op -dad zijn vrouwelijk: la ciudad, la universidad.",
+      "audio": "/audio/beginner/cards/beg-01-c-024.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-01-c-025",
+      "linkedWordId": "beg-01-w-027",
+      "category": "woordenschat",
+      "frontEs": "el idioma",
+      "backNl": "de taal",
+      "hint": "Je leert er nu een.",
+      "explanation": "Een van de mannelijke woorden op -a, net als el día en el problema.",
+      "audio": "/audio/beginner/cards/beg-01-c-025.mp3",
+      "voiceId": "es-m-mateo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-01-s-001",
+      "es": "¡Hola! Me llamo Carlos y vivo en Madrid.",
+      "nl": "Hallo! Ik heet Carlos en ik woon in Madrid.",
+      "literalNl": "Hallo! Mij noem-ik Carlos en ik-woon in Madrid.",
+      "wordBreakdown": [
+        {
+          "es": "¡Hola!",
+          "nl": "hallo"
+        },
+        {
+          "es": "Me llamo",
+          "nl": "ik heet (letterlijk: mij noem ik)"
+        },
+        {
+          "es": "Carlos",
+          "nl": "Carlos"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "vivo",
+          "nl": "ik woon"
+        },
+        {
+          "es": "en Madrid",
+          "nl": "in Madrid"
+        }
+      ],
+      "grammarTip": "Llamarse is een wederkerend werkwoord: me llamo betekent 'ik noem mijzelf'. Yo laat je twee keer weg, want de -o zegt al dat het om 'ik' gaat.",
+      "linkedWordIds": [
+        "beg-01-w-001",
+        "beg-01-w-029",
+        "beg-01-w-030",
+        "beg-01-w-036"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-01-s-001.mp3",
+      "voiceId": "es-m-mateo",
+      "speakerGender": "m",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-01-s-001__es-m-diego.mp3"
+      },
+      "productionPrompt": "Begroet iemand, zeg dat je Carlos heet en dat je in Madrid woont.",
+      "acceptedAlternatives": [
+        "¡Hola! Soy Carlos y vivo en Madrid.",
+        "¡Hola! Mi nombre es Carlos y vivo en Madrid."
+      ]
+    },
+    {
+      "id": "beg-01-s-002",
+      "es": "Buenos días, señora López. ¿Cómo está usted?",
+      "nl": "Goedemorgen, mevrouw López. Hoe gaat het met u?",
+      "literalNl": "Goede dagen, mevrouw López. Hoe bent u?",
+      "wordBreakdown": [
+        {
+          "es": "Buenos días",
+          "nl": "goedemorgen (letterlijk: goede dagen)"
+        },
+        {
+          "es": "señora López",
+          "nl": "mevrouw López"
+        },
+        {
+          "es": "¿Cómo",
+          "nl": "hoe"
+        },
+        {
+          "es": "está",
+          "nl": "gaat het met (letterlijk: bent)"
+        },
+        {
+          "es": "usted?",
+          "nl": "u"
+        }
+      ],
+      "grammarTip": "Voor een toestand gebruik je estar, niet ser. Bij de beleefde vorm usted hoort está.",
+      "linkedWordIds": [
+        "beg-01-w-002",
+        "beg-01-w-022"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-01-s-002.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-01-s-002__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Begroet mevrouw López 's ochtends en vraag beleefd hoe het met haar gaat.",
+      "acceptedAlternatives": [
+        "Buenos días, señora López. ¿Cómo está?",
+        "Buenos días, señora López. ¿Qué tal está?"
+      ]
+    },
+    {
+      "id": "beg-01-s-003",
+      "es": "Soy de Róterdam, pero vivo en Valencia.",
+      "nl": "Ik kom uit Rotterdam, maar ik woon in Valencia.",
+      "literalNl": "Ik-ben van Rotterdam, maar ik-woon in Valencia.",
+      "wordBreakdown": [
+        {
+          "es": "Soy",
+          "nl": "ik ben"
+        },
+        {
+          "es": "de Róterdam",
+          "nl": "uit Rotterdam"
+        },
+        {
+          "es": "pero",
+          "nl": "maar"
+        },
+        {
+          "es": "vivo",
+          "nl": "ik woon"
+        },
+        {
+          "es": "en Valencia",
+          "nl": "in Valencia"
+        }
+      ],
+      "grammarTip": "Ser + de geeft je herkomst aan. Het Spaans gebruikt hier dus 'zijn' waar wij 'komen' zeggen.",
+      "linkedWordIds": [
+        "beg-01-w-028",
+        "beg-01-w-030",
+        "beg-01-w-035",
+        "beg-01-w-036"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-01-s-003.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-01-s-003__es-m-diego.mp3"
+      },
+      "productionPrompt": "Vertel dat je uit Rotterdam komt, maar in Valencia woont.",
+      "acceptedAlternatives": [
+        "Yo soy de Róterdam, pero vivo en Valencia.",
+        "Soy de Rotterdam, pero vivo en Valencia."
+      ]
+    },
+    {
+      "id": "beg-01-s-004",
+      "es": "¿Cómo te llamas y de dónde eres?",
+      "nl": "Hoe heet je en waar kom je vandaan?",
+      "literalNl": "Hoe jou noem-je en van waar ben-je?",
+      "wordBreakdown": [
+        {
+          "es": "¿Cómo",
+          "nl": "hoe"
+        },
+        {
+          "es": "te llamas",
+          "nl": "heet je (letterlijk: jou noem je)"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "de dónde",
+          "nl": "waarvandaan"
+        },
+        {
+          "es": "eres?",
+          "nl": "ben je"
+        }
+      ],
+      "grammarTip": "Vraagwoorden krijgen altijd een accent: cómo, dónde. Het voorzetsel de staat vóór dónde, nooit aan het eind.",
+      "linkedWordIds": [
+        "beg-01-w-028",
+        "beg-01-w-029",
+        "beg-01-w-035"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-01-s-004.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-01-s-004__es-m-diego.mp3"
+      },
+      "productionPrompt": "Vraag een leeftijdsgenoot naar zijn of haar naam en herkomst.",
+      "acceptedAlternatives": [
+        "¿Cuál es tu nombre y de dónde eres?"
+      ]
+    },
+    {
+      "id": "beg-01-s-005",
+      "es": "Encantada, yo soy Lucía.",
+      "nl": "Aangenaam, ik ben Lucía.",
+      "literalNl": "Verheugd, ik ben Lucía.",
+      "wordBreakdown": [
+        {
+          "es": "Encantada",
+          "nl": "aangenaam (een vrouw spreekt)"
+        },
+        {
+          "es": "yo",
+          "nl": "ik (met nadruk)"
+        },
+        {
+          "es": "soy",
+          "nl": "ben"
+        },
+        {
+          "es": "Lucía",
+          "nl": "Lucía"
+        }
+      ],
+      "grammarTip": "Lucía is een vrouw en zegt daarom encantada. Yo staat er voor de nadruk: en ík ben Lucía.",
+      "linkedWordIds": [
+        "beg-01-w-012",
+        "beg-01-w-028"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-01-s-005.mp3",
+      "voiceId": "es-f-sofia",
+      "speakerGender": "v",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-01-s-005__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Je heet Lucía. Zeg dat de ontmoeting je aangenaam is en wie je bent.",
+      "acceptedAlternatives": [
+        "Encantada, soy Lucía.",
+        "Encantada, me llamo Lucía.",
+        "Mucho gusto, soy Lucía."
+      ]
+    },
+    {
+      "id": "beg-01-s-006",
+      "es": "Muy bien, gracias. ¿Y tú?",
+      "nl": "Heel goed, dank je. En met jou?",
+      "literalNl": "Heel goed, bedankt. En jij?",
+      "wordBreakdown": [
+        {
+          "es": "Muy",
+          "nl": "heel"
+        },
+        {
+          "es": "bien",
+          "nl": "goed"
+        },
+        {
+          "es": "gracias",
+          "nl": "bedankt"
+        },
+        {
+          "es": "¿Y",
+          "nl": "en"
+        },
+        {
+          "es": "tú?",
+          "nl": "jij"
+        }
+      ],
+      "grammarTip": "Het werkwoord valt hier helemaal weg, net als in het Nederlands. Tú heeft een accent; 'tu' zonder accent betekent 'jouw'.",
+      "linkedWordIds": [
+        "beg-01-w-009",
+        "beg-01-w-015",
+        "beg-01-w-017"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-01-s-006.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-01-s-006__es-m-diego.mp3"
+      },
+      "productionPrompt": "Iemand vraagt hoe het gaat. Zeg dat het heel goed gaat, bedank en vraag het terug.",
+      "acceptedAlternatives": [
+        "Estoy muy bien, gracias. ¿Y tú?",
+        "Muy bien, gracias. ¿Y usted?"
+      ]
+    },
+    {
+      "id": "beg-01-s-007",
+      "es": "Hablo neerlandés, inglés y un poco de español.",
+      "nl": "Ik spreek Nederlands, Engels en een beetje Spaans.",
+      "literalNl": "Ik-spreek Nederlands, Engels en een beetje van Spaans.",
+      "wordBreakdown": [
+        {
+          "es": "Hablo",
+          "nl": "ik spreek"
+        },
+        {
+          "es": "neerlandés",
+          "nl": "Nederlands"
+        },
+        {
+          "es": "inglés",
+          "nl": "Engels"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "un poco de",
+          "nl": "een beetje"
+        },
+        {
+          "es": "español",
+          "nl": "Spaans"
+        }
+      ],
+      "grammarTip": "Talen schrijf je met een kleine letter. Na un poco komt de als er een zelfstandig naamwoord volgt.",
+      "linkedWordIds": [
+        "beg-01-w-031",
+        "beg-01-w-033",
+        "beg-01-w-034",
+        "beg-01-w-035"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-01-s-007.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-01-s-007__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Vertel dat je Nederlands, Engels en een beetje Spaans spreekt.",
+      "acceptedAlternatives": [
+        "Yo hablo neerlandés, inglés y un poco de español.",
+        "Hablo holandés, inglés y un poco de español."
+      ]
+    },
+    {
+      "id": "beg-01-s-008",
+      "es": "Perdón, no hablo muy bien español.",
+      "nl": "Sorry, ik spreek niet zo goed Spaans.",
+      "literalNl": "Pardon, niet ik-spreek heel goed Spaans.",
+      "wordBreakdown": [
+        {
+          "es": "Perdón",
+          "nl": "sorry"
+        },
+        {
+          "es": "no hablo",
+          "nl": "ik spreek niet"
+        },
+        {
+          "es": "muy bien",
+          "nl": "zo goed (letterlijk: heel goed)"
+        },
+        {
+          "es": "español",
+          "nl": "Spaans"
+        }
+      ],
+      "grammarTip": "No staat voor het werkwoord. 'No ... muy bien' is een vriendelijke manier om 'niet zo goed' te zeggen.",
+      "linkedWordIds": [
+        "beg-01-w-011",
+        "beg-01-w-014",
+        "beg-01-w-015",
+        "beg-01-w-017",
+        "beg-01-w-031",
+        "beg-01-w-034"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-01-s-008.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-01-s-008__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Verontschuldig je: je spreekt niet zo goed Spaans.",
+      "acceptedAlternatives": [
+        "Lo siento, no hablo muy bien español.",
+        "Perdón, no hablo español muy bien."
+      ]
+    },
+    {
+      "id": "beg-01-s-009",
+      "es": "¿Puede hablar más despacio, por favor?",
+      "nl": "Kunt u wat langzamer praten, alstublieft?",
+      "literalNl": "Kunt-u praten meer langzaam, alstublieft?",
+      "wordBreakdown": [
+        {
+          "es": "¿Puede",
+          "nl": "kunt u"
+        },
+        {
+          "es": "hablar",
+          "nl": "praten"
+        },
+        {
+          "es": "más despacio",
+          "nl": "langzamer (letterlijk: meer langzaam)"
+        },
+        {
+          "es": "por favor?",
+          "nl": "alstublieft"
+        }
+      ],
+      "grammarTip": "Na puede (kunt u) volgt een heel werkwoord, net als in het Nederlands. Een vergrotende trap maak je met más.",
+      "linkedWordIds": [
+        "beg-01-w-008",
+        "beg-01-w-031"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-01-s-009.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-01-s-009__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Het gesprek gaat te snel. Vraag iemand beleefd om langzamer te praten.",
+      "acceptedAlternatives": [
+        "Más despacio, por favor.",
+        "¿Puede hablar más lento, por favor?",
+        "¿Podría hablar más despacio, por favor?"
+      ]
+    },
+    {
+      "id": "beg-01-s-010",
+      "es": "Mi nombre es Daniel y mi apellido es Vos.",
+      "nl": "Mijn naam is Daniel en mijn achternaam is Vos.",
+      "literalNl": "Mijn naam is Daniel en mijn achternaam is Vos.",
+      "wordBreakdown": [
+        {
+          "es": "Mi nombre",
+          "nl": "mijn naam"
+        },
+        {
+          "es": "es",
+          "nl": "is"
+        },
+        {
+          "es": "Daniel",
+          "nl": "Daniel"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "mi apellido",
+          "nl": "mijn achternaam"
+        },
+        {
+          "es": "es",
+          "nl": "is"
+        },
+        {
+          "es": "Vos",
+          "nl": "Vos"
+        }
+      ],
+      "grammarTip": "Na mi (mijn) komt geen lidwoord. Es is de hij/zij/het-vorm van ser.",
+      "linkedWordIds": [
+        "beg-01-w-019",
+        "beg-01-w-020",
+        "beg-01-w-028"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-01-s-010.mp3",
+      "voiceId": "es-m-diego",
+      "speakerGender": "m",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-01-s-010__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Vertel dat je voornaam Daniel is en je achternaam Vos.",
+      "acceptedAlternatives": [
+        "Me llamo Daniel y mi apellido es Vos."
+      ]
+    },
+    {
+      "id": "beg-01-s-011",
+      "es": "Esta es mi amiga Carmen, es de Sevilla.",
+      "nl": "Dit is mijn vriendin Carmen, ze komt uit Sevilla.",
+      "literalNl": "Deze is mijn vriendin Carmen, is van Sevilla.",
+      "wordBreakdown": [
+        {
+          "es": "Esta",
+          "nl": "dit (letterlijk: deze, vrouwelijk)"
+        },
+        {
+          "es": "es",
+          "nl": "is"
+        },
+        {
+          "es": "mi amiga Carmen",
+          "nl": "mijn vriendin Carmen"
+        },
+        {
+          "es": "es de",
+          "nl": "ze komt uit (letterlijk: is van)"
+        },
+        {
+          "es": "Sevilla",
+          "nl": "Sevilla"
+        }
+      ],
+      "grammarTip": "Bij een vrouw gebruik je esta, bij een man este. 'Zij' hoef je niet te zeggen: es is genoeg.",
+      "linkedWordIds": [
+        "beg-01-w-024",
+        "beg-01-w-028",
+        "beg-01-w-035"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-01-s-011.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-01-s-011__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Stel je vriendin Carmen voor en vertel dat ze uit Sevilla komt.",
+      "acceptedAlternatives": [
+        "Esta es mi amiga Carmen y es de Sevilla.",
+        "Te presento a mi amiga Carmen, es de Sevilla."
+      ]
+    },
+    {
+      "id": "beg-01-s-012",
+      "es": "Muchas gracias por todo, señor García.",
+      "nl": "Heel erg bedankt voor alles, meneer García.",
+      "literalNl": "Vele dankjes voor alles, meneer García.",
+      "wordBreakdown": [
+        {
+          "es": "Muchas gracias",
+          "nl": "heel erg bedankt"
+        },
+        {
+          "es": "por todo",
+          "nl": "voor alles"
+        },
+        {
+          "es": "señor García",
+          "nl": "meneer García"
+        }
+      ],
+      "grammarTip": "Bedanken voor iets doe je met gracias por. Je spreekt iemand aan zonder lidwoord: señor García, niet el señor García.",
+      "linkedWordIds": [
+        "beg-01-w-009",
+        "beg-01-w-021"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-01-s-012.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-01-s-012__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Bedank meneer García hartelijk voor alles.",
+      "acceptedAlternatives": [
+        "Gracias por todo, señor García.",
+        "Señor García, muchas gracias por todo."
+      ]
+    },
+    {
+      "id": "beg-01-s-013",
+      "es": "Yo también aprendo español en Barcelona.",
+      "nl": "Ik leer ook Spaans in Barcelona.",
+      "literalNl": "Ik ook leer Spaans in Barcelona.",
+      "wordBreakdown": [
+        {
+          "es": "Yo",
+          "nl": "ik"
+        },
+        {
+          "es": "también",
+          "nl": "ook"
+        },
+        {
+          "es": "aprendo",
+          "nl": "leer"
+        },
+        {
+          "es": "español",
+          "nl": "Spaans"
+        },
+        {
+          "es": "en Barcelona",
+          "nl": "in Barcelona"
+        }
+      ],
+      "grammarTip": "También staat meestal vóór het werkwoord, terwijl 'ook' in het Nederlands erachter komt.",
+      "linkedWordIds": [
+        "beg-01-w-018",
+        "beg-01-w-032",
+        "beg-01-w-034",
+        "beg-01-w-036"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-01-s-013.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-01-s-013__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Iemand leert Spaans in Barcelona. Vertel dat jij dat ook doet.",
+      "acceptedAlternatives": [
+        "También aprendo español en Barcelona.",
+        "Yo también estudio español en Barcelona."
+      ]
+    },
+    {
+      "id": "beg-01-s-014",
+      "es": "¿Es usted española o italiana?",
+      "nl": "Bent u Spaanse of Italiaanse?",
+      "literalNl": "Bent u Spaanse of Italiaanse?",
+      "wordBreakdown": [
+        {
+          "es": "¿Es usted",
+          "nl": "bent u"
+        },
+        {
+          "es": "española",
+          "nl": "Spaanse"
+        },
+        {
+          "es": "o",
+          "nl": "of"
+        },
+        {
+          "es": "italiana?",
+          "nl": "Italiaanse"
+        }
+      ],
+      "grammarTip": "Een nationaliteit past zich aan de persoon aan: español voor een man, española voor een vrouw.",
+      "linkedWordIds": [
+        "beg-01-w-028",
+        "beg-01-w-034"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-01-s-014.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-01-s-014__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Vraag een vrouw beleefd of ze Spaanse of Italiaanse is.",
+      "acceptedAlternatives": [
+        "¿Usted es española o italiana?",
+        "¿Es española o italiana?"
+      ]
+    },
+    {
+      "id": "beg-01-s-015",
+      "es": "No soy inglés, soy neerlandés.",
+      "nl": "Ik ben geen Engelsman, ik ben Nederlander.",
+      "literalNl": "Niet ik-ben Engels, ik-ben Nederlands.",
+      "wordBreakdown": [
+        {
+          "es": "No soy",
+          "nl": "ik ben niet"
+        },
+        {
+          "es": "inglés",
+          "nl": "Engels / Engelsman"
+        },
+        {
+          "es": "soy",
+          "nl": "ik ben"
+        },
+        {
+          "es": "neerlandés",
+          "nl": "Nederlands / Nederlander"
+        }
+      ],
+      "grammarTip": "Bij een nationaliteit gebruik je geen lidwoord. Voor 'geen' heeft het Spaans hier gewoon no voor het werkwoord.",
+      "linkedWordIds": [
+        "beg-01-w-014",
+        "beg-01-w-028",
+        "beg-01-w-033"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-01-s-015.mp3",
+      "voiceId": "es-m-mateo",
+      "speakerGender": "m",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-01-s-015__es-m-diego.mp3"
+      },
+      "productionPrompt": "Iemand denkt dat je Engels bent. Zeg dat je Nederlands bent.",
+      "acceptedAlternatives": [
+        "No soy inglés, soy holandés.",
+        "No soy inglesa, soy neerlandesa.",
+        "No soy inglesa, soy holandesa."
+      ]
+    },
+    {
+      "id": "beg-01-s-016",
+      "es": "Nosotros vivimos en una ciudad muy bonita.",
+      "nl": "Wij wonen in een heel mooie stad.",
+      "literalNl": "Wij wonen in een stad heel mooie.",
+      "wordBreakdown": [
+        {
+          "es": "Nosotros",
+          "nl": "wij"
+        },
+        {
+          "es": "vivimos",
+          "nl": "wonen"
+        },
+        {
+          "es": "en una ciudad",
+          "nl": "in een stad"
+        },
+        {
+          "es": "muy bonita",
+          "nl": "heel mooi"
+        }
+      ],
+      "grammarTip": "Het bijvoeglijk naamwoord staat meestal áchter het zelfstandig naamwoord: una ciudad bonita. Het eindigt hier op -a, omdat ciudad vrouwelijk is.",
+      "linkedWordIds": [
+        "beg-01-w-017",
+        "beg-01-w-026",
+        "beg-01-w-030",
+        "beg-01-w-036"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-01-s-016.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-01-s-016__es-m-diego.mp3"
+      },
+      "productionPrompt": "Vertel dat jullie in een heel mooie stad wonen.",
+      "acceptedAlternatives": [
+        "Vivimos en una ciudad muy bonita.",
+        "Nosotras vivimos en una ciudad muy bonita."
+      ]
+    },
+    {
+      "id": "beg-01-s-017",
+      "es": "¿Cómo se dice «gezellig» en español?",
+      "nl": "Hoe zeg je 'gezellig' in het Spaans?",
+      "literalNl": "Hoe zich zegt 'gezellig' in Spaans?",
+      "wordBreakdown": [
+        {
+          "es": "¿Cómo",
+          "nl": "hoe"
+        },
+        {
+          "es": "se dice",
+          "nl": "zeg je (letterlijk: zegt zich)"
+        },
+        {
+          "es": "«gezellig»",
+          "nl": "gezellig"
+        },
+        {
+          "es": "en español?",
+          "nl": "in het Spaans"
+        }
+      ],
+      "grammarTip": "Se dice betekent 'men zegt'. Met se maak je een zin zonder duidelijke persoon. Dit is je nuttigste vraag als je iets wilt leren.",
+      "linkedWordIds": [
+        "beg-01-w-034",
+        "beg-01-w-036"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-01-s-017.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-01-s-017__es-m-diego.mp3"
+      },
+      "productionPrompt": "Vraag hoe je het woord 'gezellig' in het Spaans zegt.",
+      "acceptedAlternatives": [
+        "¿Cómo digo «gezellig» en español?"
+      ]
+    },
+    {
+      "id": "beg-01-s-018",
+      "es": "¿Qué idiomas hablan ustedes?",
+      "nl": "Welke talen spreken jullie? (beleefd)",
+      "literalNl": "Welke talen spreken u (meervoud)?",
+      "wordBreakdown": [
+        {
+          "es": "¿Qué idiomas",
+          "nl": "welke talen"
+        },
+        {
+          "es": "hablan",
+          "nl": "spreken"
+        },
+        {
+          "es": "ustedes?",
+          "nl": "u (tegen meerdere mensen)"
+        }
+      ],
+      "grammarTip": "Ustedes is 'u' tegen meerdere mensen en krijgt de werkwoordsvorm van 'zij': hablan.",
+      "linkedWordIds": [
+        "beg-01-w-027",
+        "beg-01-w-031"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-01-s-018.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-01-s-018__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Vraag een groep mensen beleefd welke talen ze spreken.",
+      "acceptedAlternatives": [
+        "¿Qué idiomas hablan?",
+        "¿Qué lenguas hablan ustedes?"
+      ]
+    },
+    {
+      "id": "beg-01-s-019",
+      "es": "Adiós, Marta, ¡hasta mañana!",
+      "nl": "Dag Marta, tot morgen!",
+      "literalNl": "Dag, Marta, tot morgen!",
+      "wordBreakdown": [
+        {
+          "es": "Adiós",
+          "nl": "dag"
+        },
+        {
+          "es": "Marta",
+          "nl": "Marta"
+        },
+        {
+          "es": "¡hasta mañana!",
+          "nl": "tot morgen"
+        }
+      ],
+      "grammarTip": "Hasta betekent 'tot'. Mañana betekent 'morgen', maar la mañana is 'de ochtend'.",
+      "linkedWordIds": [
+        "beg-01-w-005",
+        "beg-01-w-007"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-01-s-019.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-01-s-019__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Neem afscheid van Marta. Je ziet haar morgen weer.",
+      "acceptedAlternatives": [
+        "¡Hasta mañana, Marta!",
+        "Chao, Marta, ¡hasta mañana!"
+      ]
+    },
+    {
+      "id": "beg-01-s-020",
+      "es": "Me llamo Emma, soy de Gante y vivo en España con mi amigo Lars.",
+      "nl": "Ik heet Emma, ik kom uit Gent en ik woon in Spanje met mijn vriend Lars.",
+      "literalNl": "Mij noem-ik Emma, ik-ben van Gent en ik-woon in Spanje met mijn vriend Lars.",
+      "wordBreakdown": [
+        {
+          "es": "Me llamo",
+          "nl": "ik heet"
+        },
+        {
+          "es": "Emma",
+          "nl": "Emma"
+        },
+        {
+          "es": "soy de",
+          "nl": "ik kom uit (letterlijk: ik ben van)"
+        },
+        {
+          "es": "Gante",
+          "nl": "Gent"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "vivo",
+          "nl": "ik woon"
+        },
+        {
+          "es": "en España",
+          "nl": "in Spanje"
+        },
+        {
+          "es": "con",
+          "nl": "met"
+        },
+        {
+          "es": "mi amigo Lars",
+          "nl": "mijn vriend Lars"
+        }
+      ],
+      "grammarTip": "Drie werkwoorden in de ik-vorm, zonder één keer yo. Zo klinkt een voorstelronde in natuurlijk Spaans.",
+      "linkedWordIds": [
+        "beg-01-w-023",
+        "beg-01-w-028",
+        "beg-01-w-029",
+        "beg-01-w-030",
+        "beg-01-w-035",
+        "beg-01-w-036"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-01-s-020.mp3",
+      "voiceId": "es-f-valeria",
+      "speakerGender": "v",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-01-s-020__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Je bent Emma uit Gent en je woont met je vriend Lars in Spanje. Stel jezelf voor.",
+      "acceptedAlternatives": [
+        "Soy Emma, soy de Gante y vivo en España con mi amigo Lars."
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "beg-01-d-001",
+      "title": "Kennismaken op een terras in Madrid",
+      "situationNl": "Carlos zoekt een plekje op een druk terras. Aan een tafeltje zit Lucía.",
+      "speakers": {
+        "A": {
+          "name": "Carlos",
+          "voiceId": "es-m-mateo"
+        },
+        "B": {
+          "name": "Lucía",
+          "voiceId": "es-f-sofia"
+        }
+      },
+      "lines": [
+        {
+          "lineId": "beg-01-d-001-l-01",
+          "speaker": "A",
+          "voiceId": "es-m-mateo",
+          "es": "¡Hola! ¿Está libre esta silla?",
+          "nl": "Hallo! Is deze stoel vrij?",
+          "literalNl": "Hallo! Is vrij deze stoel?",
+          "grammarNote": "Estar, omdat vrij of bezet zijn een toestand is. Silla is vrouwelijk, dus esta.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-001-l-01.mp3"
+        },
+        {
+          "lineId": "beg-01-d-001-l-02",
+          "speaker": "B",
+          "voiceId": "es-f-sofia",
+          "es": "Sí, claro. Siéntate.",
+          "nl": "Ja, natuurlijk. Ga zitten.",
+          "literalNl": "Ja, duidelijk. Zet-jezelf.",
+          "grammarNote": "Siéntate is de gebiedende wijs van sentarse (gaan zitten), informeel.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-001-l-02.mp3"
+        },
+        {
+          "lineId": "beg-01-d-001-l-03",
+          "speaker": "A",
+          "voiceId": "es-m-mateo",
+          "es": "Gracias. Me llamo Carlos. ¿Y tú?",
+          "nl": "Dank je. Ik heet Carlos. En jij?",
+          "literalNl": "Bedankt. Mij noem-ik Carlos. En jij?",
+          "grammarNote": "Met ¿Y tú? geef je de vraag terug zonder hem te herhalen.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-001-l-03.mp3"
+        },
+        {
+          "lineId": "beg-01-d-001-l-04",
+          "speaker": "B",
+          "voiceId": "es-f-sofia",
+          "es": "Yo soy Lucía. Encantada.",
+          "nl": "Ik ben Lucía. Aangenaam.",
+          "literalNl": "Ik ben Lucía. Verheugd.",
+          "grammarNote": "Een vrouw zegt encantada, een man encantado. Yo staat er voor de nadruk.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-001-l-04.mp3"
+        },
+        {
+          "lineId": "beg-01-d-001-l-05",
+          "speaker": "A",
+          "voiceId": "es-m-mateo",
+          "es": "Encantado. ¿Eres de Madrid?",
+          "nl": "Aangenaam. Kom je uit Madrid?",
+          "literalNl": "Verheugd. Ben-je van Madrid?",
+          "grammarNote": "Ser + de voor herkomst: ¿Eres de...?",
+          "audio": "/audio/beginner/dialogues/beg-01-d-001-l-05.mp3"
+        },
+        {
+          "lineId": "beg-01-d-001-l-06",
+          "speaker": "B",
+          "voiceId": "es-f-sofia",
+          "es": "No, soy de Sevilla, pero vivo aquí. ¿Y tú?",
+          "nl": "Nee, ik kom uit Sevilla, maar ik woon hier. En jij?",
+          "literalNl": "Nee, ik-ben van Sevilla, maar ik-woon hier. En jij?",
+          "grammarNote": "Soy de is waar je vandaan komt, vivo is waar je nu woont.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-001-l-06.mp3"
+        },
+        {
+          "lineId": "beg-01-d-001-l-07",
+          "speaker": "A",
+          "voiceId": "es-m-mateo",
+          "es": "Soy de Valencia. Estoy aquí de vacaciones.",
+          "nl": "Ik kom uit Valencia. Ik ben hier op vakantie.",
+          "literalNl": "Ik-ben van Valencia. Ik-ben hier van vakantie.",
+          "grammarNote": "Soy voor herkomst, estoy voor waar je nu bent. Op vakantie is de vacaciones.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-001-l-07.mp3"
+        },
+        {
+          "lineId": "beg-01-d-001-l-08",
+          "speaker": "B",
+          "voiceId": "es-f-sofia",
+          "es": "¡Qué bien! Bienvenido a Madrid.",
+          "nl": "Wat leuk! Welkom in Madrid.",
+          "literalNl": "Wat goed! Welkom naar Madrid.",
+          "grammarNote": "Bienvenido past zich aan: tegen een vrouw zeg je bienvenida. Er volgt a, niet en.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-001-l-08.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "beg-01-d-001-q-1",
+          "questionNl": "Waar komt Lucía vandaan?",
+          "options": [
+            "Uit Madrid",
+            "Uit Sevilla",
+            "Uit Valencia"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "id": "beg-01-d-001-q-2",
+          "questionNl": "Waarom is Carlos in Madrid?",
+          "options": [
+            "Hij werkt er",
+            "Hij woont er",
+            "Hij is er op vakantie"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "beg-01-d-002",
+      "title": "Inschrijven bij de taalschool",
+      "situationNl": "Thomas meldt zich bij de balie van een taalschool in Salamanca. Het gesprek is beleefd, met usted.",
+      "speakers": {
+        "A": {
+          "name": "Medewerkster",
+          "voiceId": "es-f-valeria"
+        },
+        "B": {
+          "name": "Thomas",
+          "voiceId": "es-m-diego"
+        }
+      },
+      "lines": [
+        {
+          "lineId": "beg-01-d-002-l-01",
+          "speaker": "A",
+          "voiceId": "es-f-valeria",
+          "es": "Buenos días. ¿Cómo se llama usted?",
+          "nl": "Goedemorgen. Hoe heet u?",
+          "literalNl": "Goede dagen. Hoe zich noemt u?",
+          "grammarNote": "Bij usted gebruik je se llama, dezelfde vorm als bij hij en zij.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-002-l-01.mp3"
+        },
+        {
+          "lineId": "beg-01-d-002-l-02",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "Buenos días. Me llamo Thomas de Vries.",
+          "nl": "Goedemorgen. Ik heet Thomas de Vries.",
+          "literalNl": "Goede dagen. Mij noem-ik Thomas de Vries.",
+          "grammarNote": "De ik-vorm blijft gelijk, of het gesprek nu formeel of informeel is.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-002-l-02.mp3"
+        },
+        {
+          "lineId": "beg-01-d-002-l-03",
+          "speaker": "A",
+          "voiceId": "es-f-valeria",
+          "es": "¿Cómo se escribe su apellido?",
+          "nl": "Hoe schrijf je uw achternaam?",
+          "literalNl": "Hoe zich schrijft uw achternaam?",
+          "grammarNote": "Su betekent uw, maar ook zijn, haar en hun. De situatie maakt het duidelijk.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-002-l-03.mp3"
+        },
+        {
+          "lineId": "beg-01-d-002-l-04",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "Se escribe uve, erre, i, e, ese.",
+          "nl": "Je schrijft het v, r, i, e, s.",
+          "literalNl": "Zich schrijft v, r, i, e, s.",
+          "grammarNote": "In Spanje heet de v 'uve', zodat je hem niet verwart met de b ('be').",
+          "audio": "/audio/beginner/dialogues/beg-01-d-002-l-04.mp3"
+        },
+        {
+          "lineId": "beg-01-d-002-l-05",
+          "speaker": "A",
+          "voiceId": "es-f-valeria",
+          "es": "Gracias. ¿De dónde es usted?",
+          "nl": "Bedankt. Waar komt u vandaan?",
+          "literalNl": "Bedankt. Van waar bent u?",
+          "grammarNote": "De beleefde versie van ¿De dónde eres?",
+          "audio": "/audio/beginner/dialogues/beg-01-d-002-l-05.mp3"
+        },
+        {
+          "lineId": "beg-01-d-002-l-06",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "Soy de los Países Bajos, de Utrecht.",
+          "nl": "Ik kom uit Nederland, uit Utrecht.",
+          "literalNl": "Ik-ben van de Lage Landen, van Utrecht.",
+          "grammarNote": "Je herhaalt de voor elk deel van het antwoord.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-002-l-06.mp3"
+        },
+        {
+          "lineId": "beg-01-d-002-l-07",
+          "speaker": "A",
+          "voiceId": "es-f-valeria",
+          "es": "Habla muy bien español.",
+          "nl": "U spreekt heel goed Spaans.",
+          "literalNl": "Spreekt heel goed Spaans.",
+          "grammarNote": "Usted is weggelaten. Uit de situatie blijkt dat het om u gaat.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-002-l-07.mp3"
+        },
+        {
+          "lineId": "beg-01-d-002-l-08",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "Gracias, pero solo hablo un poco.",
+          "nl": "Dank u, maar ik spreek maar een beetje.",
+          "literalNl": "Bedankt, maar alleen ik-spreek een beetje.",
+          "grammarNote": "Solo betekent alleen of maar. Het staat voor het werkwoord.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-002-l-08.mp3"
+        },
+        {
+          "lineId": "beg-01-d-002-l-09",
+          "speaker": "A",
+          "voiceId": "es-f-valeria",
+          "es": "Su clase empieza ahora. ¡Bienvenido!",
+          "nl": "Uw les begint nu. Welkom!",
+          "literalNl": "Uw les begint nu. Welkom!",
+          "grammarNote": "Empieza komt van empezar: de e wordt ie.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-002-l-09.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "beg-01-d-002-q-1",
+          "questionNl": "Waar komt Thomas vandaan?",
+          "options": [
+            "Uit Utrecht",
+            "Uit Gent",
+            "Uit Salamanca"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "id": "beg-01-d-002-q-2",
+          "questionNl": "Wat zegt Thomas over zijn Spaans?",
+          "options": [
+            "Dat hij het heel goed spreekt",
+            "Dat hij maar een beetje spreekt",
+            "Dat hij het niet begrijpt"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "beg-01-d-003",
+      "title": "Een vriendin voorstellen",
+      "situationNl": "Marta loopt met haar vriendin Emma door de stad. Ze komen Javi tegen.",
+      "speakers": {
+        "A": {
+          "name": "Marta",
+          "voiceId": "es-f-sofia"
+        },
+        "B": {
+          "name": "Javi",
+          "voiceId": "es-m-diego"
+        },
+        "C": {
+          "name": "Emma",
+          "voiceId": "es-f-valeria"
+        }
+      },
+      "lines": [
+        {
+          "lineId": "beg-01-d-003-l-01",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "¡Hola, Javi! ¿Qué tal?",
+          "nl": "Hallo Javi! Hoe gaat het?",
+          "literalNl": "Hallo, Javi! Wat zodanig?",
+          "grammarNote": "¿Qué tal? is een vaste, informele uitdrukking. Letterlijk vertalen heeft geen zin.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-003-l-01.mp3"
+        },
+        {
+          "lineId": "beg-01-d-003-l-02",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "Muy bien, ¿y tú?",
+          "nl": "Heel goed, en met jou?",
+          "literalNl": "Heel goed, en jij?",
+          "grammarNote": "Het werkwoord valt weg. Dat is heel gewoon in een kort antwoord.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-003-l-02.mp3"
+        },
+        {
+          "lineId": "beg-01-d-003-l-03",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "Bien, gracias. Mira, esta es mi amiga Emma.",
+          "nl": "Goed, dank je. Kijk, dit is mijn vriendin Emma.",
+          "literalNl": "Goed, bedankt. Kijk, deze is mijn vriendin Emma.",
+          "grammarNote": "Mira (kijk) gebruik je om aandacht te vragen. Esta, omdat Emma een vrouw is.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-003-l-03.mp3"
+        },
+        {
+          "lineId": "beg-01-d-003-l-04",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "Hola, Emma. Mucho gusto. ¿De dónde eres?",
+          "nl": "Hoi Emma. Aangenaam. Waar kom je vandaan?",
+          "literalNl": "Hallo, Emma. Veel genoegen. Van waar ben-je?",
+          "grammarNote": "Mucho gusto is voor mannen en vrouwen gelijk.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-003-l-04.mp3"
+        },
+        {
+          "lineId": "beg-01-d-003-l-05",
+          "speaker": "C",
+          "voiceId": "es-f-valeria",
+          "es": "Soy de Bélgica, de Gante.",
+          "nl": "Ik kom uit België, uit Gent.",
+          "literalNl": "Ik-ben van België, van Gent.",
+          "grammarNote": "Gante is de Spaanse naam voor Gent.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-003-l-05.mp3"
+        },
+        {
+          "lineId": "beg-01-d-003-l-06",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "¿Y qué idiomas hablas?",
+          "nl": "En welke talen spreek je?",
+          "literalNl": "En welke talen spreek-je?",
+          "grammarNote": "Qué betekent hier welke. Idiomas is mannelijk, al eindigt het op -a.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-003-l-06.mp3"
+        },
+        {
+          "lineId": "beg-01-d-003-l-07",
+          "speaker": "C",
+          "voiceId": "es-f-valeria",
+          "es": "Hablo neerlandés, francés y un poco de español.",
+          "nl": "Ik spreek Nederlands, Frans en een beetje Spaans.",
+          "literalNl": "Ik-spreek Nederlands, Frans en een beetje van Spaans.",
+          "grammarNote": "Voor talen staat na hablar geen lidwoord.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-003-l-07.mp3"
+        },
+        {
+          "lineId": "beg-01-d-003-l-08",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "¡Genial! Bueno, tengo que irme. ¡Hasta luego!",
+          "nl": "Geweldig! Nou, ik moet gaan. Tot later!",
+          "literalNl": "Geniaal! Goed, ik-heb te gaan-mij. Tot later!",
+          "grammarNote": "Tener que + heel werkwoord betekent moeten. Irse is weggaan.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-003-l-08.mp3"
+        },
+        {
+          "lineId": "beg-01-d-003-l-09",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "¡Hasta mañana, Javi!",
+          "nl": "Tot morgen, Javi!",
+          "literalNl": "Tot morgen, Javi!",
+          "grammarNote": "Marta ziet Javi morgen weer. Daarom hasta mañana.",
+          "audio": "/audio/beginner/dialogues/beg-01-d-003-l-09.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "beg-01-d-003-q-1",
+          "questionNl": "Welke talen spreekt Emma?",
+          "options": [
+            "Nederlands, Engels en Spaans",
+            "Frans en Spaans",
+            "Nederlands, Frans en een beetje Spaans"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "id": "beg-01-d-003-q-2",
+          "questionNl": "Wanneer ziet Marta Javi weer?",
+          "options": [
+            "Morgen",
+            "Vanavond",
+            "Volgende week"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    }
+  ]
+}

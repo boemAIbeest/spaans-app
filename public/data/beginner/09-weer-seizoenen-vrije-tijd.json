@@ -1,0 +1,301 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-09",
+  "title": "Weer, Seizoenen & Vrije Tijd",
+  "description": "Je praat over het weer, de seizoenen en wat je graag doet in je vrije tijd.",
+  "grammarSummary": "**Het weer**\nHet Spaans gebruikt meestal hacer (maken, doen).\n- Hace calor. (Het is warm.)\n- Hace frío. (Het is koud.)\n- Hace sol. (De zon schijnt.)\n- Hace viento. (Het waait.)\n- Hace buen / mal tiempo. (Het is mooi / slecht weer.)\nZonder hacer: Llueve (het regent), Nieva (het sneeuwt), Está nublado (het is bewolkt).\n\n**De seizoenen**\nla primavera, el verano, el otoño, el invierno. 'In de zomer' is en verano.\n\n**Vrije tijd: gustar + heel werkwoord**\n- Me gusta nadar. (Ik zwem graag.)\n- Me encanta leer. (Ik lees heel graag.)\n- No me gusta correr. (Ik ren niet graag.)\nOok bij meer activiteiten blijft het gusta: Me gusta leer y cocinar.\n\n**Aan het doen zijn: estar + gerundio**\n- -ar wordt -ando: Estoy cocinando. (Ik ben aan het koken.)\n- -er en -ir worden -iendo: Está lloviendo. (Het is aan het regenen.)\n\n**Jugar of tocar?**\nJugar a voor sport en spel (jugar al fútbol), tocar voor een instrument (tocar la guitarra).",
+  "words": [
+    {
+      "id": "beg-09-w-001",
+      "es": "el sol",
+      "nl": "de zon",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "tomar el sol",
+      "exampleNl": "zonnebaden",
+      "note": "In het Spaans mannelijk: el sol.",
+      "audio": "/audio/beginner/words/beg-09-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-09-w-002",
+      "es": "la lluvia",
+      "nl": "de regen",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "un día de lluvia",
+      "exampleNl": "een regenachtige dag",
+      "note": "Het regent: llueve. De ll klinkt ongeveer als j.",
+      "audio": "/audio/beginner/words/beg-09-w-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-09-w-003",
+      "es": "el verano",
+      "nl": "de zomer",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "en verano",
+      "exampleNl": "in de zomer",
+      "note": "Na en staat meestal geen lidwoord.",
+      "audio": "/audio/beginner/words/beg-09-w-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-09-w-004",
+      "es": "jugar",
+      "nl": "spelen",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "jugar al fútbol",
+      "exampleNl": "voetballen",
+      "note": "De u wordt ue: juego, juegas, juega.",
+      "audio": "/audio/beginner/words/beg-09-w-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-09-w-005",
+      "es": "nadar",
+      "nl": "zwemmen",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "nadar en el mar",
+      "exampleNl": "in zee zwemmen",
+      "note": "Regelmatig op -ar. Nada betekent ook 'niets'.",
+      "audio": "/audio/beginner/words/beg-09-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-09-c-001",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Qué tiempo hace hoy?",
+      "backNl": "Wat voor weer is het vandaag?",
+      "hint": "Een vraag voor je naar buiten gaat.",
+      "explanation": "Tiempo betekent zowel 'weer' als 'tijd'.",
+      "audio": "/audio/beginner/cards/beg-09-c-001.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-09-c-002",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Hace mucho calor.",
+      "backNl": "Het is heel warm.",
+      "hint": "Typisch voor augustus in Sevilla.",
+      "explanation": "Calor is een zelfstandig naamwoord. Daarom mucho en niet muy.",
+      "audio": "/audio/beginner/cards/beg-09-c-002.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-09-c-003",
+      "linkedWordId": "beg-09-w-002",
+      "category": "zinnetje",
+      "frontEs": "Está lloviendo.",
+      "backNl": "Het is aan het regenen.",
+      "hint": "Neem een paraplu mee.",
+      "explanation": "Estar + gerundio: iets gebeurt op dit moment. Llover wordt lloviendo.",
+      "audio": "/audio/beginner/cards/beg-09-c-003.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-09-c-004",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Qué te gusta hacer?",
+      "backNl": "Wat doe je graag?",
+      "hint": "Een vraag over iemands hobby's.",
+      "explanation": "Na gustar staat een heel werkwoord: Me gusta nadar.",
+      "audio": "/audio/beginner/cards/beg-09-c-004.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-09-c-005",
+      "linkedWordId": "beg-09-w-004",
+      "category": "werkwoordsvorm",
+      "frontEs": "yo juego",
+      "backNl": "ik speel",
+      "hint": "Het enige werkwoord met u naar ue.",
+      "explanation": "Juego, juegas, juega, jugamos, jugáis, juegan.",
+      "audio": "/audio/beginner/cards/beg-09-c-005.mp3",
+      "voiceId": "es-m-mateo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-09-s-001",
+      "es": "Hoy hace sol, pero hace frío.",
+      "nl": "Vandaag schijnt de zon, maar het is koud.",
+      "literalNl": "Vandaag maakt zon, maar maakt kou.",
+      "wordBreakdown": [
+        {
+          "es": "Hoy",
+          "nl": "vandaag"
+        },
+        {
+          "es": "hace sol",
+          "nl": "schijnt de zon (letterlijk: maakt zon)"
+        },
+        {
+          "es": "pero",
+          "nl": "maar"
+        },
+        {
+          "es": "hace frío",
+          "nl": "het is koud (letterlijk: maakt kou)"
+        }
+      ],
+      "grammarTip": "Bij het weer gebruik je hace zonder onderwerp. Je herhaalt het voor elk onderdeel.",
+      "linkedWordIds": [
+        "beg-09-w-001"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-09-s-001.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-09-s-001__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-09-s-002",
+      "es": "En verano me gusta nadar en el mar.",
+      "nl": "In de zomer zwem ik graag in zee.",
+      "literalNl": "In zomer mij bevalt zwemmen in de zee.",
+      "wordBreakdown": [
+        {
+          "es": "En verano",
+          "nl": "in de zomer"
+        },
+        {
+          "es": "me gusta",
+          "nl": "vind ik leuk / graag"
+        },
+        {
+          "es": "nadar",
+          "nl": "zwemmen"
+        },
+        {
+          "es": "en el mar",
+          "nl": "in zee"
+        }
+      ],
+      "grammarTip": "'Graag' vertaal je met gustar + heel werkwoord.",
+      "linkedWordIds": [
+        "beg-09-w-003",
+        "beg-09-w-005"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-09-s-002.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-09-s-002__es-f-sofia.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-09-s-003",
+      "es": "Los domingos juego al tenis con una amiga.",
+      "nl": "Op zondag tennis ik met een vriendin.",
+      "literalNl": "De zondagen ik-speel aan-het tennis met een vriendin.",
+      "wordBreakdown": [
+        {
+          "es": "Los domingos",
+          "nl": "op zondag (elke week)"
+        },
+        {
+          "es": "juego",
+          "nl": "speel ik"
+        },
+        {
+          "es": "al tenis",
+          "nl": "tennis"
+        },
+        {
+          "es": "con una amiga",
+          "nl": "met een vriendin"
+        }
+      ],
+      "grammarTip": "Bij sport staat jugar a. Samen met el wordt dat al.",
+      "linkedWordIds": [
+        "beg-09-w-004"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-09-s-003.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-09-s-003__es-m-mateo.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-09-s-004",
+      "es": "En otoño llueve mucho en los Países Bajos.",
+      "nl": "In de herfst regent het veel in Nederland.",
+      "literalNl": "In herfst regent veel in de Lage Landen.",
+      "wordBreakdown": [
+        {
+          "es": "En otoño",
+          "nl": "in de herfst"
+        },
+        {
+          "es": "llueve",
+          "nl": "regent het"
+        },
+        {
+          "es": "mucho",
+          "nl": "veel"
+        },
+        {
+          "es": "en los Países Bajos",
+          "nl": "in Nederland"
+        }
+      ],
+      "grammarTip": "Llueve heeft geen onderwerp: ons 'het' bestaat hier niet.",
+      "linkedWordIds": [],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-09-s-004.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-09-s-004__es-f-valeria.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-09-s-005",
+      "es": "Si hace buen tiempo, vamos a comer en la terraza.",
+      "nl": "Als het mooi weer is, gaan we op het terras eten.",
+      "literalNl": "Als maakt goed weer, wij-gaan te eten op het terras.",
+      "wordBreakdown": [
+        {
+          "es": "Si",
+          "nl": "als"
+        },
+        {
+          "es": "hace buen tiempo",
+          "nl": "het mooi weer is"
+        },
+        {
+          "es": "vamos a comer",
+          "nl": "gaan we eten"
+        },
+        {
+          "es": "en la terraza",
+          "nl": "op het terras"
+        }
+      ],
+      "grammarTip": "Si zonder accent betekent 'als'. Ir a + heel werkwoord drukt een plan uit.",
+      "linkedWordIds": [],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-09-s-005.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-09-s-005__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    }
+  ],
+  "dialogues": []
+}

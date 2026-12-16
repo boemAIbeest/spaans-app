@@ -1,0 +1,302 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-12",
+  "title": "Verleden, Toekomst & Basisgesprekken",
+  "description": "Je vertelt wat je hebt gedaan en wat je gaat doen, en houdt een eenvoudig gesprek gaande.",
+  "grammarSummary": "**Toekomst: ir a + heel werkwoord**\n- voy a comer (ik ga eten)\n- vas a comer\n- va a comer\n- vamos a comer\n- vais a comer\n- van a comer\nVergeet de a niet: voy a viajar.\n\n**Voltooid verleden: haber + voltooid deelwoord**\n- he, has, ha, hemos, habéis, han\n- -ar wordt -ado: hablar, hablado\n- -er en -ir worden -ido: comer, comido / vivir, vivido\nHoy he trabajado mucho. (Vandaag heb ik veel gewerkt.)\nIn Spanje gebruik je dit voor vandaag, deze week en ervaringen. Haber en het deelwoord blijven altijd naast elkaar staan.\nOnregelmatig: hecho (gedaan), visto (gezien), escrito (geschreven), dicho (gezegd), vuelto (teruggekomen).\n\n**Afgesloten verleden: indefinido**\nVoor ayer, la semana pasada en en 2020.\n- hablar: hablé, hablaste, habló, hablamos, hablasteis, hablaron\n- comer: comí, comiste, comió, comimos, comisteis, comieron\n- ir en ser: fui, fuiste, fue, fuimos, fuisteis, fueron\n\n**Een gesprek gaande houden**\n- ¿De verdad? (Echt waar?)\n- ¡Qué bien! (Wat goed!)\n- ¡Qué pena! (Wat jammer!)\n- Vale. (Oké.)\n- ¿Y tú? (En jij?)",
+  "words": [
+    {
+      "id": "beg-12-w-001",
+      "es": "el viaje",
+      "nl": "de reis",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "¡Buen viaje!",
+      "exampleNl": "Goede reis!",
+      "note": "Eindigt op -e en is mannelijk: el viaje.",
+      "audio": "/audio/beginner/words/beg-12-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-12-w-002",
+      "es": "las vacaciones",
+      "nl": "de vakantie",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "estar de vacaciones",
+      "exampleNl": "op vakantie zijn",
+      "note": "Altijd meervoud in het Spaans.",
+      "audio": "/audio/beginner/words/beg-12-w-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-12-w-003",
+      "es": "viajar",
+      "nl": "reizen",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Voy a viajar a Perú.",
+      "exampleNl": "Ik ga naar Peru reizen.",
+      "note": "Regelmatig op -ar. De j is een harde g.",
+      "audio": "/audio/beginner/words/beg-12-w-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-12-w-004",
+      "es": "próximo",
+      "nl": "volgend",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "la próxima semana",
+      "exampleNl": "volgende week",
+      "note": "Staat in het Spaans meestal vóór het zelfstandig naamwoord. Vrouwelijk: próxima.",
+      "audio": "/audio/beginner/words/beg-12-w-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-12-w-005",
+      "es": "ya",
+      "nl": "al",
+      "pos": "bijwoord",
+      "gender": null,
+      "exampleEs": "Ya he comido.",
+      "exampleNl": "Ik heb al gegeten.",
+      "note": "Ya no betekent 'niet meer'.",
+      "audio": "/audio/beginner/words/beg-12-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-12-c-001",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Qué vas a hacer mañana?",
+      "backNl": "Wat ga je morgen doen?",
+      "hint": "Een vraag over iemands plannen.",
+      "explanation": "Ir a + heel werkwoord: vas a hacer. Vergeet de a niet.",
+      "audio": "/audio/beginner/cards/beg-12-c-001.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-12-c-002",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Esta semana he trabajado mucho.",
+      "backNl": "Deze week heb ik veel gewerkt.",
+      "hint": "De week is nog niet voorbij.",
+      "explanation": "He + trabajado. Het deelwoord komt direct na he, niet achteraan zoals in het Nederlands.",
+      "audio": "/audio/beginner/cards/beg-12-c-002.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-12-c-003",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Ayer fui al cine.",
+      "backNl": "Gisteren ging ik naar de bioscoop.",
+      "hint": "Een afgesloten moment in het verleden.",
+      "explanation": "Fui is de verleden tijd van ir én van ser.",
+      "audio": "/audio/beginner/cards/beg-12-c-003.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-12-c-004",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¡Qué pena!",
+      "backNl": "Wat jammer!",
+      "hint": "Je reageert op slecht nieuws.",
+      "explanation": "Bij goed nieuws zeg je: ¡Qué bien! of ¡Qué alegría!",
+      "audio": "/audio/beginner/cards/beg-12-c-004.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-12-c-005",
+      "linkedWordId": null,
+      "category": "werkwoordsvorm",
+      "frontEs": "hemos visto",
+      "backNl": "wij hebben gezien",
+      "hint": "Voltooide tijd, met een onregelmatig deelwoord.",
+      "explanation": "Ver wordt visto. Andere onregelmatige: hecho, escrito, dicho.",
+      "audio": "/audio/beginner/cards/beg-12-c-005.mp3",
+      "voiceId": "es-m-mateo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-12-s-001",
+      "es": "Mañana voy a visitar a mis padres.",
+      "nl": "Morgen ga ik mijn ouders bezoeken.",
+      "literalNl": "Morgen ik-ga te bezoeken aan mijn ouders.",
+      "wordBreakdown": [
+        {
+          "es": "Mañana",
+          "nl": "morgen"
+        },
+        {
+          "es": "voy a visitar",
+          "nl": "ga ik bezoeken"
+        },
+        {
+          "es": "a mis padres",
+          "nl": "mijn ouders"
+        }
+      ],
+      "grammarTip": "De tweede a vertaal je niet. Die staat voor een persoon die het lijdend voorwerp is.",
+      "linkedWordIds": [],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-12-s-001.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-12-s-001__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-12-s-002",
+      "es": "Hoy he comido paella por primera vez.",
+      "nl": "Vandaag heb ik voor het eerst paella gegeten.",
+      "literalNl": "Vandaag ik-heb gegeten paella voor eerste keer.",
+      "wordBreakdown": [
+        {
+          "es": "Hoy",
+          "nl": "vandaag"
+        },
+        {
+          "es": "he comido",
+          "nl": "heb ik gegeten"
+        },
+        {
+          "es": "paella",
+          "nl": "paella"
+        },
+        {
+          "es": "por primera vez",
+          "nl": "voor het eerst"
+        }
+      ],
+      "grammarTip": "Vandaag is nog niet voorbij, dus gebruik je in Spanje he comido. Hulpwerkwoord en deelwoord blijven bij elkaar.",
+      "linkedWordIds": [],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-12-s-002.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-12-s-002__es-f-sofia.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-12-s-003",
+      "es": "El verano pasado viajamos a Galicia en coche.",
+      "nl": "Afgelopen zomer reisden we met de auto naar Galicië.",
+      "literalNl": "De zomer voorbije wij-reisden naar Galicië in auto.",
+      "wordBreakdown": [
+        {
+          "es": "El verano pasado",
+          "nl": "afgelopen zomer"
+        },
+        {
+          "es": "viajamos",
+          "nl": "reisden we"
+        },
+        {
+          "es": "a Galicia",
+          "nl": "naar Galicië"
+        },
+        {
+          "es": "en coche",
+          "nl": "met de auto"
+        }
+      ],
+      "grammarTip": "Afgelopen zomer is afgesloten, dus het indefinido. Viajamos is bij -ar ook de tegenwoordige tijd.",
+      "linkedWordIds": [
+        "beg-12-w-003"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-12-s-003.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-12-s-003__es-m-mateo.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-12-s-004",
+      "es": "¿Has estado alguna vez en México?",
+      "nl": "Ben je weleens in Mexico geweest?",
+      "literalNl": "Heb-je geweest enige keer in Mexico?",
+      "wordBreakdown": [
+        {
+          "es": "¿Has estado",
+          "nl": "ben je geweest (letterlijk: heb je geweest)"
+        },
+        {
+          "es": "alguna vez",
+          "nl": "weleens"
+        },
+        {
+          "es": "en México?",
+          "nl": "in Mexico"
+        }
+      ],
+      "grammarTip": "In de voltooide tijd gebruikt het Spaans altijd haber, ook waar wij 'zijn' gebruiken.",
+      "linkedWordIds": [],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-12-s-004.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-12-s-004__es-f-valeria.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-12-s-005",
+      "es": "El próximo año vamos a vivir en España porque he encontrado trabajo allí.",
+      "nl": "Volgend jaar gaan we in Spanje wonen, omdat ik daar werk heb gevonden.",
+      "literalNl": "Het volgende jaar wij-gaan te wonen in Spanje omdat ik-heb gevonden werk daar.",
+      "wordBreakdown": [
+        {
+          "es": "El próximo año",
+          "nl": "volgend jaar"
+        },
+        {
+          "es": "vamos a vivir",
+          "nl": "gaan we wonen"
+        },
+        {
+          "es": "en España",
+          "nl": "in Spanje"
+        },
+        {
+          "es": "porque",
+          "nl": "omdat"
+        },
+        {
+          "es": "he encontrado",
+          "nl": "ik heb gevonden"
+        },
+        {
+          "es": "trabajo",
+          "nl": "werk"
+        },
+        {
+          "es": "allí",
+          "nl": "daar"
+        }
+      ],
+      "grammarTip": "Toekomst en verleden in één zin: vamos a vivir voor het plan, he encontrado voor wat al gebeurd is.",
+      "linkedWordIds": [
+        "beg-12-w-004"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-12-s-005.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-12-s-005__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    }
+  ],
+  "dialogues": []
+}

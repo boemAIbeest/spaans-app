@@ -1,0 +1,324 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-11",
+  "title": "Werk, Studie & Afspraken",
+  "description": "Je vertelt wat je doet, maakt een afspraak en voert een eenvoudig telefoongesprek.",
+  "grammarSummary": "**Beroepen**\nNa ser staat geen lidwoord: Soy profesora. (Ik ben lerares.)\n- -or krijgt -ora: profesor, profesora\n- -ista blijft gelijk: el / la periodista\n- -ante verandert vaak niet: el / la estudiante\n\n**Poder (kunnen, mogen): o wordt ue**\n- puedo, puedes, puede\n- podemos, podéis, pueden\nEr volgt een heel werkwoord: ¿Puedes llamar mañana?\n\n**Moeten**\n- tener que: jij moet iets. Tengo que estudiar.\n- hay que: men moet iets. Hay que estudiar mucho.\n- deber: plicht of advies. Debes descansar.\n\n**Een afspraak maken**\n- ¿Quedamos el viernes? (Spreken we vrijdag af?)\n- ¿Te viene bien a las tres? (Komt drie uur je uit?)\n- Tengo una cita a las diez. (Ik heb om tien uur een afspraak.)\nQuedar gebruik je met vrienden, una cita bij de dokter of een kantoor (en voor een date). Een zakelijke vergadering is una reunión.\n\n**Aan de telefoon**\n- ¿Dígame? (Hallo? Zo neem je op in Spanje.)\n- ¿De parte de quién? (Met wie spreek ik?)\n- ¿Puedo hablar con...? (Kan ik ... spreken?)",
+  "words": [
+    {
+      "id": "beg-11-w-001",
+      "es": "el trabajo",
+      "nl": "het werk",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "buscar trabajo",
+      "exampleNl": "werk zoeken",
+      "note": "De j klinkt als onze harde g.",
+      "audio": "/audio/beginner/words/beg-11-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-11-w-002",
+      "es": "la reunión",
+      "nl": "de vergadering",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una reunión a las diez",
+      "exampleNl": "een vergadering om tien uur",
+      "note": "Meervoud zonder accent: reuniones.",
+      "audio": "/audio/beginner/words/beg-11-w-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-11-w-003",
+      "es": "la cita",
+      "nl": "de afspraak",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "pedir cita",
+      "exampleNl": "een afspraak maken",
+      "note": "Ook voor een romantische date.",
+      "audio": "/audio/beginner/words/beg-11-w-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-11-w-004",
+      "es": "poder",
+      "nl": "kunnen / mogen",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "¿Puedo entrar?",
+      "exampleNl": "Mag ik binnenkomen?",
+      "note": "De o wordt ue: puedo, puedes, puede.",
+      "audio": "/audio/beginner/words/beg-11-w-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-11-w-005",
+      "es": "estudiar",
+      "nl": "studeren / leren",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "estudiar medicina",
+      "exampleNl": "geneeskunde studeren",
+      "note": "Regelmatig op -ar: estudio, estudias.",
+      "audio": "/audio/beginner/words/beg-11-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-11-c-001",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿A qué te dedicas?",
+      "backNl": "Wat voor werk doe je?",
+      "hint": "Een vraag op een feestje.",
+      "explanation": "Letterlijk: waaraan wijd je je? Beleefd: ¿A qué se dedica?",
+      "audio": "/audio/beginner/cards/beg-11-c-001.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-11-c-002",
+      "linkedWordId": "beg-11-w-005",
+      "category": "zinnetje",
+      "frontEs": "Soy estudiante.",
+      "backNl": "Ik ben student.",
+      "hint": "Je beroep, of eigenlijk nog niet.",
+      "explanation": "Geen lidwoord voor een beroep. Dit woord is voor mannen en vrouwen gelijk.",
+      "audio": "/audio/beginner/cards/beg-11-c-002.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-11-c-003",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Quedamos a las seis?",
+      "backNl": "Zullen we om zes uur afspreken?",
+      "hint": "Een voorstel aan een vriend.",
+      "explanation": "Quedar is hier 'afspreken'. Het kan ook 'overblijven' of 'passen' betekenen.",
+      "audio": "/audio/beginner/cards/beg-11-c-003.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-11-c-004",
+      "linkedWordId": "beg-11-w-004",
+      "category": "werkwoordsvorm",
+      "frontEs": "nosotros podemos",
+      "backNl": "wij kunnen",
+      "hint": "Deze vorm heeft géén klinkerwisseling.",
+      "explanation": "Puedo, puedes, puede, podemos, podéis, pueden.",
+      "audio": "/audio/beginner/cards/beg-11-c-004.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-11-c-005",
+      "linkedWordId": "beg-11-w-004",
+      "category": "zinnetje",
+      "frontEs": "¿Puedo hablar con la señora Ruiz?",
+      "backNl": "Kan ik mevrouw Ruiz spreken?",
+      "hint": "Je belt een bedrijf.",
+      "explanation": "In het Spaans spreek je 'met' iemand: hablar con.",
+      "audio": "/audio/beginner/cards/beg-11-c-005.mp3",
+      "voiceId": "es-m-mateo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-11-s-001",
+      "es": "Trabajo en un hospital, soy enfermera.",
+      "nl": "Ik werk in een ziekenhuis, ik ben verpleegkundige.",
+      "literalNl": "Ik-werk in een ziekenhuis, ik-ben verpleegster.",
+      "wordBreakdown": [
+        {
+          "es": "Trabajo",
+          "nl": "ik werk"
+        },
+        {
+          "es": "en un hospital",
+          "nl": "in een ziekenhuis"
+        },
+        {
+          "es": "soy",
+          "nl": "ik ben"
+        },
+        {
+          "es": "enfermera",
+          "nl": "verpleegkundige (vrouw)"
+        }
+      ],
+      "grammarTip": "Voor een beroep staat geen lidwoord. Een man zegt: soy enfermero.",
+      "linkedWordIds": [
+        "beg-11-w-001"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-11-s-001.mp3",
+      "voiceId": "es-f-valeria",
+      "speakerGender": "v",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-11-s-001__es-f-sofia.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-11-s-002",
+      "es": "Tengo una cita con el médico a las diez.",
+      "nl": "Ik heb om tien uur een afspraak bij de dokter.",
+      "literalNl": "Ik-heb een afspraak met de dokter op de tien.",
+      "wordBreakdown": [
+        {
+          "es": "Tengo",
+          "nl": "ik heb"
+        },
+        {
+          "es": "una cita",
+          "nl": "een afspraak"
+        },
+        {
+          "es": "con el médico",
+          "nl": "bij de dokter (letterlijk: met)"
+        },
+        {
+          "es": "a las diez",
+          "nl": "om tien uur"
+        }
+      ],
+      "grammarTip": "Het Spaans zegt 'met de dokter' waar wij 'bij' zeggen.",
+      "linkedWordIds": [
+        "beg-11-w-003"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-11-s-002.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-11-s-002__es-f-sofia.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-11-s-003",
+      "es": "No puedo ir a la reunión porque estoy enfermo.",
+      "nl": "Ik kan niet naar de vergadering, omdat ik ziek ben.",
+      "literalNl": "Niet ik-kan gaan naar de vergadering omdat ik-ben ziek.",
+      "wordBreakdown": [
+        {
+          "es": "No puedo",
+          "nl": "ik kan niet"
+        },
+        {
+          "es": "ir",
+          "nl": "gaan"
+        },
+        {
+          "es": "a la reunión",
+          "nl": "naar de vergadering"
+        },
+        {
+          "es": "porque",
+          "nl": "omdat"
+        },
+        {
+          "es": "estoy enfermo",
+          "nl": "ik ziek ben"
+        }
+      ],
+      "grammarTip": "Na porque blijft de woordvolgorde gewoon. Het werkwoord schuift niet naar achteren.",
+      "linkedWordIds": [
+        "beg-11-w-002",
+        "beg-11-w-004"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-11-s-003.mp3",
+      "voiceId": "es-m-mateo",
+      "speakerGender": "m",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-11-s-003__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-11-s-004",
+      "es": "Estudio español porque quiero trabajar en España.",
+      "nl": "Ik leer Spaans, omdat ik in Spanje wil werken.",
+      "literalNl": "Ik-studeer Spaans omdat ik-wil werken in Spanje.",
+      "wordBreakdown": [
+        {
+          "es": "Estudio",
+          "nl": "ik leer"
+        },
+        {
+          "es": "español",
+          "nl": "Spaans"
+        },
+        {
+          "es": "porque",
+          "nl": "omdat"
+        },
+        {
+          "es": "quiero",
+          "nl": "ik wil"
+        },
+        {
+          "es": "trabajar",
+          "nl": "werken"
+        },
+        {
+          "es": "en España",
+          "nl": "in Spanje"
+        }
+      ],
+      "grammarTip": "Porque als één woord is 'omdat'. ¿Por qué? als twee woorden is 'waarom?'.",
+      "linkedWordIds": [
+        "beg-11-w-005"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-11-s-004.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-11-s-004__es-f-valeria.mp3"
+      },
+      "acceptedAlternatives": []
+    },
+    {
+      "id": "beg-11-s-005",
+      "es": "¿Podemos cambiar la cita al jueves por la tarde?",
+      "nl": "Kunnen we de afspraak naar donderdagmiddag verzetten?",
+      "literalNl": "Kunnen-wij veranderen de afspraak naar-de donderdag door de middag?",
+      "wordBreakdown": [
+        {
+          "es": "¿Podemos",
+          "nl": "kunnen we"
+        },
+        {
+          "es": "cambiar",
+          "nl": "verzetten"
+        },
+        {
+          "es": "la cita",
+          "nl": "de afspraak"
+        },
+        {
+          "es": "al jueves",
+          "nl": "naar donderdag"
+        },
+        {
+          "es": "por la tarde?",
+          "nl": "'s middags"
+        }
+      ],
+      "grammarTip": "A + el wordt al. Het lidwoord hoort bij de dag: el jueves.",
+      "linkedWordIds": [
+        "beg-11-w-003",
+        "beg-11-w-004"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-11-s-005.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-11-s-005__es-m-diego.mp3"
+      },
+      "acceptedAlternatives": []
+    }
+  ],
+  "dialogues": []
+}

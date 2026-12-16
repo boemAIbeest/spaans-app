@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f2f5f1;
+  --surface: #ffffff;
+  --sunken: #e7ece5;
+  --line: #d3dbd1;
+  --ink: #15211b;
+  --muted: #526158;
+  --brand: #0f5c4a;
+  --on-brand: #ffffff;
+  --brand-soft: #d8ebe2;
+  --el: #1a56b8;
+  --el-soft: #e0eafb;
+  --la: #b81f52;
+  --la-soft: #fce3eb;
+  --warn: #7d4a00;
+  --warn-soft: #fdebc2;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #0f1713;
+  --surface: #18231d;
+  --sunken: #223029;
+  --line: #34453b;
+  --ink: #eef4ef;
+  --muted: #a6b6ab;
+  --brand: #64cdaa;
+  --on-brand: #07231a;
+  --brand-soft: #1c3d32;
+  --el: #8fbaff;
+  --el-soft: #1b2f4d;
+  --la: #ff9fbd;
+  --la-soft: #4a1f2f;
+  --warn: #f6c662;
+  --warn-soft: #40300f;
+}
+
+/* Hoogte van de vaste balk onderaan op de telefoon, inclusief de home-balk van de iPhone. */
+:root { --nav: calc(4rem + env(safe-area-inset-bottom)); }
+@media (min-width: 48rem) { :root { --nav: 0rem; } }
+
+@theme inline {
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-el: var(--el);
+  --color-el-soft: var(--el-soft);
+  --color-la: var(--la);
+  --color-la-soft: var(--la-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-forest: #0f5c4a;
+  --color-sun: #f2b632;
+}
+
+@layer base {
+  html { overscroll-behavior-y: contain; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; } /* naar beneden trekken ververst de app niet midden in een oefening */
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  button, a, summary { touch-action: manipulation; }
+  button, select, summary, [role='button'] { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  h1, h2, h3 { @apply font-display text-balance; }
+}
+
+@layer components {
+  .btn, .btn-primary, .btn-plain, .btn-icon { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition active:scale-[.97] disabled:opacity-40 disabled:active:scale-100; }
+  .btn-primary { @apply bg-brand text-on-brand hover:brightness-110; }
+  .btn-plain { @apply border border-line bg-surface hover:bg-sunken; }
+  .btn-icon { @apply w-12 shrink-0 px-0; }
+  .field { @apply min-h-12 rounded-xl border border-line bg-surface px-3 text-ink; }
+  .panel { @apply rounded-2xl border border-line bg-surface; }
+  .chip { @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-sm font-medium; }
+}
+
+/* Rijen buiten beeld worden niet opgemaakt: zo blijft een lijst met honderden woorden vlot. */
+.lazy-row { content-visibility: auto; contain-intrinsic-size: auto 7rem; }
+
+/* 3D-flipcard: beide kanten delen één rastercel, zodat de kaart meegroeit met lange tekst. */
+.flip-scene { perspective: 1600px; }
+.flip-card { display: grid; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.flip-card[data-flipped='true'] { transform: rotateY(180deg); }
+.flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+.enter { animation: enter 0.25s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

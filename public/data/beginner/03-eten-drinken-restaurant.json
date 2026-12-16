@@ -1,0 +1,1976 @@
+{
+  "level": "beginner",
+  "moduleId": "beg-03",
+  "title": "Eten, Drinken & Restaurant",
+  "description": "Je reserveert een tafel, bestelt eten en drinken, zegt wat je lekker vindt en vraagt de rekening.",
+  "grammarSummary": "**Lidwoorden**\n- el / un: mannelijk enkelvoud (el plato, un plato)\n- la / una: vrouwelijk enkelvoud (la mesa, una mesa)\n- los / las: meervoud (los platos, las mesas)\nWoorden op -o zijn meestal mannelijk en woorden op -a meestal vrouwelijk. Uitzondering: el agua is vrouwelijk, maar krijgt el omdat het begint met een beklemtoonde a.\n\n**Querer (willen): e wordt ie**\n- quiero, quieres, quiere\n- queremos, queréis (hier géén ie)\n- quieren\nBeleefder is quería of quisiera: 'ik zou graag willen'.\n\n**Gustar (lekker vinden, leuk vinden)**\nJe zegt letterlijk: 'aan mij bevalt de kaas'.\n- Me gusta el queso. (één ding)\n- Me gustan las gambas. (meer dingen)\n- Me gusta comer. (een werkwoord)\nHet lidwoord blijft staan: me gusta el café.\n\n**Beleefd bestellen**\n- ¿Me trae la carta, por favor? (Brengt u mij de kaart?)\n- ¿Me pone un café? (Geeft u mij een koffie?)\n- Para mí, la ensalada. (Voor mij de salade.)",
+  "words": [
+    {
+      "id": "beg-03-w-001",
+      "es": "el restaurante",
+      "nl": "het restaurant",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "un restaurante típico",
+      "exampleNl": "een typisch restaurant",
+      "note": "Let op de extra e aan het eind.",
+      "audio": "/audio/beginner/words/beg-03-w-001.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-w-002",
+      "es": "la mesa",
+      "nl": "de tafel",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una mesa para dos",
+      "exampleNl": "een tafel voor twee",
+      "note": "Poner la mesa = de tafel dekken.",
+      "audio": "/audio/beginner/words/beg-03-w-002.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-w-003",
+      "es": "el camarero",
+      "nl": "de ober",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "Perdone, camarero.",
+      "exampleNl": "Pardon, ober.",
+      "note": "Vrouwelijk: la camarera.",
+      "audio": "/audio/beginner/words/beg-03-w-003.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-w-004",
+      "es": "la carta",
+      "nl": "de menukaart",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "La carta, por favor.",
+      "exampleNl": "De kaart, alstublieft.",
+      "note": "Pas op: el menú is meestal een vast dagmenu. Carta betekent ook 'brief'.",
+      "audio": "/audio/beginner/words/beg-03-w-004.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-w-005",
+      "es": "la cuenta",
+      "nl": "de rekening",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "pedir la cuenta",
+      "exampleNl": "om de rekening vragen",
+      "note": "Denk aan contar (tellen): wat er is opgeteld.",
+      "audio": "/audio/beginner/words/beg-03-w-005.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-w-006",
+      "es": "la propina",
+      "nl": "de fooi",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "dejar propina",
+      "exampleNl": "fooi achterlaten",
+      "note": "In Spanje is een kleine fooi genoeg.",
+      "audio": "/audio/beginner/words/beg-03-w-006.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-w-007",
+      "es": "el plato",
+      "nl": "het bord / het gerecht",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "el primer plato",
+      "exampleNl": "het voorgerecht",
+      "note": "Betekent zowel het bord als wat erop ligt.",
+      "audio": "/audio/beginner/words/beg-03-w-007.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-w-008",
+      "es": "el vaso",
+      "nl": "het glas",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "un vaso de agua",
+      "exampleNl": "een glas water",
+      "note": "Geen vaas! Een wijnglas heet 'una copa'.",
+      "audio": "/audio/beginner/words/beg-03-w-008.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-w-009",
+      "es": "el desayuno",
+      "nl": "het ontbijt",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "El desayuno es a las ocho.",
+      "exampleNl": "Het ontbijt is om acht uur.",
+      "note": "Letterlijk 'ontvasten', net als het Engelse breakfast.",
+      "audio": "/audio/beginner/words/beg-03-w-009.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-w-010",
+      "es": "la comida",
+      "nl": "het eten / de lunch",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "la comida española",
+      "exampleNl": "het Spaanse eten",
+      "note": "De warme lunch rond 14 uur is de hoofdmaaltijd.",
+      "audio": "/audio/beginner/words/beg-03-w-010.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-w-011",
+      "es": "la cena",
+      "nl": "het avondeten",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una cena ligera",
+      "exampleNl": "een licht avondeten",
+      "note": "De c klinkt als th. Vaak pas rond 21 uur.",
+      "audio": "/audio/beginner/words/beg-03-w-011.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-w-012",
+      "es": "el agua",
+      "nl": "het water",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "un vaso de agua fría",
+      "exampleNl": "een glas koud water",
+      "note": "Vrouwelijk, maar met el vanwege de beklemtoonde a. Daarom: el agua fría.",
+      "audio": "/audio/beginner/words/beg-03-w-012.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-w-013",
+      "es": "el café",
+      "nl": "de koffie",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "un café con leche",
+      "exampleNl": "een koffie met melk",
+      "note": "Un café solo is een espresso.",
+      "audio": "/audio/beginner/words/beg-03-w-013.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-w-014",
+      "es": "la leche",
+      "nl": "de melk",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "leche caliente",
+      "exampleNl": "warme melk",
+      "note": "Eindigt op -e, dus leer 'la' mee.",
+      "audio": "/audio/beginner/words/beg-03-w-014.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-w-015",
+      "es": "el zumo",
+      "nl": "het sap",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "un zumo de naranja",
+      "exampleNl": "een sinaasappelsap",
+      "note": "In Latijns-Amerika zeggen ze jugo.",
+      "audio": "/audio/beginner/words/beg-03-w-015.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-w-016",
+      "es": "el vino",
+      "nl": "de wijn",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "una copa de vino tinto",
+      "exampleNl": "een glas rode wijn",
+      "note": "Rode wijn is vino tinto, niet 'rojo'.",
+      "audio": "/audio/beginner/words/beg-03-w-016.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-w-017",
+      "es": "la cerveza",
+      "nl": "het bier",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una cerveza fría",
+      "exampleNl": "een koud biertje",
+      "note": "Een klein glas van de tap heet 'una caña'.",
+      "audio": "/audio/beginner/words/beg-03-w-017.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-w-018",
+      "es": "el pan",
+      "nl": "het brood",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "pan con tomate",
+      "exampleNl": "brood met tomaat",
+      "note": "Brood komt vaak vanzelf op tafel, soms tegen betaling.",
+      "audio": "/audio/beginner/words/beg-03-w-018.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-w-019",
+      "es": "el queso",
+      "nl": "de kaas",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "queso manchego",
+      "exampleNl": "manchegokaas",
+      "note": "Qu klinkt als k: 'ké-so'.",
+      "audio": "/audio/beginner/words/beg-03-w-019.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-w-020",
+      "es": "el jamón",
+      "nl": "de ham",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "un bocadillo de jamón",
+      "exampleNl": "een broodje ham",
+      "note": "De j is een harde g: 'ga-MON'.",
+      "audio": "/audio/beginner/words/beg-03-w-020.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-w-021",
+      "es": "la carne",
+      "nl": "het vlees",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "No como carne.",
+      "exampleNl": "Ik eet geen vlees.",
+      "note": "Denk aan 'carnivoor'.",
+      "audio": "/audio/beginner/words/beg-03-w-021.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-w-022",
+      "es": "el pollo",
+      "nl": "de kip",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "pollo con patatas",
+      "exampleNl": "kip met aardappelen",
+      "note": "Met ll. 'Polo' met één l is een shirt of een ijsje.",
+      "audio": "/audio/beginner/words/beg-03-w-022.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-w-023",
+      "es": "el pescado",
+      "nl": "de vis",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "pescado del día",
+      "exampleNl": "vis van de dag",
+      "note": "Vis op je bord. Een levende vis is 'el pez'.",
+      "audio": "/audio/beginner/words/beg-03-w-023.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-w-024",
+      "es": "la ensalada",
+      "nl": "de salade",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "una ensalada mixta",
+      "exampleNl": "een gemengde salade",
+      "note": "Er zit sal (zout) in, net als in 'salade'.",
+      "audio": "/audio/beginner/words/beg-03-w-024.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-w-025",
+      "es": "la fruta",
+      "nl": "het fruit",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "fruta fresca",
+      "exampleNl": "vers fruit",
+      "note": "Een heel gewoon toetje in Spanje.",
+      "audio": "/audio/beginner/words/beg-03-w-025.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-w-026",
+      "es": "el postre",
+      "nl": "het toetje",
+      "pos": "zelfstandig naamwoord",
+      "gender": "m",
+      "exampleEs": "de postre, flan",
+      "exampleNl": "als toetje flan",
+      "note": "Eindigt op -e en is mannelijk.",
+      "audio": "/audio/beginner/words/beg-03-w-026.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-w-027",
+      "es": "la sal",
+      "nl": "het zout",
+      "pos": "zelfstandig naamwoord",
+      "gender": "v",
+      "exampleEs": "un poco de sal",
+      "exampleNl": "een beetje zout",
+      "note": "Kort woord, vrouwelijk: la sal.",
+      "audio": "/audio/beginner/words/beg-03-w-027.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-w-028",
+      "es": "querer",
+      "nl": "willen",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Quiero una cerveza.",
+      "exampleNl": "Ik wil een biertje.",
+      "note": "Quiero, quieres, quiere: de e wordt ie.",
+      "audio": "/audio/beginner/words/beg-03-w-028.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-w-029",
+      "es": "comer",
+      "nl": "eten",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "comer fuera",
+      "exampleNl": "buiten de deur eten",
+      "note": "Regelmatig op -er: como, comes, come.",
+      "audio": "/audio/beginner/words/beg-03-w-029.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-w-030",
+      "es": "beber",
+      "nl": "drinken",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "¿Qué quieres beber?",
+      "exampleNl": "Wat wil je drinken?",
+      "note": "Regelmatig op -er: bebo, bebes, bebe.",
+      "audio": "/audio/beginner/words/beg-03-w-030.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-w-031",
+      "es": "pedir",
+      "nl": "bestellen / vragen om",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "pedir un café",
+      "exampleNl": "een koffie bestellen",
+      "note": "De e wordt i: pido, pides, pide.",
+      "audio": "/audio/beginner/words/beg-03-w-031.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-w-032",
+      "es": "gustar",
+      "nl": "bevallen / lekker vinden",
+      "pos": "werkwoord",
+      "gender": null,
+      "exampleEs": "Me gusta el pan.",
+      "exampleNl": "Ik vind brood lekker.",
+      "note": "Het ding is het onderwerp: het brood bevalt mij.",
+      "audio": "/audio/beginner/words/beg-03-w-032.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-w-033",
+      "es": "rico",
+      "nl": "lekker",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "¡Qué rico!",
+      "exampleNl": "Wat lekker!",
+      "note": "Betekent ook 'rijk'. Vrouwelijk: rica.",
+      "audio": "/audio/beginner/words/beg-03-w-033.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-w-034",
+      "es": "caliente",
+      "nl": "warm / heet",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "un plato caliente",
+      "exampleNl": "een warm gerecht",
+      "note": "Voor dingen. Heb jij het warm? Dan zeg je: tengo calor.",
+      "audio": "/audio/beginner/words/beg-03-w-034.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-w-035",
+      "es": "frío",
+      "nl": "koud",
+      "pos": "bijvoeglijk naamwoord",
+      "gender": null,
+      "exampleEs": "agua fría",
+      "exampleNl": "koud water",
+      "note": "Vrouwelijk: fría. Het accent scheidt de i van de o.",
+      "audio": "/audio/beginner/words/beg-03-w-035.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-w-036",
+      "es": "con",
+      "nl": "met",
+      "pos": "voorzetsel",
+      "gender": null,
+      "exampleEs": "café con leche",
+      "exampleNl": "koffie met melk",
+      "note": "Met mij is een uitzondering: conmigo.",
+      "audio": "/audio/beginner/words/beg-03-w-036.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-w-037",
+      "es": "sin",
+      "nl": "zonder",
+      "pos": "voorzetsel",
+      "gender": null,
+      "exampleEs": "sin gluten",
+      "exampleNl": "zonder gluten",
+      "note": "Handig bij allergieën: sin leche, sin gluten.",
+      "audio": "/audio/beginner/words/beg-03-w-037.mp3",
+      "voiceId": "es-f-sofia"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "beg-03-c-001",
+      "linkedWordId": "beg-03-w-005",
+      "category": "zinnetje",
+      "frontEs": "¿Me trae la cuenta, por favor?",
+      "backNl": "Kunt u mij de rekening brengen, alstublieft?",
+      "hint": "Je bent klaar met eten en wilt weg.",
+      "explanation": "Letterlijk: mij brengt u de rekening? Een gewone vraag is in het Spaans al beleefd genoeg.",
+      "audio": "/audio/beginner/cards/beg-03-c-001.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-c-002",
+      "linkedWordId": "beg-03-w-002",
+      "category": "zinnetje",
+      "frontEs": "Una mesa para dos, por favor.",
+      "backNl": "Een tafel voor twee, alstublieft.",
+      "hint": "Het eerste wat je zegt als je binnenkomt.",
+      "explanation": "Para gebruik je voor wie of wat iets bedoeld is.",
+      "audio": "/audio/beginner/cards/beg-03-c-002.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-c-003",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Qué van a tomar?",
+      "backNl": "Wat willen jullie gebruiken? (beleefd)",
+      "hint": "De ober staat bij jullie tafel.",
+      "explanation": "Tomar is hier eten of drinken. Ir a + heel werkwoord drukt de nabije toekomst uit.",
+      "audio": "/audio/beginner/cards/beg-03-c-003.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-c-004",
+      "linkedWordId": "beg-03-w-022",
+      "category": "zinnetje",
+      "frontEs": "Para mí, el pollo.",
+      "backNl": "Voor mij de kip.",
+      "hint": "Je geeft je keuze door.",
+      "explanation": "Na para gebruik je mí met een accent. Para yo is fout.",
+      "audio": "/audio/beginner/cards/beg-03-c-004.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-c-005",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Qué me recomienda?",
+      "backNl": "Wat raadt u mij aan?",
+      "hint": "Je kunt niet kiezen.",
+      "explanation": "Recomendar is een e-ie-werkwoord. Dit is de usted-vorm.",
+      "audio": "/audio/beginner/cards/beg-03-c-005.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-c-006",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "Soy alérgico a los frutos secos.",
+      "backNl": "Ik ben allergisch voor noten.",
+      "hint": "Belangrijk voor je gezondheid.",
+      "explanation": "Een vrouw zegt alérgica. Na alérgico komt altijd a.",
+      "audio": "/audio/beginner/cards/beg-03-c-006.mp3",
+      "voiceId": "es-m-mateo",
+      "speakerGender": "m"
+    },
+    {
+      "id": "beg-03-c-007",
+      "linkedWordId": "beg-03-w-021",
+      "category": "zinnetje",
+      "frontEs": "No como carne.",
+      "backNl": "Ik eet geen vlees.",
+      "hint": "Een vegetariër zegt dit.",
+      "explanation": "Voor 'geen' gebruikt het Spaans gewoon no voor het werkwoord.",
+      "audio": "/audio/beginner/cards/beg-03-c-007.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-c-008",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¡Que aproveche!",
+      "backNl": "Eet smakelijk!",
+      "hint": "Een wens aan tafel.",
+      "explanation": "Je kunt het ook tegen onbekenden in een restaurant zeggen. ¡Buen provecho! kan ook.",
+      "audio": "/audio/beginner/cards/beg-03-c-008.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-c-009",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¡Salud!",
+      "backNl": "Proost!",
+      "hint": "Met de glazen omhoog.",
+      "explanation": "Letterlijk: gezondheid. Je zegt het ook als iemand niest.",
+      "audio": "/audio/beginner/cards/beg-03-c-009.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-c-010",
+      "linkedWordId": "beg-03-w-033",
+      "category": "zinnetje",
+      "frontEs": "Está muy rico.",
+      "backNl": "Het is heel lekker.",
+      "hint": "Een compliment over wat je nu proeft.",
+      "explanation": "Voor hoe iets op dit moment smaakt, gebruik je estar.",
+      "audio": "/audio/beginner/cards/beg-03-c-010.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-c-011",
+      "linkedWordId": "beg-03-w-032",
+      "category": "zinnetje",
+      "frontEs": "Me gusta el queso.",
+      "backNl": "Ik vind kaas lekker.",
+      "hint": "Je smaak, over één ding.",
+      "explanation": "Letterlijk: aan mij bevalt de kaas. Het lidwoord blijft staan.",
+      "audio": "/audio/beginner/cards/beg-03-c-011.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-c-012",
+      "linkedWordId": "beg-03-w-032",
+      "category": "zinnetje",
+      "frontEs": "Me gustan las gambas.",
+      "backNl": "Ik vind garnalen lekker.",
+      "hint": "Je smaak, in het meervoud.",
+      "explanation": "Het gaat om meer dingen, dus gustan in plaats van gusta.",
+      "audio": "/audio/beginner/cards/beg-03-c-012.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-c-013",
+      "linkedWordId": "beg-03-w-007",
+      "category": "zinnetje",
+      "frontEs": "¿Tienen platos vegetarianos?",
+      "backNl": "Hebben jullie vegetarische gerechten?",
+      "hint": "Een vraag over de kaart.",
+      "explanation": "Je spreekt het hele restaurant aan, dus je gebruikt het meervoud: tienen.",
+      "audio": "/audio/beginner/cards/beg-03-c-013.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-c-014",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Está incluida la bebida?",
+      "backNl": "Is het drinken inbegrepen?",
+      "hint": "Handig bij een dagmenu.",
+      "explanation": "Incluida eindigt op -a, omdat bebida vrouwelijk is.",
+      "audio": "/audio/beginner/cards/beg-03-c-014.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-c-015",
+      "linkedWordId": "beg-03-w-013",
+      "category": "zinnetje",
+      "frontEs": "¿Me pone un café con leche?",
+      "backNl": "Mag ik een koffie met melk?",
+      "hint": "Typisch zinnetje aan de bar.",
+      "explanation": "Letterlijk: zet u mij een koffie met melk neer? Zo bestel je in Spanje aan de bar.",
+      "audio": "/audio/beginner/cards/beg-03-c-015.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-c-016",
+      "linkedWordId": null,
+      "category": "zinnetje",
+      "frontEs": "¿Algo más?",
+      "backNl": "Anders nog iets?",
+      "hint": "De ober vraagt dit na je bestelling.",
+      "explanation": "Antwoord: Nada más, gracias (niets meer, bedankt).",
+      "audio": "/audio/beginner/cards/beg-03-c-016.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-c-017",
+      "linkedWordId": null,
+      "category": "woordenschat",
+      "frontEs": "el menú del día",
+      "backNl": "het dagmenu",
+      "hint": "Goedkoop en compleet, vooral op werkdagen.",
+      "explanation": "Meestal een voorgerecht, hoofdgerecht, toetje, brood en drinken voor één prijs.",
+      "audio": "/audio/beginner/cards/beg-03-c-017.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-c-018",
+      "linkedWordId": null,
+      "category": "woordenschat",
+      "frontEs": "el tenedor",
+      "backNl": "de vork",
+      "hint": "Ligt links van je bord.",
+      "explanation": "De andere twee: el cuchillo (het mes) en la cuchara (de lepel).",
+      "audio": "/audio/beginner/cards/beg-03-c-018.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-c-019",
+      "linkedWordId": "beg-03-w-018",
+      "category": "woordenschat",
+      "frontEs": "el bocadillo",
+      "backNl": "het belegde stokbroodje",
+      "hint": "Een snelle lunch voor onderweg.",
+      "explanation": "Met zacht wit brood heet het un sándwich.",
+      "audio": "/audio/beginner/cards/beg-03-c-019.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-c-020",
+      "linkedWordId": "beg-03-w-012",
+      "category": "woordenschat",
+      "frontEs": "la botella de agua",
+      "backNl": "de fles water",
+      "hint": "Met of zonder bubbels.",
+      "explanation": "Agua sin gas is plat water, agua con gas is bruisend.",
+      "audio": "/audio/beginner/cards/beg-03-c-020.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-c-021",
+      "linkedWordId": "beg-03-w-028",
+      "category": "werkwoordsvorm",
+      "frontEs": "yo quiero",
+      "backNl": "ik wil",
+      "hint": "Een werkwoord met klinkerwisseling e naar ie.",
+      "explanation": "Quiero, quieres, quiere, queremos, queréis, quieren.",
+      "audio": "/audio/beginner/cards/beg-03-c-021.mp3",
+      "voiceId": "es-m-mateo"
+    },
+    {
+      "id": "beg-03-c-022",
+      "linkedWordId": "beg-03-w-028",
+      "category": "werkwoordsvorm",
+      "frontEs": "nosotros queremos",
+      "backNl": "wij willen",
+      "hint": "Deze vorm heeft géén klinkerwisseling.",
+      "explanation": "Bij nosotros en vosotros ligt de klemtoon op de uitgang. Daarom blijft de e staan.",
+      "audio": "/audio/beginner/cards/beg-03-c-022.mp3",
+      "voiceId": "es-f-valeria"
+    },
+    {
+      "id": "beg-03-c-023",
+      "linkedWordId": "beg-03-w-031",
+      "category": "werkwoordsvorm",
+      "frontEs": "yo pido",
+      "backNl": "ik bestel",
+      "hint": "Een werkwoord met klinkerwisseling e naar i.",
+      "explanation": "Pido, pides, pide, pedimos, pedís, piden.",
+      "audio": "/audio/beginner/cards/beg-03-c-023.mp3",
+      "voiceId": "es-m-diego"
+    },
+    {
+      "id": "beg-03-c-024",
+      "linkedWordId": "beg-03-w-029",
+      "category": "werkwoordsvorm",
+      "frontEs": "ellos comen",
+      "backNl": "zij eten",
+      "hint": "Een regelmatig werkwoord op -er.",
+      "explanation": "Como, comes, come, comemos, coméis, comen.",
+      "audio": "/audio/beginner/cards/beg-03-c-024.mp3",
+      "voiceId": "es-f-sofia"
+    },
+    {
+      "id": "beg-03-c-025",
+      "linkedWordId": "beg-03-w-028",
+      "category": "werkwoordsvorm",
+      "frontEs": "quería",
+      "backNl": "ik wilde graag",
+      "hint": "Beleefder dan de tegenwoordige tijd.",
+      "explanation": "Een verleden tijd, net als 'ik wilde graag' in het Nederlands.",
+      "audio": "/audio/beginner/cards/beg-03-c-025.mp3",
+      "voiceId": "es-m-mateo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beg-03-s-001",
+      "es": "Buenas tardes, una mesa para dos, por favor.",
+      "nl": "Goedemiddag, een tafel voor twee, alstublieft.",
+      "literalNl": "Goede middagen, een tafel voor twee, alstublieft.",
+      "wordBreakdown": [
+        {
+          "es": "Buenas tardes",
+          "nl": "goedemiddag"
+        },
+        {
+          "es": "una mesa",
+          "nl": "een tafel"
+        },
+        {
+          "es": "para dos",
+          "nl": "voor twee"
+        },
+        {
+          "es": "por favor",
+          "nl": "alstublieft"
+        }
+      ],
+      "grammarTip": "Je hebt geen werkwoord nodig. Para geeft aan voor wie de tafel is.",
+      "linkedWordIds": [
+        "beg-03-w-002"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-03-s-001.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-03-s-001__es-m-diego.mp3"
+      },
+      "productionPrompt": "Je komt 's middags met een vriend een restaurant binnen. Vraag om een tafel.",
+      "acceptedAlternatives": [
+        "Hola, una mesa para dos, por favor.",
+        "Buenas tardes, ¿tienen una mesa para dos?"
+      ]
+    },
+    {
+      "id": "beg-03-s-002",
+      "es": "¿Me trae la carta, por favor?",
+      "nl": "Mag ik de kaart, alstublieft?",
+      "literalNl": "Mij brengt-u de kaart, alstublieft?",
+      "wordBreakdown": [
+        {
+          "es": "¿Me trae",
+          "nl": "brengt u mij"
+        },
+        {
+          "es": "la carta",
+          "nl": "de kaart"
+        },
+        {
+          "es": "por favor?",
+          "nl": "alstublieft"
+        }
+      ],
+      "grammarTip": "Me staat voor het vervoegde werkwoord. Een gewone vraagzin klinkt in het Spaans al beleefd.",
+      "linkedWordIds": [
+        "beg-03-w-004"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-03-s-002.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-03-s-002__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Vraag de ober beleefd om de menukaart.",
+      "acceptedAlternatives": [
+        "La carta, por favor.",
+        "¿Nos trae la carta, por favor?",
+        "¿Me puede traer la carta, por favor?"
+      ]
+    },
+    {
+      "id": "beg-03-s-003",
+      "es": "Quiero un café con leche y un zumo de naranja.",
+      "nl": "Ik wil graag een koffie met melk en een sinaasappelsap.",
+      "literalNl": "Ik-wil een koffie met melk en een sap van sinaasappel.",
+      "wordBreakdown": [
+        {
+          "es": "Quiero",
+          "nl": "ik wil"
+        },
+        {
+          "es": "un café",
+          "nl": "een koffie"
+        },
+        {
+          "es": "con leche",
+          "nl": "met melk"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "un zumo de naranja",
+          "nl": "een sinaasappelsap (letterlijk: sap van sinaasappel)"
+        }
+      ],
+      "grammarTip": "'Sinaasappelsap' wordt 'sap van sinaasappel'. Waar wij woorden aan elkaar plakken, gebruikt het Spaans de.",
+      "linkedWordIds": [
+        "beg-03-w-013",
+        "beg-03-w-014",
+        "beg-03-w-015",
+        "beg-03-w-028",
+        "beg-03-w-036"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-03-s-003.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-03-s-003__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Bestel een koffie met melk en een sinaasappelsap.",
+      "acceptedAlternatives": [
+        "Un café con leche y un zumo de naranja, por favor.",
+        "Quería un café con leche y un zumo de naranja.",
+        "¿Me pone un café con leche y un zumo de naranja?"
+      ]
+    },
+    {
+      "id": "beg-03-s-004",
+      "es": "Para mí, la ensalada, y para ella, el pescado.",
+      "nl": "Voor mij de salade en voor haar de vis.",
+      "literalNl": "Voor mij, de salade, en voor haar, de vis.",
+      "wordBreakdown": [
+        {
+          "es": "Para mí",
+          "nl": "voor mij"
+        },
+        {
+          "es": "la ensalada",
+          "nl": "de salade"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "para ella",
+          "nl": "voor haar"
+        },
+        {
+          "es": "el pescado",
+          "nl": "de vis"
+        }
+      ],
+      "grammarTip": "Na een voorzetsel gebruik je mí en ti, maar verder de gewone voornaamwoorden: para ella, para usted.",
+      "linkedWordIds": [
+        "beg-03-w-023",
+        "beg-03-w-024"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-03-s-004.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-03-s-004__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Bestel de salade voor jezelf en de vis voor haar.",
+      "acceptedAlternatives": [
+        "La ensalada para mí y el pescado para ella."
+      ]
+    },
+    {
+      "id": "beg-03-s-005",
+      "es": "Me gusta mucho el jamón, pero no me gusta el queso.",
+      "nl": "Ik vind ham erg lekker, maar kaas vind ik niet lekker.",
+      "literalNl": "Mij bevalt veel de ham, maar niet mij bevalt de kaas.",
+      "wordBreakdown": [
+        {
+          "es": "Me gusta",
+          "nl": "ik vind lekker (letterlijk: mij bevalt)"
+        },
+        {
+          "es": "mucho",
+          "nl": "erg"
+        },
+        {
+          "es": "el jamón",
+          "nl": "ham"
+        },
+        {
+          "es": "pero",
+          "nl": "maar"
+        },
+        {
+          "es": "no me gusta",
+          "nl": "ik vind niet lekker"
+        },
+        {
+          "es": "el queso",
+          "nl": "kaas"
+        }
+      ],
+      "grammarTip": "De ham is het onderwerp van de zin. No staat nog vóór me: no me gusta.",
+      "linkedWordIds": [
+        "beg-03-w-019",
+        "beg-03-w-020",
+        "beg-03-w-032"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-03-s-005.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-03-s-005__es-m-diego.mp3"
+      },
+      "productionPrompt": "Vertel dat je ham erg lekker vindt, maar kaas niet.",
+      "acceptedAlternatives": [
+        "Me gusta mucho el jamón, pero el queso no.",
+        "Me encanta el jamón, pero no me gusta el queso."
+      ]
+    },
+    {
+      "id": "beg-03-s-006",
+      "es": "¿Qué quieren beber ustedes?",
+      "nl": "Wat willen jullie drinken? (beleefd)",
+      "literalNl": "Wat willen drinken u (meervoud)?",
+      "wordBreakdown": [
+        {
+          "es": "¿Qué",
+          "nl": "wat"
+        },
+        {
+          "es": "quieren",
+          "nl": "willen"
+        },
+        {
+          "es": "beber",
+          "nl": "drinken"
+        },
+        {
+          "es": "ustedes?",
+          "nl": "u (tegen meerdere mensen)"
+        }
+      ],
+      "grammarTip": "Na querer komt een heel werkwoord. De ober spreekt meerdere mensen beleefd aan, dus ustedes + quieren.",
+      "linkedWordIds": [
+        "beg-03-w-028",
+        "beg-03-w-030"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-03-s-006.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-03-s-006__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Je bent ober. Vraag een groep gasten beleefd wat ze willen drinken.",
+      "acceptedAlternatives": [
+        "¿Qué quieren beber?",
+        "¿Qué van a beber?",
+        "¿Qué quieren tomar?"
+      ]
+    },
+    {
+      "id": "beg-03-s-007",
+      "es": "Una botella de agua sin gas, por favor.",
+      "nl": "Een fles plat water, alstublieft.",
+      "literalNl": "Een fles van water zonder gas, alstublieft.",
+      "wordBreakdown": [
+        {
+          "es": "Una botella",
+          "nl": "een fles"
+        },
+        {
+          "es": "de agua",
+          "nl": "water (letterlijk: van water)"
+        },
+        {
+          "es": "sin gas",
+          "nl": "zonder bubbels"
+        },
+        {
+          "es": "por favor",
+          "nl": "alstublieft"
+        }
+      ],
+      "grammarTip": "Plat water heet 'water zonder gas'. Na botella komt de: een fles van water.",
+      "linkedWordIds": [
+        "beg-03-w-012",
+        "beg-03-w-037"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-03-s-007.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-03-s-007__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Vraag om een fles plat water.",
+      "acceptedAlternatives": [
+        "Quiero una botella de agua sin gas, por favor.",
+        "¿Me trae una botella de agua sin gas, por favor?"
+      ]
+    },
+    {
+      "id": "beg-03-s-008",
+      "es": "De primero, quiero la sopa, y de segundo, el pollo.",
+      "nl": "Als voorgerecht wil ik de soep en als hoofdgerecht de kip.",
+      "literalNl": "Van eerste, ik-wil de soep, en van tweede, de kip.",
+      "wordBreakdown": [
+        {
+          "es": "De primero",
+          "nl": "als voorgerecht"
+        },
+        {
+          "es": "quiero",
+          "nl": "wil ik"
+        },
+        {
+          "es": "la sopa",
+          "nl": "de soep"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "de segundo",
+          "nl": "als hoofdgerecht"
+        },
+        {
+          "es": "el pollo",
+          "nl": "de kip"
+        }
+      ],
+      "grammarTip": "De primero, de segundo en de postre geven de gangen aan. Het woord plato laat je weg.",
+      "linkedWordIds": [
+        "beg-03-w-022",
+        "beg-03-w-028"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-03-s-008.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-03-s-008__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Bestel de soep als voorgerecht en de kip als hoofdgerecht.",
+      "acceptedAlternatives": [
+        "De primero, la sopa, y de segundo, el pollo.",
+        "Quiero la sopa de primero y el pollo de segundo."
+      ]
+    },
+    {
+      "id": "beg-03-s-009",
+      "es": "El pescado está muy rico.",
+      "nl": "De vis is heel lekker.",
+      "literalNl": "De vis is heel lekker.",
+      "wordBreakdown": [
+        {
+          "es": "El pescado",
+          "nl": "de vis"
+        },
+        {
+          "es": "está",
+          "nl": "is (op dit moment)"
+        },
+        {
+          "es": "muy rico",
+          "nl": "heel lekker"
+        }
+      ],
+      "grammarTip": "Estar, omdat je het hebt over hoe het nu smaakt. Het bijvoeglijk naamwoord past zich aan: la sopa está rica.",
+      "linkedWordIds": [
+        "beg-03-w-023",
+        "beg-03-w-033"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-03-s-009.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-03-s-009__es-m-diego.mp3"
+      },
+      "productionPrompt": "Geef een compliment over de vis.",
+      "acceptedAlternatives": [
+        "El pescado está muy bueno.",
+        "El pescado está buenísimo.",
+        "¡Qué rico está el pescado!"
+      ]
+    },
+    {
+      "id": "beg-03-s-010",
+      "es": "Perdone, la sopa está fría.",
+      "nl": "Pardon, de soep is koud.",
+      "literalNl": "Pardon, de soep is koud.",
+      "wordBreakdown": [
+        {
+          "es": "Perdone",
+          "nl": "pardon (beleefd)"
+        },
+        {
+          "es": "la sopa",
+          "nl": "de soep"
+        },
+        {
+          "es": "está",
+          "nl": "is"
+        },
+        {
+          "es": "fría",
+          "nl": "koud"
+        }
+      ],
+      "grammarTip": "Sopa is vrouwelijk, dus frío wordt fría. Een toestand druk je uit met estar.",
+      "linkedWordIds": [
+        "beg-03-w-035"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-03-s-010.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-03-s-010__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Spreek de ober aan: je soep is koud.",
+      "acceptedAlternatives": [
+        "Perdón, la sopa está fría.",
+        "Disculpe, la sopa está fría."
+      ]
+    },
+    {
+      "id": "beg-03-s-011",
+      "es": "¿Este plato lleva carne o pescado?",
+      "nl": "Zit er vlees of vis in dit gerecht?",
+      "literalNl": "Dit gerecht draagt vlees of vis?",
+      "wordBreakdown": [
+        {
+          "es": "¿Este plato",
+          "nl": "dit gerecht"
+        },
+        {
+          "es": "lleva",
+          "nl": "bevat (letterlijk: draagt)"
+        },
+        {
+          "es": "carne",
+          "nl": "vlees"
+        },
+        {
+          "es": "o",
+          "nl": "of"
+        },
+        {
+          "es": "pescado?",
+          "nl": "vis"
+        }
+      ],
+      "grammarTip": "Llevar betekent normaal 'dragen', maar bij eten vraag je er ingrediënten mee. Er staat geen lidwoord bij.",
+      "linkedWordIds": [
+        "beg-03-w-007",
+        "beg-03-w-021",
+        "beg-03-w-023"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-03-s-011.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-03-s-011__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Vraag of er vlees of vis in dit gerecht zit.",
+      "acceptedAlternatives": [
+        "¿Este plato tiene carne o pescado?",
+        "¿Lleva carne o pescado este plato?"
+      ]
+    },
+    {
+      "id": "beg-03-s-012",
+      "es": "¿Nos trae la cuenta, por favor?",
+      "nl": "Mogen wij de rekening, alstublieft?",
+      "literalNl": "Ons brengt-u de rekening, alstublieft?",
+      "wordBreakdown": [
+        {
+          "es": "¿Nos trae",
+          "nl": "brengt u ons"
+        },
+        {
+          "es": "la cuenta",
+          "nl": "de rekening"
+        },
+        {
+          "es": "por favor?",
+          "nl": "alstublieft"
+        }
+      ],
+      "grammarTip": "Nos betekent 'ons'. Ben je alleen, dan zeg je me trae. In Spanje komt de rekening meestal pas als je erom vraagt.",
+      "linkedWordIds": [
+        "beg-03-w-005"
+      ],
+      "difficulty": 1,
+      "audio": "/audio/beginner/sentences/beg-03-s-012.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-03-s-012__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Vraag namens de hele tafel om de rekening.",
+      "acceptedAlternatives": [
+        "La cuenta, por favor.",
+        "¿Nos puede traer la cuenta, por favor?"
+      ]
+    },
+    {
+      "id": "beg-03-s-013",
+      "es": "¿Se puede pagar con tarjeta?",
+      "nl": "Kan ik met de kaart betalen?",
+      "literalNl": "Zich kan betalen met kaart?",
+      "wordBreakdown": [
+        {
+          "es": "¿Se puede",
+          "nl": "kan men / kan ik"
+        },
+        {
+          "es": "pagar",
+          "nl": "betalen"
+        },
+        {
+          "es": "con tarjeta?",
+          "nl": "met de kaart"
+        }
+      ],
+      "grammarTip": "Se puede betekent 'kan men' of 'mag men'. Handig voor alles waarvoor je toestemming vraagt.",
+      "linkedWordIds": [
+        "beg-03-w-036"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-03-s-013.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-03-s-013__es-m-diego.mp3"
+      },
+      "productionPrompt": "Vraag of je met een kaart kunt betalen.",
+      "acceptedAlternatives": [
+        "¿Puedo pagar con tarjeta?",
+        "¿Aceptan tarjeta?"
+      ]
+    },
+    {
+      "id": "beg-03-s-014",
+      "es": "En España se cena muy tarde.",
+      "nl": "In Spanje eet men 's avonds heel laat.",
+      "literalNl": "In Spanje zich avondeet heel laat.",
+      "wordBreakdown": [
+        {
+          "es": "En España",
+          "nl": "in Spanje"
+        },
+        {
+          "es": "se cena",
+          "nl": "eet men 's avonds"
+        },
+        {
+          "es": "muy tarde",
+          "nl": "heel laat"
+        }
+      ],
+      "grammarTip": "Met se + werkwoord vertel je wat men in het algemeen doet. Cenar is het werkwoord bij la cena.",
+      "linkedWordIds": [
+        "beg-03-w-011"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-03-s-014.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-03-s-014__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Vertel dat mensen in Spanje 's avonds heel laat eten.",
+      "acceptedAlternatives": [
+        "En España cenan muy tarde.",
+        "En España la gente cena muy tarde."
+      ]
+    },
+    {
+      "id": "beg-03-s-015",
+      "es": "De postre hay fruta, flan o helado.",
+      "nl": "Als toetje is er fruit, flan of ijs.",
+      "literalNl": "Van toetje er-is fruit, flan of ijs.",
+      "wordBreakdown": [
+        {
+          "es": "De postre",
+          "nl": "als toetje"
+        },
+        {
+          "es": "hay",
+          "nl": "is er"
+        },
+        {
+          "es": "fruta",
+          "nl": "fruit"
+        },
+        {
+          "es": "flan",
+          "nl": "flan"
+        },
+        {
+          "es": "o",
+          "nl": "of"
+        },
+        {
+          "es": "helado",
+          "nl": "ijs"
+        }
+      ],
+      "grammarTip": "Hay betekent 'er is' én 'er zijn'. Het heeft maar één vorm.",
+      "linkedWordIds": [
+        "beg-03-w-025",
+        "beg-03-w-026"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-03-s-015.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-03-s-015__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Je bent ober. Vertel dat er als toetje fruit, flan of ijs is.",
+      "acceptedAlternatives": [
+        "De postre tenemos fruta, flan o helado.",
+        "Hay fruta, flan o helado de postre."
+      ]
+    },
+    {
+      "id": "beg-03-s-016",
+      "es": "Soy vegetariana, ¿qué platos me recomienda?",
+      "nl": "Ik ben vegetarisch, welke gerechten raadt u mij aan?",
+      "literalNl": "Ik-ben vegetarische, welke gerechten mij beveelt-u-aan?",
+      "wordBreakdown": [
+        {
+          "es": "Soy",
+          "nl": "ik ben"
+        },
+        {
+          "es": "vegetariana",
+          "nl": "vegetarisch (een vrouw spreekt)"
+        },
+        {
+          "es": "¿qué platos",
+          "nl": "welke gerechten"
+        },
+        {
+          "es": "me recomienda?",
+          "nl": "raadt u mij aan"
+        }
+      ],
+      "grammarTip": "Een vrouw zegt vegetariana, een man vegetariano. Het voornaamwoord me staat voor het werkwoord.",
+      "linkedWordIds": [
+        "beg-03-w-007"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-03-s-016.mp3",
+      "voiceId": "es-f-valeria",
+      "speakerGender": "v",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-03-s-016__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Je bent een vrouw en eet vegetarisch. Vraag welke gerechten de ober aanraadt.",
+      "acceptedAlternatives": [
+        "Soy vegetariana, ¿qué me recomienda?"
+      ]
+    },
+    {
+      "id": "beg-03-s-017",
+      "es": "Por la mañana solo bebo un café y como pan con tomate.",
+      "nl": "'s Ochtends drink ik alleen een koffie en eet ik brood met tomaat.",
+      "literalNl": "Door de ochtend alleen ik-drink een koffie en ik-eet brood met tomaat.",
+      "wordBreakdown": [
+        {
+          "es": "Por la mañana",
+          "nl": "'s ochtends"
+        },
+        {
+          "es": "solo",
+          "nl": "alleen"
+        },
+        {
+          "es": "bebo",
+          "nl": "drink ik"
+        },
+        {
+          "es": "un café",
+          "nl": "een koffie"
+        },
+        {
+          "es": "y",
+          "nl": "en"
+        },
+        {
+          "es": "como",
+          "nl": "eet ik"
+        },
+        {
+          "es": "pan con tomate",
+          "nl": "brood met tomaat"
+        }
+      ],
+      "grammarTip": "Como is hier 'ik eet', van comer. Hetzelfde woord kan ook 'zoals' betekenen.",
+      "linkedWordIds": [
+        "beg-03-w-013",
+        "beg-03-w-018",
+        "beg-03-w-029",
+        "beg-03-w-030",
+        "beg-03-w-036"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-03-s-017.mp3",
+      "voiceId": "es-f-valeria",
+      "audioVariants": {
+        "es-m-diego": "/audio/beginner/sentences/beg-03-s-017__es-m-diego.mp3"
+      },
+      "productionPrompt": "Vertel over je ochtend: je drinkt alleen een koffie en eet brood met tomaat.",
+      "acceptedAlternatives": [
+        "Por la mañana solo tomo un café y como pan con tomate.",
+        "Por la mañana bebo solo un café y como pan con tomate."
+      ]
+    },
+    {
+      "id": "beg-03-s-018",
+      "es": "Camarero, ¿puede traer un poco más de pan?",
+      "nl": "Ober, kunt u nog wat brood brengen?",
+      "literalNl": "Ober, kunt-u brengen een beetje meer van brood?",
+      "wordBreakdown": [
+        {
+          "es": "Camarero",
+          "nl": "ober"
+        },
+        {
+          "es": "¿puede",
+          "nl": "kunt u"
+        },
+        {
+          "es": "traer",
+          "nl": "brengen"
+        },
+        {
+          "es": "un poco más",
+          "nl": "nog wat (letterlijk: een beetje meer)"
+        },
+        {
+          "es": "de pan?",
+          "nl": "brood"
+        }
+      ],
+      "grammarTip": "Puede + heel werkwoord is een beleefd verzoek. Na un poco más volgt de.",
+      "linkedWordIds": [
+        "beg-03-w-003",
+        "beg-03-w-018"
+      ],
+      "difficulty": 2,
+      "audio": "/audio/beginner/sentences/beg-03-s-018.mp3",
+      "voiceId": "es-m-diego",
+      "audioVariants": {
+        "es-f-sofia": "/audio/beginner/sentences/beg-03-s-018__es-f-sofia.mp3"
+      },
+      "productionPrompt": "Roep de ober en vraag om nog wat brood.",
+      "acceptedAlternatives": [
+        "Camarero, ¿nos trae un poco más de pan?",
+        "Perdone, ¿puede traer más pan, por favor?",
+        "¿Puede traer un poco más de pan, por favor?"
+      ]
+    },
+    {
+      "id": "beg-03-s-019",
+      "es": "Quería reservar una mesa para cuatro personas a las nueve.",
+      "nl": "Ik wilde graag een tafel voor vier personen reserveren om negen uur.",
+      "literalNl": "Ik-wilde reserveren een tafel voor vier personen op de negen.",
+      "wordBreakdown": [
+        {
+          "es": "Quería",
+          "nl": "ik wilde graag"
+        },
+        {
+          "es": "reservar",
+          "nl": "reserveren"
+        },
+        {
+          "es": "una mesa",
+          "nl": "een tafel"
+        },
+        {
+          "es": "para cuatro personas",
+          "nl": "voor vier personen"
+        },
+        {
+          "es": "a las nueve",
+          "nl": "om negen uur"
+        }
+      ],
+      "grammarTip": "Quería is verleden tijd, maar klinkt gewoon beleefder dan quiero. Het hele werkwoord volgt er direct op.",
+      "linkedWordIds": [
+        "beg-03-w-002",
+        "beg-03-w-028"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-03-s-019.mp3",
+      "voiceId": "es-f-sofia",
+      "audioVariants": {
+        "es-m-mateo": "/audio/beginner/sentences/beg-03-s-019__es-m-mateo.mp3"
+      },
+      "productionPrompt": "Je belt een restaurant. Reserveer een tafel voor vier personen om negen uur.",
+      "acceptedAlternatives": [
+        "Quiero reservar una mesa para cuatro personas a las nueve.",
+        "Quisiera reservar una mesa para cuatro personas a las nueve.",
+        "Quería reservar una mesa para cuatro a las nueve."
+      ]
+    },
+    {
+      "id": "beg-03-s-020",
+      "es": "El desayuno está incluido, pero la cena se paga aparte.",
+      "nl": "Het ontbijt is inbegrepen, maar het avondeten betaal je apart.",
+      "literalNl": "Het ontbijt is inbegrepen, maar het avondeten zich betaalt apart.",
+      "wordBreakdown": [
+        {
+          "es": "El desayuno",
+          "nl": "het ontbijt"
+        },
+        {
+          "es": "está incluido",
+          "nl": "is inbegrepen"
+        },
+        {
+          "es": "pero",
+          "nl": "maar"
+        },
+        {
+          "es": "la cena",
+          "nl": "het avondeten"
+        },
+        {
+          "es": "se paga",
+          "nl": "betaal je (letterlijk: betaalt zich)"
+        },
+        {
+          "es": "aparte",
+          "nl": "apart"
+        }
+      ],
+      "grammarTip": "Incluido past zich aan het onderwerp aan: el desayuno está incluido, la cena está incluida.",
+      "linkedWordIds": [
+        "beg-03-w-009",
+        "beg-03-w-011"
+      ],
+      "difficulty": 3,
+      "audio": "/audio/beginner/sentences/beg-03-s-020.mp3",
+      "voiceId": "es-m-mateo",
+      "audioVariants": {
+        "es-f-valeria": "/audio/beginner/sentences/beg-03-s-020__es-f-valeria.mp3"
+      },
+      "productionPrompt": "Leg uit dat het ontbijt inbegrepen is, maar dat je het avondeten apart betaalt.",
+      "acceptedAlternatives": [
+        "El desayuno está incluido, pero la cena no.",
+        "El desayuno está incluido, pero hay que pagar la cena aparte."
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "beg-03-d-001",
+      "title": "Uit eten in een restaurant",
+      "situationNl": "Elena komt 's avonds een restaurant binnen. Ze heeft gereserveerd.",
+      "speakers": {
+        "A": {
+          "name": "Ober",
+          "voiceId": "es-m-diego"
+        },
+        "B": {
+          "name": "Elena",
+          "voiceId": "es-f-sofia"
+        }
+      },
+      "lines": [
+        {
+          "lineId": "beg-03-d-001-l-01",
+          "speaker": "A",
+          "voiceId": "es-m-diego",
+          "es": "Buenas noches. ¿Tiene reserva?",
+          "nl": "Goedenavond. Heeft u gereserveerd?",
+          "literalNl": "Goede nachten. Heeft-u reservering?",
+          "grammarNote": "Het Spaans zegt 'heeft u reservering', zonder lidwoord.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-001-l-01.mp3"
+        },
+        {
+          "lineId": "beg-03-d-001-l-02",
+          "speaker": "B",
+          "voiceId": "es-f-sofia",
+          "es": "Sí, una mesa para dos, a nombre de Elena.",
+          "nl": "Ja, een tafel voor twee, op naam van Elena.",
+          "literalNl": "Ja, een tafel voor twee, op naam van Elena.",
+          "grammarNote": "A nombre de is de vaste uitdrukking bij een reservering.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-001-l-02.mp3"
+        },
+        {
+          "lineId": "beg-03-d-001-l-03",
+          "speaker": "A",
+          "voiceId": "es-m-diego",
+          "es": "Perfecto, por aquí. ¿Qué quiere beber?",
+          "nl": "Uitstekend, deze kant op. Wat wilt u drinken?",
+          "literalNl": "Perfect, door hier. Wat wilt-u drinken?",
+          "grammarNote": "Quiere is de usted-vorm van querer. Er volgt een heel werkwoord.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-001-l-03.mp3"
+        },
+        {
+          "lineId": "beg-03-d-001-l-04",
+          "speaker": "B",
+          "voiceId": "es-f-sofia",
+          "es": "Una copa de vino tinto y agua sin gas, por favor.",
+          "nl": "Een glas rode wijn en plat water, alstublieft.",
+          "literalNl": "Een glas van wijn donkerrode en water zonder gas, alstublieft.",
+          "grammarNote": "Una copa is een glas op een voet. Rode wijn is vino tinto.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-001-l-04.mp3"
+        },
+        {
+          "lineId": "beg-03-d-001-l-05",
+          "speaker": "A",
+          "voiceId": "es-m-diego",
+          "es": "Muy bien. ¿Y para comer?",
+          "nl": "Heel goed. En om te eten?",
+          "literalNl": "Heel goed. En om eten?",
+          "grammarNote": "Para + heel werkwoord betekent om te.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-001-l-05.mp3"
+        },
+        {
+          "lineId": "beg-03-d-001-l-06",
+          "speaker": "B",
+          "voiceId": "es-f-sofia",
+          "es": "¿Qué me recomienda?",
+          "nl": "Wat raadt u mij aan?",
+          "literalNl": "Wat mij beveelt-u-aan?",
+          "grammarNote": "Recomendar: de e wordt ie. Me staat voor het werkwoord.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-001-l-06.mp3"
+        },
+        {
+          "lineId": "beg-03-d-001-l-07",
+          "speaker": "A",
+          "voiceId": "es-m-diego",
+          "es": "El pescado del día está muy rico.",
+          "nl": "De vis van de dag is heel lekker.",
+          "literalNl": "De vis van-de dag is heel lekker.",
+          "grammarNote": "Estar voor hoe iets vandaag smaakt.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-001-l-07.mp3"
+        },
+        {
+          "lineId": "beg-03-d-001-l-08",
+          "speaker": "B",
+          "voiceId": "es-f-sofia",
+          "es": "Entonces, el pescado. Y una ensalada para compartir.",
+          "nl": "Dan de vis. En een salade om te delen.",
+          "literalNl": "Dan, de vis. En een salade om delen.",
+          "grammarNote": "Eten delen is in Spanje heel gewoon. Vraag erom met para compartir.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-001-l-08.mp3"
+        },
+        {
+          "lineId": "beg-03-d-001-l-09",
+          "speaker": "A",
+          "voiceId": "es-m-diego",
+          "es": "Estupendo. Ahora mismo se lo traigo.",
+          "nl": "Uitstekend. Ik breng het u zo.",
+          "literalNl": "Geweldig. Nu zelf u het ik-breng.",
+          "grammarNote": "Se lo traigo: se is u, lo is het. Die twee woordjes staan samen voor het werkwoord.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-001-l-09.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "beg-03-d-001-q-1",
+          "questionNl": "Wat drinkt Elena?",
+          "options": [
+            "Witte wijn en bruisend water",
+            "Rode wijn en plat water",
+            "Alleen water"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "id": "beg-03-d-001-q-2",
+          "questionNl": "Wat raadt de ober aan?",
+          "options": [
+            "De vis van de dag",
+            "De kip",
+            "De salade"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "beg-03-d-002",
+      "title": "De rekening klopt niet",
+      "situationNl": "Marcos wil afrekenen, maar ziet iets vreemds op de rekening.",
+      "speakers": {
+        "A": {
+          "name": "Marcos",
+          "voiceId": "es-m-mateo"
+        },
+        "B": {
+          "name": "Serveerster",
+          "voiceId": "es-f-valeria"
+        }
+      },
+      "lines": [
+        {
+          "lineId": "beg-03-d-002-l-01",
+          "speaker": "A",
+          "voiceId": "es-m-mateo",
+          "es": "Perdone, ¿me trae la cuenta, por favor?",
+          "nl": "Pardon, mag ik de rekening, alstublieft?",
+          "literalNl": "Pardon, mij brengt-u de rekening, alstublieft?",
+          "grammarNote": "Perdone is de beleefde vorm. Tegen een vriend zeg je perdona.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-002-l-01.mp3"
+        },
+        {
+          "lineId": "beg-03-d-002-l-02",
+          "speaker": "B",
+          "voiceId": "es-f-valeria",
+          "es": "Sí, aquí tiene.",
+          "nl": "Ja, alstublieft.",
+          "literalNl": "Ja, hier heeft-u.",
+          "grammarNote": "Aquí tiene zeg je als je iets aangeeft. Por favor kan hier niet.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-002-l-02.mp3"
+        },
+        {
+          "lineId": "beg-03-d-002-l-03",
+          "speaker": "A",
+          "voiceId": "es-m-mateo",
+          "es": "Gracias. Perdone, creo que hay un error.",
+          "nl": "Dank u. Pardon, ik denk dat er een fout in zit.",
+          "literalNl": "Bedankt. Pardon, ik-geloof dat er-is een fout.",
+          "grammarNote": "Creo que is een vriendelijke manier om iets te zeggen wat niet klopt.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-002-l-03.mp3"
+        },
+        {
+          "lineId": "beg-03-d-002-l-04",
+          "speaker": "B",
+          "voiceId": "es-f-valeria",
+          "es": "¿Qué pasa?",
+          "nl": "Wat is er aan de hand?",
+          "literalNl": "Wat gebeurt?",
+          "grammarNote": "Pasar is gebeuren. ¿Qué pasa? kan ook vriendschappelijk 'hoe is het?' zijn.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-002-l-04.mp3"
+        },
+        {
+          "lineId": "beg-03-d-002-l-05",
+          "speaker": "A",
+          "voiceId": "es-m-mateo",
+          "es": "Hay dos cervezas en la cuenta, pero yo solo he tomado agua.",
+          "nl": "Er staan twee bier op de rekening, maar ik heb alleen water gehad.",
+          "literalNl": "Er-zijn twee bieren in de rekening, maar ik alleen heb genomen water.",
+          "grammarNote": "He tomado is de voltooide tijd: ik heb genomen. Die leer je in module 12.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-002-l-05.mp3"
+        },
+        {
+          "lineId": "beg-03-d-002-l-06",
+          "speaker": "B",
+          "voiceId": "es-f-valeria",
+          "es": "Ay, tiene razón. Lo siento mucho.",
+          "nl": "O, u heeft gelijk. Het spijt me zeer.",
+          "literalNl": "Ai, u-heeft gelijk. Het ik-voel veel.",
+          "grammarNote": "Gelijk hebben is tener razón. Lo siento is sterker dan perdón.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-002-l-06.mp3"
+        },
+        {
+          "lineId": "beg-03-d-002-l-07",
+          "speaker": "A",
+          "voiceId": "es-m-mateo",
+          "es": "No pasa nada. ¿Puedo pagar con tarjeta?",
+          "nl": "Geeft niets. Kan ik met de kaart betalen?",
+          "literalNl": "Niet gebeurt niets. Kan-ik betalen met kaart?",
+          "grammarNote": "In het Spaans mag je twee keer ontkennen: no ... nada.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-002-l-07.mp3"
+        },
+        {
+          "lineId": "beg-03-d-002-l-08",
+          "speaker": "B",
+          "voiceId": "es-f-valeria",
+          "es": "Claro. Son doce euros.",
+          "nl": "Natuurlijk. Het is twaalf euro.",
+          "literalNl": "Duidelijk. Zijn twaalf euro's.",
+          "grammarNote": "Bij een bedrag gebruik je son, omdat euros meervoud is.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-002-l-08.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "beg-03-d-002-q-1",
+          "questionNl": "Wat is er mis met de rekening?",
+          "options": [
+            "Er staan twee bier op die Marcos niet heeft gehad",
+            "Het eten staat er dubbel op",
+            "De fooi is te hoog"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "id": "beg-03-d-002-q-2",
+          "questionNl": "Hoe wil Marcos betalen?",
+          "options": [
+            "Contant",
+            "Met de kaart",
+            "Hij betaalt niet"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "beg-03-d-003",
+      "title": "Ontbijten in een bar",
+      "situationNl": "Nuria en Javier ontbijten in een bar om de hoek.",
+      "speakers": {
+        "A": {
+          "name": "Nuria",
+          "voiceId": "es-f-sofia"
+        },
+        "B": {
+          "name": "Javier",
+          "voiceId": "es-m-diego"
+        },
+        "C": {
+          "name": "Ober",
+          "voiceId": "es-m-mateo"
+        }
+      },
+      "lines": [
+        {
+          "lineId": "beg-03-d-003-l-01",
+          "speaker": "C",
+          "voiceId": "es-m-mateo",
+          "es": "Buenos días. ¿Qué os pongo?",
+          "nl": "Goedemorgen. Wat mag het zijn?",
+          "literalNl": "Goede dagen. Wat jullie zet-ik-neer?",
+          "grammarNote": "Os is jullie. Zo vraagt een ober in Spanje het informeel.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-003-l-01.mp3"
+        },
+        {
+          "lineId": "beg-03-d-003-l-02",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "Para mí, un café con leche y una tostada con tomate.",
+          "nl": "Voor mij een koffie met melk en een geroosterde boterham met tomaat.",
+          "literalNl": "Voor mij, een koffie met melk en een toast met tomaat.",
+          "grammarNote": "Na para gebruik je mí, met accent.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-003-l-02.mp3"
+        },
+        {
+          "lineId": "beg-03-d-003-l-03",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "Yo quiero un zumo de naranja y un bocadillo de jamón.",
+          "nl": "Ik wil graag een sinaasappelsap en een broodje ham.",
+          "literalNl": "Ik wil een sap van sinaasappel en een broodje van ham.",
+          "grammarNote": "Yo staat er om het verschil te maken: en ík wil...",
+          "audio": "/audio/beginner/dialogues/beg-03-d-003-l-03.mp3"
+        },
+        {
+          "lineId": "beg-03-d-003-l-04",
+          "speaker": "C",
+          "voiceId": "es-m-mateo",
+          "es": "Lo siento, no hay zumo de naranja. Tenemos de manzana.",
+          "nl": "Sorry, er is geen sinaasappelsap. We hebben wel appelsap.",
+          "literalNl": "Het ik-voel, niet er-is sap van sinaasappel. Wij-hebben van appel.",
+          "grammarNote": "Het woord zumo hoef je niet te herhalen: de manzana is genoeg.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-003-l-04.mp3"
+        },
+        {
+          "lineId": "beg-03-d-003-l-05",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "Vale, pues de manzana.",
+          "nl": "Oké, dan appelsap.",
+          "literalNl": "Oké, dan van appel.",
+          "grammarNote": "Pues is een stopwoordje: dan, nou, nou ja.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-003-l-05.mp3"
+        },
+        {
+          "lineId": "beg-03-d-003-l-06",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "Perdona, ¿tenéis leche sin lactosa?",
+          "nl": "Sorry, hebben jullie lactosevrije melk?",
+          "literalNl": "Pardon, hebben-jullie melk zonder lactose?",
+          "grammarNote": "Tenéis is de jullie-vorm. Je spreekt het hele café aan.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-003-l-06.mp3"
+        },
+        {
+          "lineId": "beg-03-d-003-l-07",
+          "speaker": "C",
+          "voiceId": "es-m-mateo",
+          "es": "Sí, claro. ¿Algo más?",
+          "nl": "Ja, natuurlijk. Anders nog iets?",
+          "literalNl": "Ja, duidelijk. Iets meer?",
+          "grammarNote": "Een vraag die je bij elke bestelling hoort.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-003-l-07.mp3"
+        },
+        {
+          "lineId": "beg-03-d-003-l-08",
+          "speaker": "A",
+          "voiceId": "es-f-sofia",
+          "es": "Nada más, gracias.",
+          "nl": "Verder niets, bedankt.",
+          "literalNl": "Niets meer, bedankt.",
+          "grammarNote": "Het vaste antwoord op ¿Algo más?",
+          "audio": "/audio/beginner/dialogues/beg-03-d-003-l-08.mp3"
+        },
+        {
+          "lineId": "beg-03-d-003-l-09",
+          "speaker": "C",
+          "voiceId": "es-m-mateo",
+          "es": "Muy bien. Ahora mismo.",
+          "nl": "Prima. Komt eraan.",
+          "literalNl": "Heel goed. Nu zelf.",
+          "grammarNote": "Ahora mismo betekent nu meteen. In een druk café duurt het soms iets langer.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-003-l-09.mp3"
+        },
+        {
+          "lineId": "beg-03-d-003-l-10",
+          "speaker": "B",
+          "voiceId": "es-m-diego",
+          "es": "¡Qué hambre tengo!",
+          "nl": "Wat heb ik een honger!",
+          "literalNl": "Wat honger ik-heb!",
+          "grammarNote": "Honger hebben is tener hambre. Met qué maak je een uitroep.",
+          "audio": "/audio/beginner/dialogues/beg-03-d-003-l-10.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "beg-03-d-003-q-1",
+          "questionNl": "Wat drinkt Javier uiteindelijk?",
+          "options": [
+            "Sinaasappelsap",
+            "Appelsap",
+            "Koffie met melk"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "id": "beg-03-d-003-q-2",
+          "questionNl": "Waar vraagt Nuria naar?",
+          "options": [
+            "Melk zonder lactose",
+            "Brood zonder gluten",
+            "De rekening"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    }
+  ]
+}
