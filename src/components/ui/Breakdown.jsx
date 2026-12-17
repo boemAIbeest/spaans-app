@@ -37,7 +37,7 @@ export default function Breakdown({ id, chunks }) {
           <motion.div variants={stagger} initial="hidden" animate="shown" className="flex flex-wrap gap-2">
             {chunks.map((p, i) => (
               <motion.button key={i} variants={staggerItem} whileTap={{ scale: 0.96 }} type="button" lang="es" aria-pressed={active?.i === i} onClick={(e) => tap(e, p, i)}
-                className={`es min-h-12 min-w-12 rounded-2xl px-4 text-lg transition-colors ${active?.i === i ? 'bg-brand text-on-brand' : 'bg-sunken text-ink hover:bg-brand-soft'}`}>{p.es}</motion.button>
+                className={`min-h-12 min-w-12 rounded-2xl px-4 text-lg font-semibold transition-colors ${active?.i === i ? 'bg-accent text-on-brand' : 'bg-sunken text-ink hover:bg-accent-soft'}`}>{p.es}</motion.button>
             ))}
           </motion.div>
           <AnimatePresence>

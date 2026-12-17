@@ -55,7 +55,7 @@ export default function PracticeRun({ label, tasks, modules, titleOf, closeHref,
     <FocusShell label={label} pos={run.done + 1} done={run.done} total={run.total} step={turn} closeHref={closeHref} autoplay>
       {!task ? children({ total: run.total, missed }) : exercise && (
         <ExercisePlayer key={turn} exercise={exercise} run={run} onResult={onResult} onContinue={onContinue}>
-          <p className="mb-3 flex flex-wrap items-center justify-center gap-2 text-center">
+          <p className="mb-3 flex flex-wrap items-center gap-2">
             {exercise.isStruggle && <span className="chip bg-bad-soft text-bad"><TriangleAlert className="size-4" aria-hidden /> Struikelblok</span>}
             {task.redemption ? <span className="chip bg-warn-soft text-warn">Nog een keer</span> : fresh && <span className="chip bg-accent-soft text-accent">Nieuw</span>}
             {titleOf && <span className="text-sm text-muted">{titleOf(task)}</span>}

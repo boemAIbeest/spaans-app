@@ -8,6 +8,9 @@ import { audioCandidates, browserVoice, eligibleVoices, otherExtension } from '.
 // en pas als er geen enkele opname is de stem van de browser.
 
 export const RATES = [0.7, 0.85, 1, 1.15];
+/** Volgorde van de snelheidsknop: eerst rustiger, en pas op het laatst sneller. */
+const RATE_CYCLE = [1, 0.85, 0.7, 1.15];
+export const nextRate = (rate) => RATE_CYCLE[(RATE_CYCLE.indexOf(rate) + 1) % RATE_CYCLE.length];
 export const SLOW_RATE = 0.7; // 'traag opnieuw horen', los van de ingestelde snelheid
 export const RANDOM = 'random';
 const LOOP_PAUSE_MS = 2000;

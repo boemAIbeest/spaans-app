@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { Check, SlidersHorizontal, X } from 'lucide-react';
+import Celebrate from '../ui/Celebrate.jsx';
 import Collapse from '../ui/Collapse.jsx';
 import ProgressRing from '../ui/ProgressRing.jsx';
 import TactileButton from '../ui/TactileButton.jsx';
@@ -58,10 +59,10 @@ export default function FocusShell({ label, pos, done = pos - 1, total, step = p
       <header className="sticky top-0 z-20 bg-bg pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex max-w-3xl items-center gap-2 px-2 py-2 sm:px-4">
           <TactileButton href={closeHref} className={iconButton} aria-label="Stop met oefenen" onClick={closeHref ? undefined : closeSession}><X className="size-6" aria-hidden /></TactileButton>
-          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-sunken" role="progressbar" aria-label="Voortgang van deze sessie" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total}>
-            <motion.div className="h-full rounded-full bg-brand" initial={false} animate={{ width: `${total ? (done / total) * 100 : 0}%` }} transition={{ ...SPRING, stiffness: 140 }} />
+          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-line/70" role="progressbar" aria-label="Voortgang van deze sessie" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total}>
+            <motion.div className="h-full rounded-full bg-mark" initial={false} animate={{ width: `${total ? (done / total) * 100 : 0}%` }} transition={{ type: 'spring', stiffness: 150, damping: 14 }} />
           </div>
-          <p className="min-w-12 text-center text-sm font-semibold text-muted tabular-nums" aria-live="polite">{Math.min(Math.max(pos, 1), total)} / {total}</p>
+          <p className="min-w-14 text-center font-mono text-sm font-medium text-muted tabular-nums" aria-live="polite">{Math.min(Math.max(pos, 1), total)}<span aria-hidden>/</span><span className="sr-only"> van </span>{total}</p>
           <TactileButton className={`${iconButton} ${open ? 'bg-brand-soft text-brand' : ''}`} aria-label="Snelheid en stem" aria-expanded={open} onClick={() => setOpen(!open)}><SlidersHorizontal className="size-5" aria-hidden /></TactileButton>
         </div>
         <div className="mx-auto max-w-3xl px-4">
@@ -74,7 +75,7 @@ export default function FocusShell({ label, pos, done = pos - 1, total, step = p
         </div>
       </header>
       <FooterSlot value={slot}><div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4">{children}</div></FooterSlot>
-      <div ref={setSlot} className="sticky bottom-[var(--kb,0px)] z-20 mx-auto w-full max-w-3xl" />
+      <div ref={setSlot} className="sticky bottom-[var(--kb,0px)] z-20 mx-auto w-full max-w-3xl transition-[bottom] duration-200 ease-out" />
     </div>
   );
 }
@@ -87,15 +88,17 @@ export const ThumbZone = ({ className = '', children }) => (
   <div className={`sticky bottom-[var(--kb,0px)] z-10 -mx-4 bg-linear-to-t from-bg from-80% to-transparent px-4 pt-6 pb-[calc(env(safe-area-inset-bottom)+1rem)] ${className}`}>{children}</div>
 );
 
-/** Afsluiting van een sessie. */
-export function SessionDone({ title = '¡Muy bien!', score = 1, children, actions }) {
+/** Afsluiting van een sessie. Alleen met een `score` is er echt geoefend en valt er iets te vieren. */
+export function SessionDone({ title = '¡Muy bien!', score: given, children, actions }) {
+  const score = given ?? 1;
   return (
     <Stage className="text-center">
       <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={SPRING} className="flex flex-col items-center">
         <ProgressRing value={score} label={`${Math.round(score * 100)} procent`} size={120} stroke={9} track="text-sunken" color="text-good">
           <Check className="mx-auto size-12 text-good" aria-hidden />
+          {given !== undefined && <Celebrate count={34} power={230} />}
         </ProgressRing>
-        <h2 lang="es" className="mt-6 text-4xl font-semibold">{title}</h2>
+        <h2 lang="es" className="mt-6 text-5xl font-semibold">{title}</h2>
         <div className="mx-auto mt-3 w-full max-w-prose text-lg text-muted" role="status">{children}</div>
         <div className="mt-8 flex w-full max-w-sm flex-col gap-3">{actions}</div>
       </motion.div>

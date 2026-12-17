@@ -25,7 +25,7 @@ export const ErrorMessage = ({ children }) => (
   </div>
 );
 
-export function Bar({ label, learned, total, thin = false, tone = 'bg-brand' }) {
+export function Bar({ label, learned, total, thin = false, tone = 'bg-mark' }) {
   const pct = total ? Math.round((learned / total) * 100) : 0;
   return (
     <div>
@@ -40,9 +40,9 @@ export function Bar({ label, learned, total, thin = false, tone = 'bg-brand' }) 
   );
 }
 
-const ARTICLE = { m: 'bg-brand-soft text-brand', v: 'bg-accent-soft text-accent' };
+const ARTICLE = { m: 'bg-accent-soft text-accent', v: 'bg-brand-soft text-brand' };
 
-/** Spaanse tekst met het lidwoord in een pil: groen = mannelijk, kastanjebruin = vrouwelijk. */
+/** Spaanse tekst met het lidwoord in een pil: blauw = mannelijk, terracotta = vrouwelijk. */
 export function Spanish({ es, gender, className = '' }) {
   const [article, rest] = splitArticle(es);
   if (!article || !ARTICLE[gender]) return <span lang="es" className={className}>{es}</span>;
@@ -67,7 +67,7 @@ const NOTICES = {
 };
 
 /** Subtiel label onder de speler: welke stem je hoort, of dat de voice-over nog ontbreekt. 'floating' zweeft onderaan. */
-export function VoiceNotice({ ids, floating = false }) {
+export function VoiceNotice({ ids, floating = false, className = 'text-center text-sm' }) {
   const audio = useAudioPlayer();
   const mine = !ids || ids.includes(audio.id);
   const name = audio.voices.find((v) => v.voiceId === audio.voiceId)?.name;
@@ -82,7 +82,7 @@ export function VoiceNotice({ ids, floating = false }) {
       </div>
     );
   }
-  return <p className="min-h-5 text-center text-sm text-muted" role="status">{text}</p>;
+  return <p className={`min-h-5 text-muted ${className}`} role="status">{text}</p>;
 }
 
 /** Stem-kiezer. Met `item` zie je alleen de stemmen die bij die tekst passen. De keuze geldt voor de hele app. */
@@ -104,7 +104,7 @@ export function VoicePicker({ item, className = '' }) {
 
 const STATUS = {
   new: ['Nieuw', 'bg-sunken text-ink', Sparkles],
-  learning: ['Aan het leren', 'bg-brand-soft text-brand', Sprout],
+  learning: ['Aan het leren', 'bg-accent-soft text-accent', Sprout],
   mastered: ['Beheerst', 'bg-good-soft text-good', Check],
   struggle: ['Struikelblok', 'bg-bad-soft text-bad', TriangleAlert],
 };
@@ -117,18 +117,18 @@ export function StatusBadge({ id, items }) {
   return <span className={`chip whitespace-nowrap ${style}`}><Icon className="size-4 shrink-0" aria-hidden /> {label}</span>;
 }
 
-const RATE_LABEL = (r) => `${r.toLocaleString('nl-NL', { minimumFractionDigits: r === 1 || r === 0.7 ? 1 : 2 })}×`;
+export const RATE_LABEL = (r) => `${r.toLocaleString('nl-NL', { minimumFractionDigits: r === 1 || r === 0.7 ? 1 : 2 })}×`;
 
 export function RatePicker({ rates = RATES }) {
   const { setRate } = useAudioPlayer();
   const { rate } = useProgress().settings;
-  return <AnimatedTabs label="Afspeelsnelheid" options={rates.map((r) => ({ id: r, label: RATE_LABEL(r) }))} value={rate} onChange={setRate} className="tabular-nums" />;
+  return <AnimatedTabs label="Afspeelsnelheid" options={rates.map((r) => ({ id: r, label: RATE_LABEL(r) }))} value={rate} onChange={setRate} className="font-mono tabular-nums" />;
 }
 
 export function Toggle({ checked, onChange, children }) {
   return (
     <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="inline-flex min-h-12 items-center gap-3 text-left font-medium">
-      <span className={`flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors ${checked ? 'justify-end bg-brand' : 'bg-muted/45'}`}>
+      <span className={`flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors ${checked ? 'justify-end bg-brand' : 'bg-control'}`}>
         <motion.span layout transition={SPRING} className="size-5 rounded-full bg-surface shadow" />
       </span>
       {children}
@@ -136,5 +136,6 @@ export function Toggle({ checked, onChange, children }) {
   );
 }
 
-export const Key = ({ children }) => <kbd className="hidden rounded-md border border-current/30 px-1.5 text-xs font-medium opacity-70 md:inline">{children}</kbd>;
+/** Toetshint. Staat alleen op apparaten met een toetsenbord en muis. */
+export const Key = ({ children }) => <kbd className="hidden rounded-md border border-current/40 px-1.5 font-mono text-xs leading-5 font-medium keys:inline">{children}</kbd>;
 

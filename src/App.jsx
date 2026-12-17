@@ -16,7 +16,7 @@ import { useProgress } from './hooks/useProgress.js';
 function useTheme(theme) {
   useEffect(() => {
     const dark = document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#171c18' : '#F4F1EA'); // statusbalk loopt door in de achtergrond
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#141210' : '#FAF7F2'); // statusbalk loopt door in de achtergrond
   }, [theme]);
 }
 

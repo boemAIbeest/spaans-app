@@ -31,7 +31,7 @@ registerRoute(
 );
 
 // Lettertypen van Google Fonts. Zelfde adres als in index.html.
-const FONTS = 'https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Plus+Jakarta+Sans:wght@400..800&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..700&family=JetBrains+Mono:wght@400..600&family=Plus+Jakarta+Sans:wght@400..700&display=swap';
 const FONT_CACHE = 'spaans-fonts';
 registerRoute(
   ({ url }) => ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'].includes(url.origin),

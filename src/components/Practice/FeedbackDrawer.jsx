@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, CheckCheck, ChevronDown, CirclePlus, Lightbulb, Minus, PenLine, SpellCheck, X } from 'lucide-react';
+import { Check, CheckCheck, ChevronDown, CirclePlus, Lightbulb, Minus, PenLine, SpellCheck, Sprout, X } from 'lucide-react';
 import { ShellFooter } from '../Layout/FocusShell.jsx';
 import Breakdown from '../ui/Breakdown.jsx';
 import Collapse from '../ui/Collapse.jsx';
-import { ItemWaveform } from '../ui/AudioWaveform.jsx';
+import AudioPill from '../ui/AudioPill.jsx';
+import Celebrate from '../ui/Celebrate.jsx';
 import TactileButton from '../ui/TactileButton.jsx';
-import { SPRING } from '../ui/motion.js';
-import { Key, PlayButton } from '../ui.jsx';
+import { Key } from '../ui.jsx';
 
 // Kleur is nooit het enige teken: elk soort verschil heeft ook een eigen lijn, icoon en woord.
 const DIFF = {
@@ -47,9 +47,9 @@ export function Diff({ diff, reveal = true }) {
 }
 
 const LOOK = {
-  clean: { title: 'Goed gedaan', Icon: CheckCheck, box: 'bg-good-soft', text: 'text-good' },
-  friction: { title: 'Goed, met wat moeite', Icon: Check, box: 'bg-good-soft', text: 'text-good' },
-  wrong: { title: 'Nog niet goed', Icon: X, box: 'bg-bad-soft', text: 'text-bad' },
+  clean: { title: 'Goed gedaan', Icon: CheckCheck, box: 'bg-good-soft', text: 'text-good', mark: 'bg-good' },
+  friction: { title: 'Goed, met wat moeite', Icon: Check, box: 'bg-good-soft', text: 'text-good', mark: 'bg-good' },
+  wrong: { title: 'Nog niet goed', Icon: X, box: 'bg-bad-soft', text: 'text-bad', mark: 'bg-bad' },
 };
 
 /**
@@ -57,7 +57,7 @@ const LOOK = {
  * `outcome` is wat progress.attempt teruggeeft.
  */
 export default function FeedbackDrawer({ exercise, result, outcome, onContinue }) {
-  const { title, Icon, box, text } = LOOK[outcome.outcome];
+  const { title, Icon, box, text, mark } = LOOK[outcome.outcome];
   const { explanation } = exercise;
   const wrong = outcome.outcome === 'wrong';
   const [open, setOpen] = useState(wrong);
@@ -69,45 +69,48 @@ export default function FeedbackDrawer({ exercise, result, outcome, onContinue }
 
   return (
     <ShellFooter>
-      <motion.section ref={panel} tabIndex={-1} aria-label="Uitslag" initial={{ y: 48, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={SPRING}
-        className={`flex max-h-[min(36rem,74dvh)] flex-col rounded-t-[2rem] text-ink shadow-float outline-none ${box}`}>
-        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 pt-5 pb-3">
-          <div role="status" className="flex items-start gap-3">
-            <Icon className={`size-8 shrink-0 ${text}`} aria-hidden />
-            <div className="min-w-0 flex-1">
-              <p className={`text-lg font-bold ${text}`}>{title}</p>
-              {result.verdict !== 'correct' && result.message && !/^nog niet goed\.?$/i.test(result.message) && <p>{result.message}</p>}
-              {news && <p className="font-semibold">{news}</p>}
+      {/* De ruimte eromheen is er voor de schaduw; wat eronder uitsteekt wordt afgeknipt, zodat de pagina niet langer wordt. */}
+      <div className="pointer-events-none -mt-10 overflow-clip pt-10 sm:-mx-10 sm:px-10">
+        <motion.section ref={panel} tabIndex={-1} aria-label="Uitslag" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 320, damping: 34 }}
+          className="pointer-events-auto flex max-h-[min(38rem,76dvh)] flex-col overflow-hidden rounded-t-3xl bg-surface text-ink shadow-float outline-none">
+          {/* Op een laag scherm of met heel grote letters schuift de kop mee, anders blijft er geen ruimte voor de uitleg over. */}
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div role="status" className={`z-10 flex items-start gap-3 px-5 py-4 sm:px-12 [@media(min-height:30rem)]:sticky [@media(min-height:30rem)]:top-0 ${box}`}>
+              <span className={`relative grid size-9 shrink-0 place-items-center rounded-full text-on-brand ${mark}`}><Icon className="size-5" strokeWidth={2.75} aria-hidden />{outcome.struggleCleared && <Celebrate />}</span>
+              <div className="min-w-0 flex-1 self-center break-words">
+                <p className={`font-display text-xl leading-tight font-semibold ${text}`}>{title}</p>
+                {result.verdict !== 'correct' && result.message && !/^nog niet goed\.?$/i.test(result.message) && <p className="mt-0.5">{result.message}</p>}
+                {news && <p className="mt-1 flex items-start gap-1.5 font-semibold">{!outcome.struggleStarted && <Sprout className={`mt-0.5 size-5 shrink-0 ${text}`} aria-hidden />}<span className="min-w-0">{news}</span></p>}
+              </div>
+            </div>
+            <div className="divide-y divide-line px-5 sm:px-12">
+              <div className="py-4">
+                <p lang="es" className="es text-2xl leading-snug break-words"><span lang="nl" className="sr-only">Het goede antwoord: </span>{explanation.es}</p>
+                <p className="mt-1 text-muted">{explanation.nl}</p>
+                {exercise.target !== explanation.es && <p lang="es" className="es mt-2 text-lg break-words">{exercise.target}</p>}
+                {exercise.audio && <AudioPill item={exercise.audio} className="mt-3" />}
+              </div>
+              {showDiff && <div className="py-4"><p className="mb-1 text-sm font-semibold text-muted">Jouw antwoord</p><Diff diff={result.diff} />{![explanation.es, exercise.target].includes(result.expected) && <p className="mt-2 text-sm text-muted">Vergeleken met: <span lang="es">{result.expected}</span></p>}</div>}
+              {(explanation.literalNl || explanation.chunks?.length > 0 || explanation.grammarTip || explanation.note) && (
+                <div>
+                  <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-14 w-full items-center justify-between gap-3 text-left font-semibold">
+                    Uitleg <ChevronDown className={`size-5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
+                  </button>
+                  <Collapse open={open} className="space-y-4 pb-4">
+                    {explanation.literalNl && <div><h3 className="font-bold">Letterlijk</h3><p className="mt-1">{explanation.literalNl}</p></div>}
+                    {explanation.chunks?.length > 0 && <Breakdown id={exercise.id} chunks={explanation.chunks} />}
+                    {explanation.grammarTip && <div className="rounded-2xl bg-accent-soft p-4"><h3 className="flex items-center gap-2 font-bold text-accent"><Lightbulb className="size-5" aria-hidden /> Grammatica-tip</h3><p className="mt-1">{explanation.grammarTip}</p></div>}
+                    {explanation.note && <div><h3 className="font-bold">Goed om te weten</h3><p className="mt-1">{explanation.note}</p></div>}
+                  </Collapse>
+                </div>
+              )}
             </div>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl bg-surface p-3">
-            {exercise.audio && <PlayButton item={exercise.audio} label="Luister opnieuw" />}
-            <div className="min-w-0 flex-1">
-              <p lang="es" className="es text-xl break-words"><span lang="nl" className="sr-only">Het goede antwoord: </span>{explanation.es}</p>
-              <p className="text-muted">{explanation.nl}</p>
-              {exercise.target !== explanation.es && <p lang="es" className="es mt-1 text-lg break-words">{exercise.target}</p>}
-            </div>
-            {exercise.audio && <ItemWaveform id={exercise.audio.id} bars={5} className="h-6 text-brand max-sm:hidden" />}
+          <div className="shrink-0 border-t border-line px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+1rem)] sm:px-12">
+            <TactileButton className="btn-primary min-h-14 w-full text-lg" onClick={onContinue} onKeyDown={(e) => { if (e.repeat) e.preventDefault(); }}>Doorgaan <Key>Enter</Key></TactileButton>
           </div>
-          {showDiff && <div className="rounded-2xl bg-surface p-3"><p className="text-sm font-semibold text-muted">Jouw antwoord</p><Diff diff={result.diff} />{![explanation.es, exercise.target].includes(result.expected) && <p className="mt-2 text-sm text-muted">Vergeleken met: <span lang="es">{result.expected}</span></p>}</div>}
-          {(explanation.literalNl || explanation.chunks?.length > 0 || explanation.grammarTip || explanation.note) && (
-            <div className="rounded-2xl bg-surface px-3">
-              <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-12 w-full items-center justify-between gap-3 text-left font-semibold">
-                Uitleg <ChevronDown className={`size-5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
-              </button>
-              <Collapse open={open} className="space-y-4 pb-4">
-                {explanation.literalNl && <div><h3 className="font-bold">Letterlijk</h3><p className="mt-1">{explanation.literalNl}</p></div>}
-                {explanation.chunks?.length > 0 && <Breakdown id={exercise.id} chunks={explanation.chunks} />}
-                {explanation.grammarTip && <div className="rounded-2xl bg-accent-soft p-3"><h3 className="flex items-center gap-2 font-bold text-accent"><Lightbulb className="size-5" aria-hidden /> Grammatica-tip</h3><p className="mt-1">{explanation.grammarTip}</p></div>}
-                {explanation.note && <div><h3 className="font-bold">Goed om te weten</h3><p className="mt-1">{explanation.note}</p></div>}
-              </Collapse>
-            </div>
-          )}
-        </div>
-        <div className="px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
-          <TactileButton className="btn-primary min-h-14 w-full text-lg" onClick={onContinue} onKeyDown={(e) => { if (e.repeat) e.preventDefault(); }}>Doorgaan <ArrowRight className="size-5" aria-hidden /> <Key>Enter</Key></TactileButton>
-        </div>
-      </motion.section>
+        </motion.section>
+      </div>
     </ShellFooter>
   );
 }

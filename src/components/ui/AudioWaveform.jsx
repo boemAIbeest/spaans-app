@@ -7,8 +7,8 @@ const SPEEDS = [0.9, 0.7, 1.05, 0.8, 0.95, 0.75, 1.1, 0.85, 1];
 export default function AudioWaveform({ active, bars = 7, className = 'h-8 text-brand' }) {
   return (
     <span className={`wave inline-flex items-center gap-1 ${className}`} data-on={!!active} aria-hidden>
-      {HEIGHTS.slice(0, bars).map((h, i) => (
-        <i key={i} className="block w-1 rounded-full bg-current" style={{ height: `${h * 100}%`, animationDuration: `${SPEEDS[i]}s`, animationDelay: `${i * -0.17}s` }} />
+      {Array.from({ length: bars }, (_, i) => (
+        <i key={i} className="block w-1 rounded-full bg-current" style={{ height: `${HEIGHTS[i % 9] * 100}%`, animationDuration: `${SPEEDS[i % 9]}s`, animationDelay: `${i * -0.17}s` }} />
       ))}
     </span>
   );
