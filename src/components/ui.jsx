@@ -1,15 +1,15 @@
-import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Check, LoaderCircle, TriangleAlert, Volume2 } from 'lucide-react';
+import { Check, LoaderCircle, Sparkles, Sprout, TriangleAlert, Volume2 } from 'lucide-react';
 import AnimatedTabs from './ui/AnimatedTabs.jsx';
 import AudioWaveform from './ui/AudioWaveform.jsx';
 import TactileButton from './ui/TactileButton.jsx';
 import { SPRING } from './ui/motion.js';
 import { RANDOM, RATES, useAudioPlayer } from '../hooks/useAudioPlayer.js';
-import { progress, statusOf, useProgress } from '../hooks/useProgress.js';
-import { GRADES, previewIntervals } from '../lib/srs.js';
+import { statusOf, useProgress } from '../hooks/useProgress.js';
 import { splitArticle } from '../lib/text.js';
 import { eligibleVoices, voiceLabel } from '../lib/voices.js';
+
+export { useKeys } from '../hooks/useKeys.js';
 
 export const Loading = () => (
   <p className="flex items-center justify-center gap-3 py-24 text-muted" role="status">
@@ -102,28 +102,19 @@ export function VoicePicker({ item, className = '' }) {
   );
 }
 
-const GRADE_STYLE = {
-  again: ['Opnieuw', 'bg-bad-soft text-bad'],
-  hard: ['Moeilijk', 'bg-warn-soft text-warn'],
-  good: ['Goed', 'bg-good-soft text-good'],
-  easy: ['Makkelijk', 'bg-brand-soft text-brand'],
+const STATUS = {
+  new: ['Nieuw', 'bg-sunken text-ink', Sparkles],
+  learning: ['Aan het leren', 'bg-brand-soft text-brand', Sprout],
+  mastered: ['Beheerst', 'bg-good-soft text-good', Check],
+  struggle: ['Struikelblok', 'bg-bad-soft text-bad', TriangleAlert],
 };
+/** Filter op leerstatus, voor een keuzelijst. */
+export const STATUS_OPTIONS = [['all', 'Alles'], ...Object.entries(STATUS).map(([id, [label]]) => [id, label])];
 
-/** De vier SM-2 knoppen, met erboven wanneer het item terugkomt. onGrade krijgt 'again' | 'hard' | 'good' | 'easy'. */
-export function GradeBar({ id, onGrade, compact = false, showKeys = true }) {
-  const { items } = useProgress();
-  const preview = previewIntervals(items[id], Date.now());
-  return (
-    <div className="grid grid-cols-4 gap-1.5 sm:gap-3" role="group" aria-label="Hoe ging het?">
-      {GRADES.map((g, i) => (
-        <TactileButton key={g} onClick={() => onGrade(g)}
-          className={`btn flex-col gap-0.5 border border-current/15 px-1 ${compact ? 'min-h-14' : 'min-h-16'} ${GRADE_STYLE[g][1]}`}>
-          <span className="text-xs font-medium tabular-nums">{preview[g]}</span>
-          <span className={`flex items-center gap-2 font-bold ${compact ? 'text-sm' : 'text-sm sm:text-base'}`}>{GRADE_STYLE[g][0]} {showKeys && <Key>{i + 1}</Key>}</span>
-        </TactileButton>
-      ))}
-    </div>
-  );
+/** Hoe ver je met een onderdeel bent. De app bepaalt dat zelf uit je antwoorden. */
+export function StatusBadge({ id, items }) {
+  const [label, style, Icon] = STATUS[statusOf(items, id)] ?? STATUS.new;
+  return <span className={`chip whitespace-nowrap ${style}`}><Icon className="size-4 shrink-0" aria-hidden /> {label}</span>;
 }
 
 const RATE_LABEL = (r) => `${r.toLocaleString('nl-NL', { minimumFractionDigits: r === 1 || r === 0.7 ? 1 : 2 })}×`;
@@ -132,23 +123,6 @@ export function RatePicker({ rates = RATES }) {
   const { setRate } = useAudioPlayer();
   const { rate } = useProgress().settings;
   return <AnimatedTabs label="Afspeelsnelheid" options={rates.map((r) => ({ id: r, label: RATE_LABEL(r) }))} value={rate} onChange={setRate} className="tabular-nums" />;
-}
-
-export function StatusButtons({ id, items, knownLabel = 'Ken ik', hardLabel = 'Moeilijk' }) {
-  const status = statusOf(items, id);
-  const base = 'btn border px-4 text-sm';
-  return (
-    <div className="flex gap-2">
-      <TactileButton aria-pressed={status === 'learned'} onClick={() => progress.toggleStatus(id, 'learned')}
-        className={`${base} ${status === 'learned' ? 'border-brand bg-brand text-on-brand' : 'border-line hover:bg-sunken'}`}>
-        <Check className="size-4" aria-hidden /> {knownLabel}
-      </TactileButton>
-      <TactileButton aria-pressed={status === 'difficult'} onClick={() => progress.toggleStatus(id, 'difficult')}
-        className={`${base} ${status === 'difficult' ? 'border-warn bg-warn-soft text-warn' : 'border-line hover:bg-sunken'}`}>
-        {hardLabel}
-      </TactileButton>
-    </div>
-  );
 }
 
 export function Toggle({ checked, onChange, children }) {
@@ -160,27 +134,6 @@ export function Toggle({ checked, onChange, children }) {
       {children}
     </button>
   );
-}
-
-/** Sneltoetsen voor een oefenscherm. Doet niets tijdens typen of als er een venster openstaat. */
-export function useKeys(handlers) {
-  const ref = useRef(handlers);
-  useEffect(() => { ref.current = handlers; });
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-      if (e.target.closest?.('input, textarea, select, dialog, [role="tab"], [data-eigen-toets]') || document.querySelector('dialog[open]')) return;
-      if (e.key === 'Enter' && e.target.closest?.('button, a')) return; // Enter op een knop drukt gewoon die knop in
-      const handler = ref.current[e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toLowerCase() : e.key];
-      if (!handler) return;
-      e.preventDefault();
-      // Anders zou de spatiebalk ook de laatst aangeklikte knop nog eens indrukken.
-      if (e.key === ' ') document.activeElement?.blur?.();
-      handler();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
 }
 
 export const Key = ({ children }) => <kbd className="hidden rounded-md border border-current/30 px-1.5 text-xs font-medium opacity-70 md:inline">{children}</kbd>;

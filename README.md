@@ -61,9 +61,26 @@ Bestandsnamen: de standaardopname heet `beg-01-s-001.mp3`, een andere stem `beg-
 
 ## Herhaalsysteem
 
-SM-2, zoals Anki: 1, 3 en 7 dagen, daarna maal de easeFactor. Elk woord, elke flipcard, zin en dialoogregel heeft een eigen schema. Spreken heeft een apart schema per zin (`<id>:p`), omdat begrijpen en zelf zeggen verschillende vaardigheden zijn. Vaker oefenen dan nodig mag, maar schuift de datum niet op.
+De app bepaalt zelf hoe goed iets zit; je geeft jezelf geen cijfer. Elk woord, elke flipcard, zin en dialoogregel heeft één eigen schema en een niveau van 0 tot 4. Hoe hoger het niveau, hoe moeilijker de oefening: kiezen, blokjes leggen, een gat invullen, dictee en zelf vertalen.
 
-Voortgang uit de eerste versie wordt automatisch omgezet. Het origineel blijft in localStorage staan onder `spaans-leren:progress:v1`.
+- **Vlot goed**: 1, 4, 11 en dan 28 dagen, en een niveau omhoog.
+- **Goed met moeite** (hint, vaak traag beluisterd, lang nagedacht of pas bij de tweede poging goed): het interval groeit minder en het niveau blijft gelijk.
+- **Fout**: de uitleg gaat open en de oefening komt 3 tot 5 beurten later terug. Het interval begint opnieuw.
+- **Struikelblok**: twee keer op rij fout, of drie van de laatste vijf keer. Je oefent het dan makkelijker, tot het drie keer op rij vlot gaat.
+
+De flipcards hebben twee knoppen: Ik wist dit en Nog oefenen. Zinnen, dialogen en spreken in een module zijn vrij oefenen: dat telt mee voor je activiteit, niet voor het schema.
+
+Voortgang uit oudere versies wordt automatisch omgezet. De oude opslag blijft ongewijzigd staan als reserve.
+
+## Sneltoetsen in een oefening
+
+| Toets | Wat |
+|---|---|
+| Spatie (tijdens typen Ctrl + Spatie) | opnieuw horen |
+| Shift + Spatie (tijdens typen Ctrl + Shift + Spatie) | langzaam horen |
+| 1 tot 9 | antwoord of blokje kiezen |
+| Enter | controleren en doorgaan |
+| ← en → | bij flipcards: nog oefenen, of ik wist dit |
 
 ## Module uitbreiden
 

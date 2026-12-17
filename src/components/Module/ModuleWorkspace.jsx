@@ -71,7 +71,7 @@ export default function ModuleWorkspace({ entry, tab, session }) {
           {active.id === 'woorden' && <p className="mt-2 max-w-prose text-muted sm:text-lg">{module.description}</p>}
 
           <section className="panel mt-5 overflow-hidden">
-            <button type="button" data-eigen-toets aria-expanded={grammar} onClick={() => setGrammar(!grammar)} className="flex min-h-14 w-full items-center gap-3 px-5 py-3 text-left font-semibold sm:px-6">
+            <button type="button" aria-expanded={grammar} onClick={() => setGrammar(!grammar)} className="flex min-h-14 w-full items-center gap-3 px-5 py-3 text-left font-semibold sm:px-6">
               <NotebookText className="size-5 text-accent" aria-hidden /> Grammatica Spiekbriefje
               <ChevronDown className={`ml-auto size-5 transition-transform duration-300 ${grammar ? 'rotate-180' : ''}`} aria-hidden />
             </button>

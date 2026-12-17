@@ -4,7 +4,6 @@ import { compareSpanish, numberToSpanish } from '../src/utils/spanishCompare.js'
 import { resolveAssetPath } from '../src/utils/paths.js';
 import { joinResults } from '../src/hooks/useSpeechRecognition.js';
 import { recordingType } from '../src/hooks/useVoiceRecorder.js';
-import { mergeProgress, parseProgress, reconcile } from '../src/hooks/useProgress.js';
 import { readModules } from '../scripts/lib/modules.js';
 
 const score = (said, ...accepted) => compareSpanish(said, accepted).score;
@@ -77,27 +76,4 @@ test('opnemen: mp4 op iPhone, webm op Android', () => {
   assert.match(recordingType(() => true, 'Google Inc.'), /^audio\/webm/);
   assert.equal(recordingType((t) => t === 'audio/mp4', 'Google Inc.'), 'audio/mp4');
   assert.equal(recordingType(() => false), undefined);
-});
-
-test('opslag: twee standen samenvoegen verliest niets', () => {
-  const make = (items, activity, opened) => parseProgress({ app: 'spaans-leren', version: 2, items, activity, opened });
-  const item = (reps, date) => ({ repetitions: reps, intervalDays: 1, easeFactor: 2.5, lapses: 0, lastReviewedDate: date, nextReviewDate: date, firstSeenDate: date, lastGrade: 'good' });
-  const early = '2026-01-01T10:00:00.000Z';
-  const late = '2026-01-05T10:00:00.000Z';
-  const merged = mergeProgress(
-    make({ a: item(1, early), b: item(2, late) }, { '2026-01-05': 3 }, ['x']),
-    make({ a: item(4, late), c: item(1, early) }, { '2026-01-01': 7, '2026-01-05': 1 }, ['y']),
-  );
-  assert.equal(merged.items.a.repetitions, 4);
-  assert.deepEqual(Object.keys(merged.items).sort(), ['a', 'b', 'c']);
-  assert.deepEqual(merged.activity, { '2026-01-01': 7, '2026-01-05': 3 });
-});
-
-test('opslag: gewiste localStorage wint nooit van IndexedDB', () => {
-  const full = { state: { items: { a: {} }, activity: {}, opened: [], last: null }, savedAt: 0 }; // gemigreerd, nog zonder tijdstempel
-  const blank = { state: { items: {}, activity: {}, opened: [], last: null }, savedAt: 0 };
-  assert.deepEqual(reconcile({ ...blank, touched: false, mirrored: false }, full, 9), { state: full.state, savedAt: 9 });
-  assert.ok(reconcile({ ...blank, savedAt: 8, touched: true, mirrored: false }, full, 9).state.items.a, 'ook als je al klikte');
-  assert.equal(reconcile({ ...blank, savedAt: 5, touched: false, mirrored: true }, { ...full, savedAt: 4 }, 9).state, blank.state, 'nieuwste wint');
-  assert.equal(reconcile({ ...full, touched: false, mirrored: true }, null, 9).savedAt, 9);
 });

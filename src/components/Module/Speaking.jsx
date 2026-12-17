@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Blocks, Check, Keyboard, LoaderCircle, Mic, Play, RotateCcw, Square, TriangleAlert, Voicemail } from 'lucide-react';
+import AccentBar, { insertAt } from '../ui/AccentBar.jsx';
 import AnimatedTabs from '../ui/AnimatedTabs.jsx';
 import AudioWaveform from '../ui/AudioWaveform.jsx';
 import TactileButton from '../ui/TactileButton.jsx';
@@ -9,7 +10,6 @@ import { useVoiceRecorder } from '../../hooks/useVoiceRecorder.js';
 
 // Gedeeld door de spreektrainer en het rollenspel: praten, opnemen of typen, en de feedback per woord.
 
-const ACCENTS = ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'];
 export const MODES = {
   speak: { label: 'Praten', icon: Mic },
   record: { label: 'Opnemen', icon: Voicemail },
@@ -130,13 +130,6 @@ export function RecorderPanel({ rec }) {
 /** Tekstveld met lang="es": ook te vullen met de Spaanse dicteerknop van het telefoontoetsenbord. */
 export function TypeInput({ text, setText, onEnter }) {
   const ref = useRef(null);
-  const insert = (ch) => {
-    const el = ref.current;
-    const start = el.selectionStart ?? text.length;
-    const end = el.selectionEnd ?? start;
-    setText(text.slice(0, start) + ch + text.slice(end));
-    requestAnimationFrame(() => { el.focus({ preventScroll: true }); el.setSelectionRange(start + 1, start + 1); });
-  };
   return (
     <div>
       <input ref={ref} type="text" lang="es" className="field min-h-14 w-full font-display text-xl" value={text} placeholder="Typ de zin in het Spaans"
@@ -144,13 +137,7 @@ export function TypeInput({ text, setText, onEnter }) {
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); onEnter(); } }} />
       <p className="mt-2 text-sm text-muted pointer-fine:hidden">Liever praten? Zet je toetsenbord op Spaans en tik op het microfoontje van je toetsenbord.</p>
-      <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Speciale tekens">
-        {ACCENTS.map((c) => (
-          // mousedown tegenhouden zodat het tekstveld de focus (en de cursor) behoudt
-          <button key={c} type="button" className="btn-plain w-12 px-0 font-display text-xl" aria-label={`Voeg ${c} in`}
-            onMouseDown={(e) => e.preventDefault()} onClick={() => insert(c)}>{c}</button>
-        ))}
-      </div>
+      <AccentBar onInsert={(c) => insertAt(ref.current, c, setText)} />
     </div>
   );
 }
@@ -183,7 +170,7 @@ export function WordFeedback({ result, input, spoken }) {
           <p aria-hidden><span className={WORD_STYLE.ok}>goed</span>, <span className={WORD_STYLE.different}>anders</span>, <span className={WORD_STYLE.missing}>gemist</span></p>
           {different.length > 0 && <p className="mt-1" aria-hidden>{different.map((w) => `${w.word.replace(/[¿?¡!.,]/g, '')}: je zei "${w.heard}"`).join('; ')}</p>}
           {extra.length > 0 && <p className="mt-1">Extra gezegd: <span lang="es">{extra.join(' ')}</span></p>}
-          <p className="mt-1">Een andere zin kan ook goed zijn, en de herkenning vergist zich soms. Beoordeel jezelf.</p>
+          <p className="mt-1">Een andere zin kan ook goed zijn, en de herkenning vergist zich soms.</p>
         </div>
       )}
     </div>

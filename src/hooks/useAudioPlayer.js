@@ -8,6 +8,7 @@ import { audioCandidates, browserVoice, eligibleVoices, otherExtension } from '.
 // en pas als er geen enkele opname is de stem van de browser.
 
 export const RATES = [0.7, 0.85, 1, 1.15];
+export const SLOW_RATE = 0.7; // 'traag opnieuw horen', los van de ingestelde snelheid
 export const RANDOM = 'random';
 const LOOP_PAUSE_MS = 2000;
 const RECHECK_MS = 20000; // tijdens het ontwikkelen: zo vaak kijken of er nieuwe opnames zijn
@@ -87,6 +88,19 @@ async function availableRecordings(item) {
     const path = [c.path, otherExtension(c.path)].map(assetKey).find((p) => files[p]);
     return path ? [{ voiceId: c.voiceId, path, version: files[path] }] : [];
   });
+}
+
+let spanishVoice = null; // eenmalig opgezocht: zonder stemmen duurt dat bijna een seconde
+
+/** Is er een opname van deze tekst die nu ook echt te horen is? Zonder internet telt alleen wat al bewaard is. */
+async function hasRecording(item) {
+  const recordings = await availableRecordings(item);
+  if (!recordings.length || navigator.onLine) return recordings.length > 0;
+  for (const { path, version } of recordings) {
+    const url = `${resolveAssetPath(path)}?v=${version}`;
+    if (clips.has(url) || await globalThis.caches?.match(url)) return true;
+  }
+  return false;
 }
 
 const clips = new Map(); // adres -> blob-adres van de laatst beluisterde opnames
@@ -261,6 +275,15 @@ export const player = {
     const mine = () => { microphone = null; finish(); };
     microphone = mine;
     return () => { if (microphone === mine) microphone = null; if (!microphone) audioSession('playback'); };
+  },
+  /** Kan dit in het Spaans klinken, met een opname of een Spaanse browserstem? Zo niet, dan wordt een luisteroefening een tekstoefening. */
+  async canPlay(item) {
+    if (!item) return false;
+    try {
+      if (await hasRecording(item)) return true;
+      spanishVoice ||= !!synth() && loadBrowserVoices().then((all) => all.some((v) => /^es([-_]|$)/i.test(v.lang)));
+      return await spanishVoice;
+    } catch { return false; }
   },
   toggle(item, options) {
     if (state.id === item.id && state.status !== 'idle') {

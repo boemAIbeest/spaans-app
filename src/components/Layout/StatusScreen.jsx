@@ -75,7 +75,9 @@ function Backup() {
     setMessage(null);
     setPending(null);
     try {
-      setPending(parseProgress(await file.text()));
+      const backup = parseProgress(await file.text());
+      if (Object.keys(backup.items).length) setPending(backup);
+      else setMessage({ error: true, text: 'Deze back-up bevat geen voortgang. Er is niets veranderd.' });
     } catch (err) {
       setMessage({ error: true, text: err instanceof SyntaxError ? 'Dit bestand is geen geldige JSON.' : err.message });
     }
@@ -100,7 +102,7 @@ function Backup() {
       </div>
       {pending && (
         <div className="mt-4 rounded-2xl bg-warn-soft p-4 text-warn">
-          <p>De back-up bevat {globalStats(pending).learned} geleerde items. Je hebt er nu {globalStats(state).learned}. Terugzetten vervangt je huidige voortgang.</p>
+          <p>De back-up bevat {globalStats(pending).learned} geleerde onderdelen. Je hebt er nu {globalStats(state).learned}. Terugzetten vervangt je huidige voortgang.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <TactileButton className="btn-primary" onClick={restore}>Vervang mijn voortgang</TactileButton>
             <TactileButton className="btn-plain text-ink" onClick={() => setPending(null)}>Annuleren</TactileButton>
@@ -139,8 +141,8 @@ export default function StatusScreen() {
   return (
     <>
       <h1 className="text-3xl font-semibold sm:text-4xl">Voortgang, opslag en app-status</h1>
-      <dl className="mt-5 grid grid-cols-3 gap-3 text-center">
-        {[['Geleerd', stats.learned], ['Lastig', stats.difficult], ['Nu herhalen', stats.due]].map(([name, n]) => (
+      <dl className="mt-5 grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
+        {[['Geleerd', stats.learned], ['Beheerst', stats.mastered], ['Struikelblokken', stats.struggles], ['Nu herhalen', stats.due]].map(([name, n]) => (
           <div key={name} className="panel flex flex-col-reverse px-2 py-4"><dt className="text-sm text-muted">{name}</dt><dd className="font-display text-3xl font-semibold tabular-nums">{n}</dd></div>
         ))}
       </dl>

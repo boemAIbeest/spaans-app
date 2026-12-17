@@ -42,8 +42,8 @@ export default function Navbar({ level, page }) {
         </a>
         <LevelPicker level={level} className={`order-last w-full md:order-none md:block md:w-96 ${overview ? '' : 'hidden'}`} />
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
-          <span className="flex min-h-9 items-center gap-1.5 rounded-full px-2 text-sm font-bold text-brand tabular-nums" title="Geleerde items">
-            <GraduationCap className="size-5" aria-hidden /> {stats.learned}<span className="sr-only"> items geleerd</span>
+          <span className="flex min-h-9 items-center gap-1.5 rounded-full px-2 text-sm font-bold text-brand tabular-nums" title="Geleerde onderdelen">
+            <GraduationCap className="size-5" aria-hidden /> {stats.learned}<span className="sr-only"> onderdelen geleerd</span>
           </span>
           <span className="flex min-h-9 items-center gap-1 rounded-full bg-accent-soft px-2.5 text-sm font-bold text-accent tabular-nums" title="Dagen op rij geoefend">
             <Flame className="size-4.5" aria-hidden /> {stats.streak}<span className="sr-only"> dagen op rij geoefend</span>

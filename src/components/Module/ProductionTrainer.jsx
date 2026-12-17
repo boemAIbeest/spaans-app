@@ -1,47 +1,30 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Eye, Mic, Play, RotateCcw, Volume2 } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Eye, Mic, Play, RotateCcw, Volume2 } from 'lucide-react';
 import { ModePicker, Notice, RecorderPanel, SpeechPad, TypeInput, useSpeaking, WordFeedback } from './Speaking.jsx';
 import FocusShell, { Choice, SessionDone, SetupPanel, Stage, ThumbZone } from '../Layout/FocusShell.jsx';
 import { ItemWaveform } from '../ui/AudioWaveform.jsx';
 import Collapse from '../ui/Collapse.jsx';
 import TactileButton from '../ui/TactileButton.jsx';
 import { SPRING, stagger, staggerItem } from '../ui/motion.js';
-import { GradeBar, Key, VoiceNotice, VoicePicker, useKeys } from '../ui.jsx';
-import { player } from '../../hooks/useAudioPlayer.js';
+import WordBank from '../ui/WordBank.jsx';
+import { Key, VoiceNotice, VoicePicker } from '../ui.jsx';
+import { useExerciseKeys, useKeys } from '../../hooks/useKeys.js';
+import { player, SLOW_RATE } from '../../hooks/useAudioPlayer.js';
 import { progress, statusOf } from '../../hooks/useProgress.js';
 import { closeSession, openSession } from '../../lib/route.js';
-import { productionId, toAudio } from '../../lib/session.js';
+import { toAudio } from '../../lib/session.js';
 import { sentenceTiles } from '../../lib/text.js';
 import { compareSpanish } from '../../utils/spanishCompare.js';
 
-const GRADE_KEYS = ['again', 'hard', 'good', 'easy'];
-const SELECTIONS = [['all', 'Alle zinnen'], ['todo', 'Nog niet geoefend'], ['difficult', 'Moeilijk']];
+const SELECTIONS = [['all', 'Alle zinnen'], ['todo', 'Nog niet beheerst'], ['struggle', 'Struikelblokken']];
 
-function TileBuilder({ tiles, built, setBuilt }) {
-  const free = tiles.map((t, i) => [t, i]).filter(([, i]) => !built.includes(i));
-  // Elk blokje houdt zijn layoutId: het schuift zichtbaar van de voorraad naar je zin en terug.
-  const tile = (i, props) => <motion.button key={i} layoutId={`blokje-${i}`} transition={SPRING} whileTap={{ scale: 0.95 }} type="button" lang="es" {...props}>{tiles[i]}</motion.button>;
-  return (
-    <div>
-      <div className="flex min-h-18 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-line p-2.5" aria-label="Jouw zin" role="group">
-        {built.length === 0 && <span className="px-1 text-muted">Tik de blokjes in de goede volgorde.</span>}
-        {built.map((i) => tile(i, { 'aria-label': `${tiles[i]}, haal uit je zin`, onClick: () => setBuilt(built.filter((x) => x !== i)), className: 'es min-h-12 rounded-2xl bg-brand-soft px-4 text-lg text-brand' }))}
-      </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {free.map(([, i]) => tile(i, { onClick: () => setBuilt([...built, i]), className: 'option es min-h-12 px-4 text-lg' }))}
-      </div>
-      {built.length > 0 && <button type="button" className="mt-2 min-h-12 font-medium text-brand underline-offset-4 hover:underline" onClick={() => setBuilt([])}>Alles wissen</button>}
-    </div>
-  );
-}
-
-export function ProductionExercise({ sentence, onGrade, children }) {
+function ProductionExercise({ sentence, last, onNext, children }) {
   const { mode, setMode, speech, rec, notice } = useSpeaking();
   const [showNl, setShowNl] = useState(!sentence.productionPrompt);
   const [text, setText] = useState('');
-  const [tiles] = useState(() => sentenceTiles(sentence));
-  const [built, setBuilt] = useState([]); // indexen in tiles: een blokje kan dezelfde tekst hebben als een ander
+  const [tiles] = useState(() => sentenceTiles(sentence).map((text, i) => ({ id: String(i), text })));
+  const [built, setBuilt] = useState([]); // id's van blokjes, op volgorde
   const [checked, setChecked] = useState(null); // { input, result, spoken }
   const compareRef = useRef(null);
 
@@ -54,18 +37,29 @@ export function ProductionExercise({ sentence, onGrade, children }) {
     if (checked) return;
     if (rec.status === 'recording') rec.stop(); // de opname wordt daarna vanzelf beschikbaar
     else if (rec.status === 'requesting') rec.clear();
-    const input = { speak: speech.transcript, record: '', type: text, build: built.map((i) => tiles[i]).join(' ') }[mode].trim();
+    const input = { speak: speech.transcript, record: '', type: text, build: built.map((id) => tiles.find((t) => t.id === id).text).join(' ') }[mode].trim();
     const accepted = [sentence.es, ...(sentence.acceptedAlternatives ?? [])];
     setChecked({ input, spoken: mode === 'speak', result: input ? compareSpanish(input, accepted) : null });
+    progress.practise();
     player.play(toAudio(sentence));
   };
 
-  const grade = (g) => {
+  const next = () => {
     player.stop();
     rec.stopPlayback();
-    onGrade(g);
+    onNext();
+  };
+  const toggleTile = (i) => {
+    const id = tiles[i]?.id;
+    if (id && mode === 'build' && !checked) setBuilt(built.includes(id) ? built.filter((x) => x !== id) : [...built, id]);
   };
 
+  useExerciseKeys({
+    replay: () => checked && voiceOver(),
+    slow: () => checked && player.play(toAudio(sentence), { rate: SLOW_RATE }),
+    choose: toggleTile,
+    enter: checked ? next : check,
+  });
   useKeys({
     m: () => {
       if (checked) return;
@@ -73,11 +67,7 @@ export function ProductionExercise({ sentence, onGrade, children }) {
       if (mode !== 'record') return;
       if (rec.status === 'recording') rec.stop(); else if (rec.status !== 'requesting') rec.start();
     },
-    Enter: check,
-    ...(checked ? {
-      1: () => grade(GRADE_KEYS[0]), 2: () => grade(GRADE_KEYS[1]), 3: () => grade(GRADE_KEYS[2]), 4: () => grade(GRADE_KEYS[3]),
-      r: voiceOver, o: ownRecording,
-    } : {}),
+    o: () => checked && ownRecording(),
   });
 
   const prompt = sentence.productionPrompt;
@@ -107,7 +97,7 @@ export function ProductionExercise({ sentence, onGrade, children }) {
             {mode === 'speak' && <SpeechPad speech={speech} />}
             {mode === 'record' && <RecorderPanel rec={rec} />}
             {mode === 'type' && <TypeInput text={text} setText={setText} onEnter={check} />}
-            {mode === 'build' && <TileBuilder tiles={tiles} built={built} setBuilt={setBuilt} />}
+            {mode === 'build' && <WordBank tiles={tiles} value={built} onChange={setBuilt} />}
           </section>
         ) : (
           <motion.section ref={compareRef} tabIndex={-1} variants={stagger} initial="hidden" animate="shown" className="panel space-y-5 p-5 outline-none sm:p-8" aria-label="Stap 2: vergelijk">
@@ -116,7 +106,7 @@ export function ProductionExercise({ sentence, onGrade, children }) {
               <p lang="es" className="es mt-2 text-2xl text-balance sm:text-3xl">{sentence.es}</p>
             </motion.div>
             <motion.div variants={staggerItem} className="flex flex-wrap justify-center gap-2">
-              <TactileButton className="btn-plain" onClick={voiceOver}><Volume2 className="size-5" aria-hidden /> Speel voice-over <Key>R</Key></TactileButton>
+              <TactileButton className="btn-plain" onClick={voiceOver}><Volume2 className="size-5" aria-hidden /> Speel voice-over <Key>Spatie</Key></TactileButton>
               {rec.url && <TactileButton className="btn-plain" onClick={() => (rec.playing ? rec.stopPlayback() : ownRecording())}><Play className="size-5 fill-current" aria-hidden /> Speel mijn opname <Key>O</Key></TactileButton>}
               {rec.url && <TactileButton className="btn-plain" onClick={() => rec.play(() => player.play(toAudio(sentence)))}>Speel na elkaar</TactileButton>}
             </motion.div>
@@ -148,10 +138,7 @@ export function ProductionExercise({ sentence, onGrade, children }) {
 
       <ThumbZone>
         {checked ? (
-          <div className="enter">
-            <p className="mb-2 text-center text-sm font-semibold">Hoe vloeiend kwam het eruit?</p>
-            <GradeBar id={productionId(sentence.id)} onGrade={grade} />
-          </div>
+          <TactileButton className="btn-primary enter min-h-14 w-full text-lg" onClick={next}>{last ? 'Afronden' : 'Volgende opdracht'} <ArrowRight className="size-5" aria-hidden /> <Key>Enter</Key></TactileButton>
         ) : <TactileButton className="btn-primary min-h-14 w-full text-lg" onClick={check}>Controleer &amp; Vergelijk <Key>Enter</Key></TactileButton>}
       </ThumbZone>
     </>
@@ -168,16 +155,15 @@ export default function ProductionTrainer({ module, session }) {
   const sentences = useMemo(() => {
     const { items } = progress.get();
     return module.sentences.filter((s) => {
-      const status = statusOf(items, productionId(s.id));
-      return selection === 'all' || (selection === 'todo' ? status === 'new' : status === 'difficult');
+      const status = statusOf(items, s.id);
+      return selection === 'all' || (selection === 'todo' ? status !== 'mastered' : status === 'struggle');
     });
   }, [module, selection, run, session]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const reset = () => { player.stop(); setPos(0); setDone(false); };
   useEffect(() => { setPos(0); setDone(false); }, [session]);
   const go = (step) => { player.stop(); setPos((p) => Math.min(Math.max(p + step, 0), sentences.length - 1)); };
-  const onGrade = (g) => {
-    progress.grade(productionId(sentences[pos].id), g);
+  const onNext = () => {
     if (pos >= sentences.length - 1) { player.stop(); setDone(true); } else setPos(pos + 1);
   };
 
@@ -189,10 +175,10 @@ export default function ProductionTrainer({ module, session }) {
           <SessionDone actions={<>
             <TactileButton className="btn-primary" onClick={() => { setRun((x) => x + 1); reset(); if (selection !== 'all') setSelection('all'); }}><RotateCcw className="size-5" aria-hidden /> Opnieuw beginnen</TactileButton>
             <TactileButton className="btn-plain" onClick={closeSession}>Terug naar de module</TactileButton>
-          </>}><p>Je hebt {sentences.length} {sentences.length === 1 ? 'opdracht' : 'opdrachten'} gedaan. Je beoordelingen bepalen wanneer ze terugkomen.</p></SessionDone>
+          </>}><p>Je hebt {sentences.length} {sentences.length === 1 ? 'opdracht' : 'opdrachten'} gedaan. Vrij oefenen telt mee voor je activiteit, niet voor je herhaalschema.</p></SessionDone>
         ) : (
           <motion.div key={`${run}-${sentence.id}`} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={SPRING} className="flex flex-1 flex-col">
-            <ProductionExercise sentence={sentence} onGrade={onGrade}>
+            <ProductionExercise sentence={sentence} last={pos === sentences.length - 1} onNext={onNext}>
               <div className="flex items-center justify-between">
                 <TactileButton className="btn btn-icon rounded-full hover:bg-sunken" aria-label="Vorige opdracht" disabled={pos === 0} onClick={() => go(-1)}><ChevronLeft className="size-6" aria-hidden /></TactileButton>
                 <TactileButton className="btn btn-icon rounded-full hover:bg-sunken" aria-label="Volgende opdracht" disabled={pos === sentences.length - 1} onClick={() => go(1)}><ChevronRight className="size-6" aria-hidden /></TactileButton>
@@ -204,11 +190,11 @@ export default function ProductionTrainer({ module, session }) {
     );
 
   return (
-    <SetupPanel icon={Mic} title="Actief spreken" text="Je krijgt een situatie of een Nederlandse zin en zegt die in het Spaans. Daarna hoor je hoe een Spaanse stem het zegt en vergelijk je zelf."
+    <SetupPanel icon={Mic} title="Actief spreken" text="Je krijgt een situatie of een Nederlandse zin en zegt die in het Spaans. Daarna hoor je hoe een Spaanse stem het zegt en vergelijk je zelf. Dit is vrij oefenen: het verandert niets aan je herhaalschema."
       action={sentences.length
         ? <TactileButton className="btn-primary min-h-14 w-full text-lg" onClick={openSession}><Play className="size-5 fill-current" aria-hidden /> Start met {sentences.length} {sentences.length === 1 ? 'opdracht' : 'opdrachten'}</TactileButton>
         : <div className="rounded-2xl bg-sunken p-4 text-center">
-            <p>{selection === 'difficult' ? 'Je hebt nog geen spreekopdrachten als moeilijk beoordeeld.' : selection === 'todo' ? 'Je hebt alle spreekopdrachten van deze module al geoefend.' : 'Deze module heeft nog geen zinnen om te oefenen.'}</p>
+            <p>{selection === 'struggle' ? 'Je hebt geen struikelblokken bij de zinnen van deze module.' : selection === 'todo' ? 'Je beheerst alle zinnen van deze module.' : 'Deze module heeft nog geen zinnen om te oefenen.'}</p>
             {selection !== 'all' && <TactileButton className="btn-plain mt-3" onClick={() => { reset(); setSelection('all'); }}>Alle zinnen tonen</TactileButton>}
           </div>}>
       <Choice label="Welke opdrachten" value={selection} onChange={(v) => { reset(); setSelection(v); }} options={SELECTIONS} />

@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, BriefcaseBusiness, ChevronDown, Clock, CloudSun, HandHeart, HeartPulse, Hourglass, House, Lock, Play, ShoppingBag, Sparkles, Sunrise, TrainFront, Users, Utensils } from 'lucide-react';
+import { ArrowRight, BriefcaseBusiness, ChevronDown, Clock, CloudSun, HandHeart, HeartPulse, Hourglass, House, Lock, Play, ShoppingBag, Sparkles, Sunrise, TrainFront, TriangleAlert, Users, Utensils } from 'lucide-react';
 import Heatmap from './Heatmap.jsx';
 import Collapse from '../ui/Collapse.jsx';
 import Olive from '../ui/Olive.jsx';
 import ProgressRing from '../ui/ProgressRing.jsx';
 import TactileButton from '../ui/TactileButton.jsx';
+import { spanishOf } from '../Practice/PracticeRun.jsx';
 import { Bar, Loading } from '../ui.jsx';
 import { loadAllModules, useLoad } from '../../lib/data.js';
-import { buildDailySession } from '../../lib/session.js';
+import { buildDailySession, buildStruggleSession } from '../../lib/session.js';
 import { dayKey } from '../../lib/srs.js';
 import { moduleStats, TYPES, useProgress } from '../../hooks/useProgress.js';
 
@@ -54,6 +55,18 @@ function ModuleGrid({ index, modules, items }) {
   );
 }
 
+/** Wat steeds misgaat. De app houdt dat zelf bij; je kunt het hier meteen apart oefenen. */
+function StruggleCard({ count, tasks }) {
+  return (
+    <section className="panel flex min-w-0 flex-col p-5 sm:p-6" aria-labelledby="struikel-title">
+      <h2 id="struikel-title" className="flex items-center gap-2 text-xl font-semibold"><TriangleAlert className="size-5 shrink-0 text-warn" aria-hidden /> Jouw struikelblokken ({count})</h2>
+      <p className="mt-2 text-muted">Deze gaan vaak mis. Je oefent ze eerst in een makkelijkere vorm.</p>
+      <ul className="mt-3 flex flex-wrap gap-2">{tasks.slice(0, 3).map((t) => <li key={t.id} lang="es" className="es max-w-full truncate rounded-full bg-sunken px-3 py-1">{spanishOf(t)}</li>)}</ul>
+      <TactileButton href="#/beginner/struikelblokken" className="btn-plain mt-4 self-start"><Play className="size-5 fill-current" aria-hidden /> Oefen nu</TactileButton>
+    </section>
+  );
+}
+
 /** Alleen de modules, voor de knop in de balk onderaan. */
 export function ModuleList({ index }) {
   const { items } = useProgress();
@@ -77,7 +90,8 @@ export default function BeginnerHub({ index }) {
     }
     return t;
   }, [loaded, items]);
-  const daily = useMemo(() => buildDailySession(loaded, items, opened, settings, Date.now()), [loaded, items, opened, settings]);
+  const daily = useMemo(() => buildDailySession(loaded, items, settings, Date.now(), opened), [loaded, items, opened, settings]);
+  const struggle = useMemo(() => buildStruggleSession(loaded, items, Date.now()), [loaded, items]);
 
   if (!modules) return <Loading />;
   const lastEntry = last && index.find((m) => m.slug === last.slug && m.isUnlocked);
@@ -97,7 +111,7 @@ export default function BeginnerHub({ index }) {
               <div className="w-full flex-1">
                 <h1 id="daily-title" lang="es" className="text-4xl leading-tight font-medium sm:text-5xl">{started ? greeting() : '¡Hola!'}</h1>
                 <p className="mt-3 max-w-prose text-cream/85">
-                  {left ? (started ? 'Je sessie van vandaag staat klaar: kaarten, luisteren, spreken en dialogen door elkaar.' : 'Begin met je eerste sessie: kaarten, luisteren en spreken uit module 1.')
+                  {left ? (started ? 'Je sessie van vandaag staat klaar: woorden, luisteren en zinnen door elkaar.' : 'Begin met je eerste sessie: woorden en zinnen uit module 1.')
                     : 'Je bent klaar voor vandaag. Open een nieuwe module of verhoog je daglimiet om door te gaan.'}
                 </p>
               </div>
@@ -108,14 +122,16 @@ export default function BeginnerHub({ index }) {
             </div>
             <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t border-cream/15 pt-5">
               <div className="flex items-baseline gap-2"><dt className="order-last text-cream/85">te herhalen</dt><dd className="font-display text-2xl font-medium tabular-nums">{daily.dueCount}</dd></div>
-              <div className="flex items-baseline gap-2"><dt className="order-last text-cream/85">nieuw vandaag</dt><dd className="font-display text-2xl font-medium tabular-nums">{daily.introduced} / {daily.limit}</dd></div>
+              <div className="flex items-baseline gap-2"><dt className="order-last text-cream/85">nieuw</dt><dd className="font-display text-2xl font-medium tabular-nums">{daily.newCount}</dd></div>
+              {left > 0 && <div className="flex items-baseline gap-2"><dt className="order-last text-cream/85">{daily.estimatedMinutes === 1 ? 'minuut' : 'minuten'}</dt><dd className="font-display text-2xl font-medium tabular-nums"><span className="text-base">ongeveer </span>{daily.estimatedMinutes}</dd></div>}
             </dl>
+            {daily.dueLeft > 0 && <p className="mt-2 text-sm text-cream/85">Na deze sessie staan er nog {daily.dueLeft} klaar.</p>}
             <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap">
               {left > 0 && <TactileButton href="#/beginner/oefenen" className="btn btn-cream min-h-14 px-7 text-lg"><Play className="size-5 fill-current" aria-hidden /> Start Dagelijkse Sessie</TactileButton>}
               {lastEntry && <TactileButton href={`#/beginner/${lastEntry.slug}/${last.tab}`} className="btn min-h-14 border border-cream/30 hover:bg-cream/10"><span className="truncate">Verder met {lastEntry.title}</span> <ArrowRight className="size-5 shrink-0" aria-hidden /></TactileButton>}
             </div>
             <div className="mt-2">
-              <button type="button" data-eigen-toets aria-expanded={limits} onClick={() => setLimits(!limits)} className="inline-flex min-h-12 items-center gap-1.5 font-medium text-cream/85 hover:text-cream">
+              <button type="button" aria-expanded={limits} onClick={() => setLimits(!limits)} className="inline-flex min-h-12 items-center gap-1.5 font-medium text-cream/85 hover:text-cream">
                 Daglimiet aanpassen <ChevronDown className={`size-4 transition-transform ${limits ? 'rotate-180' : ''}`} aria-hidden />
               </button>
               <Collapse open={limits} className="flex flex-wrap gap-4 pt-1">
@@ -131,14 +147,15 @@ export default function BeginnerHub({ index }) {
           </div>
         </section>
 
+        {struggle.tasks.length > 0 && <StruggleCard count={struggle.total} tasks={struggle.tasks} />}
         <Heatmap />
-        <section className="panel p-5 sm:p-6" aria-labelledby="total-title">
+        <section className="panel p-5 sm:p-6 lg:col-span-3" aria-labelledby="total-title">
           <h2 id="total-title" className="text-xl font-semibold">Jouw voortgang in Beginner</h2>
-          <div className="mt-4 space-y-4">
+          <div className="mt-4 grid gap-x-8 gap-y-4 lg:grid-cols-2">
             <Bar label="Geleerde woorden" {...totals.words} />
-            <Bar label="Beheerste flipcards" {...totals.flashcards} />
-            <Bar label="Begrepen zinnen" {...totals.sentences} tone="bg-accent" />
-            <Bar label="Begrepen dialoogregels" {...totals.dialogues} tone="bg-accent" />
+            <Bar label="Geleerde flipcards" {...totals.flashcards} />
+            <Bar label="Geleerde zinnen" {...totals.sentences} tone="bg-accent" />
+            <Bar label="Geleerde dialoogregels" {...totals.dialogues} tone="bg-accent" />
           </div>
         </section>
       </div>

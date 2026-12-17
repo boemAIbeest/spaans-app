@@ -11,7 +11,7 @@ import { closeSession, openSession } from '../../lib/route.js';
 import { toCard } from '../../lib/session.js';
 import { shuffle } from '../../lib/text.js';
 
-const SELECTIONS = [['all', 'Alle kaarten'], ['todo', 'Alleen nog niet geleerd'], ['difficult', 'Alleen gemarkeerd als moeilijk']];
+const SELECTIONS = [['all', 'Alle kaarten'], ['todo', 'Alleen nog niet beheerst'], ['struggle', 'Alleen struikelblokken']];
 const DIRECTIONS = [{ id: 'es-nl', label: 'Spaans → Nederlands' }, { id: 'nl-es', label: 'Nederlands → Spaans' }];
 
 function Direction() {
@@ -29,7 +29,7 @@ export default function FlashcardDeck({ module, session }) {
   const cards = useMemo(() => {
     const { items } = progress.get();
     const list = module.flashcards
-      .filter((c) => selection === 'all' || (selection === 'todo' ? statusOf(items, c.id) !== 'learned' : statusOf(items, c.id) === 'difficult'))
+      .filter((c) => selection === 'all' || (selection === 'todo' ? statusOf(items, c.id) !== 'mastered' : statusOf(items, c.id) === 'struggle'))
       .map((c) => toCard(c, 'flashcards'));
     return mixed ? shuffle(list) : list;
   }, [module, selection, mixed, round, session]); // eslint-disable-line react-hooks/exhaustive-deps -- een nieuwe ronde of sessie kiest opnieuw
@@ -44,11 +44,11 @@ export default function FlashcardDeck({ module, session }) {
     );
 
   return (
-    <SetupPanel icon={Layers} title="Flipcards" text="Draai een kaart om en zeg hoe goed je hem kende. De app bepaalt wanneer hij terugkomt."
+    <SetupPanel icon={Layers} title="Flipcards" text="Draai een kaart om en kijk of je het wist. Wat je nog wilt oefenen, komt een paar kaarten later terug."
       action={cards.length
         ? <TactileButton className="btn-primary min-h-14 w-full text-lg" onClick={openSession}><Play className="size-5 fill-current" aria-hidden /> Start met {cards.length} {cards.length === 1 ? 'kaart' : 'kaarten'}</TactileButton>
         : <div className="rounded-2xl bg-sunken p-4 text-center">
-            <p>{selection === 'difficult' ? 'Je hebt geen kaarten als moeilijk gemarkeerd.' : 'Je kent alle kaarten van deze module.'}</p>
+            <p>{selection === 'struggle' ? 'Je hebt geen struikelblokken in deze stapel.' : 'Je beheerst alle kaarten van deze module.'}</p>
             <TactileButton className="btn-plain mt-3" onClick={() => { setSelection('all'); closeSession(); }}>Alle kaarten oefenen</TactileButton>
           </div>}>
       <Direction />

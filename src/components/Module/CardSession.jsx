@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useTransform } from 'framer-motion';
-import { Lightbulb, RotateCw, Volume2 } from 'lucide-react';
+import { Check, Lightbulb, RotateCcw, RotateCw, Volume2 } from 'lucide-react';
 import FocusShell, { SessionDone, Stage, ThumbZone } from '../Layout/FocusShell.jsx';
 import { ItemWaveform } from '../ui/AudioWaveform.jsx';
 import TactileButton from '../ui/TactileButton.jsx';
 import { FLIP, SPRING } from '../ui/motion.js';
-import { GradeBar, Key, useKeys, VoiceNotice } from '../ui.jsx';
-import { player } from '../../hooks/useAudioPlayer.js';
+import { Key, useKeys, VoiceNotice } from '../ui.jsx';
+import { player, SLOW_RATE } from '../../hooks/useAudioPlayer.js';
 import { progress } from '../../hooks/useProgress.js';
-import { advanceQueue } from '../../lib/session.js';
 
 const SWIPE = 90; // zo ver moet je vegen voordat het telt
 const ELASTIC = 0.65; // de kaart loopt iets achter op je vinger
@@ -24,7 +23,7 @@ function Face({ card, side, back, flipped, hint, onHint }) {
       <p lang={spanish ? 'es' : 'nl'} className={`my-auto py-5 leading-snug text-balance ${spanish ? 'font-display font-medium' : 'font-semibold'} ${textSize(card[side])}`}>{card[side]}</p>
       {spanish && (
         <TactileButton className="btn bg-cream/15 hover:bg-cream/25" onClick={(e) => { e.stopPropagation(); player.play(card); }}>
-          <Volume2 className="size-5" aria-hidden /> Luister <ItemWaveform id={card.id} bars={5} className="h-5 text-cream" /> <Key>R</Key>
+          <Volume2 className="size-5" aria-hidden /> Luister <ItemWaveform id={card.id} bars={5} className="h-5 text-cream" /> <Key>Spatie</Key>
         </TactileButton>
       )}
       {back && <p className={`mt-5 max-w-prose ${spanish ? 'text-cream/90' : 'text-muted'}`}>{card.explanation}</p>}
@@ -70,7 +69,7 @@ function TopCard({ card, front, back, flipped, hint, onHint, onFlip, onSwipe }) 
       </div>
       {flipped && (
         <>
-          <motion.div style={{ opacity: good }} className="pointer-events-none absolute inset-0 rounded-[2rem] shadow-[0_0_0_4px_var(--good),0_0_44px_var(--good)]" aria-hidden><span className="absolute top-5 left-5 rounded-full bg-good-soft px-4 py-2 font-bold text-good">Goed</span></motion.div>
+          <motion.div style={{ opacity: good }} className="pointer-events-none absolute inset-0 rounded-[2rem] shadow-[0_0_0_4px_var(--good),0_0_44px_var(--good)]" aria-hidden><span className="absolute top-5 left-5 rounded-full bg-good-soft px-4 py-2 font-bold text-good">Ik wist dit</span></motion.div>
           <motion.div style={{ opacity: again }} className="pointer-events-none absolute inset-0 rounded-[2rem] shadow-[0_0_0_4px_var(--bad),0_0_44px_var(--bad)]" aria-hidden><span className="absolute top-5 right-5 rounded-full bg-bad-soft px-4 py-2 font-bold text-bad">Nog oefenen</span></motion.div>
         </>
       )}
@@ -79,98 +78,97 @@ function TopCard({ card, front, back, flipped, hint, onHint, onFlip, onSwipe }) 
 }
 
 /**
- * Stapel flipcards met beoordeling. `turn` is het volgnummer van de beurt; `left` hoeveel kaarten er nog liggen
- * (de twee daarachter zie je als rand). `announce` speelt het Spaans meteen af.
+ * Stapel flipcards. `turn` is het volgnummer van de beurt; `left` hoeveel kaarten er nog liggen
+ * (de twee daarachter zie je als rand). onAnswer krijgt true (ik wist dit) of false (nog oefenen).
  */
-export function FlipCard({ card, turn = 0, left = 1, direction, autoplay, announce, onGrade, children }) {
+function FlipCard({ card, turn, left, direction, autoplay, onAnswer }) {
   const [view, setView] = useState({ turn, flipped: false, hint: false });
   const [exitTo, setExitTo] = useState(1);
   const { flipped, hint } = view.turn === turn ? view : { flipped: false, hint: false };
-  const graded = useRef(-1);
+  const answered = useRef(-1);
   const front = direction === 'es-nl' ? 'es' : 'nl';
   const back = front === 'es' ? 'nl' : 'es';
   const spanishVisible = (front === 'es') !== flipped;
 
   useEffect(() => {
-    if (announce && autoplay && front === 'es') player.play(card);
+    if (autoplay && front === 'es') player.play(card);
   }, [turn]); // eslint-disable-line react-hooks/exhaustive-deps -- alleen bij het verschijnen van de kaart
 
   const flip = () => {
     if (autoplay && !spanishVisible) player.play(card);
     setView({ turn, flipped: !flipped, hint });
   };
-  const grade = (g) => {
-    if (!flipped || graded.current === turn) return; // nooit twee keer dezelfde beurt
-    graded.current = turn;
-    setExitTo(g === 'again' ? -1 : 1);
+  const answer = (known) => {
+    if (!flipped || answered.current === turn) return; // nooit twee keer dezelfde beurt
+    answered.current = turn;
+    setExitTo(known ? 1 : -1);
     player.stop();
-    onGrade(g);
+    onAnswer(known);
   };
 
   useKeys({
-    Space: flip,
-    1: () => grade('again'), 2: () => grade('hard'), 3: () => grade('good'), 4: () => grade('easy'),
+    Enter: flip,
+    ArrowLeft: () => answer(false), ArrowRight: () => answer(true),
     // In de richting NL → ES zou de audio vóór het omdraaien het antwoord verklappen.
-    r: () => spanishVisible && player.play(card),
+    Space: () => spanishVisible && player.play(card),
+    'Shift+Space': () => spanishVisible && player.play(card, { rate: SLOW_RATE }),
     h: () => !flipped && setView({ turn, flipped, hint: true }),
   });
 
   return (
     <>
       <Stage>
-        {children}
         <div className="grid pb-7">
           {[2, 1].filter((n) => n < left).map((n) => (
             <div key={n} aria-hidden className="rounded-[2rem] border border-line bg-surface shadow-card [grid-area:1/1]" style={{ transformOrigin: 'bottom', transform: `translateY(${n * 12}px) scale(${1 - n * 0.05})`, opacity: n === 1 ? 0.95 : 0.7 }} />
           ))}
           <AnimatePresence custom={exitTo} initial={false}>
             <TopCard key={`${turn}-${direction}`} card={card} front={front} back={back} flipped={flipped} hint={hint}
-              onHint={() => setView({ turn, flipped, hint: true })} onFlip={flip} onSwipe={(dx) => (flipped ? grade(dx > 0 ? 'good' : 'again') : flip())} />
+              onHint={() => setView({ turn, flipped, hint: true })} onFlip={flip} onSwipe={(dx) => (flipped ? answer(dx > 0) : flip())} />
           </AnimatePresence>
         </div>
         <p className="sr-only" aria-live="polite">{flipped ? `Achterkant: ${card[back]}` : ''}</p>
         <VoiceNotice ids={[card.id]} />
-        <p className="mt-1 text-center text-sm text-muted pointer-fine:hidden">{flipped ? 'Veeg naar rechts voor Goed, naar links voor Nog oefenen' : 'Tik of veeg om de kaart om te draaien'}</p>
+        <p className="mt-1 text-center text-sm text-muted pointer-fine:hidden">{flipped ? 'Veeg naar rechts als je het wist, naar links om nog te oefenen' : 'Tik of veeg om de kaart om te draaien'}</p>
       </Stage>
       <ThumbZone>
         {flipped
-          ? <div className="enter"><GradeBar id={card.id} onGrade={grade} /></div>
-          : <TactileButton className="btn-primary min-h-16 w-full text-lg" onClick={flip}><RotateCw className="size-5" aria-hidden /> Draai om <Key>Spatie</Key></TactileButton>}
+          ? (
+            <div className="enter grid grid-cols-2 gap-3">
+              <TactileButton className="btn-plain min-h-16 px-3 text-base sm:text-lg" onClick={() => answer(false)}><RotateCcw className="size-5 shrink-0" aria-hidden /> Nog oefenen <Key>←</Key></TactileButton>
+              <TactileButton className="btn-primary min-h-16 px-3 text-base sm:text-lg" onClick={() => answer(true)}><Check className="size-5 shrink-0" aria-hidden /> Ik wist dit <Key>→</Key></TactileButton>
+            </div>
+          )
+          : <TactileButton className="btn-primary min-h-16 w-full text-lg" onClick={flip}><RotateCw className="size-5" aria-hidden /> Draai om <Key>Enter</Key></TactileButton>}
       </ThumbZone>
     </>
   );
 }
 
-/** Houdt de wachtrij van een sessie bij: 'opnieuw' komt drie plekken verderop terug. */
-export function useSessionQueue(ids) {
+/** Een stapel flipcards in de focusmodus. Wat je nog wilt oefenen komt drie kaarten later terug. Nieuwe `key` = opnieuw beginnen. */
+export default function CardSession({ label, cards, direction, autoplay, options, actions }) {
+  const [ids] = useState(() => cards.map((c) => c.id));
   const [queue, setQueue] = useState(ids);
   const [turn, setTurn] = useState(0);
   const [missed, setMissed] = useState(() => new Set());
-  const grade = (g) => {
-    progress.grade(queue[0], g);
-    if (g === 'again') setMissed(new Set(missed).add(queue[0]));
-    setQueue(advanceQueue(queue, g));
+  const card = cards.find((c) => c.id === queue[0]);
+  const done = ids.length - queue.length;
+  const onAnswer = (known) => {
+    const [id, ...rest] = queue;
+    progress.flip(id, known);
+    if (!known) setMissed(new Set(missed).add(id));
+    setQueue(known ? rest : [...rest.slice(0, 3), id, ...rest.slice(3)]);
     setTurn(turn + 1);
   };
-  return { current: queue[0], left: queue.length, done: ids.length - queue.length, turn, missed: missed.size, grade };
-}
-
-export const QueueDone = ({ count, missed, noun, actions }) => (
-  <SessionDone score={count ? (count - missed) / count : 1} actions={actions}>
-    <p>Je hebt {count} {noun[count === 1 ? 0 : 1]} afgerond{missed ? `, waarvan ${missed} na extra herhaling.` : ', allemaal in één keer.'}</p>
-  </SessionDone>
-);
-
-/** Een stapel flipcards in de focusmodus. Geef een nieuwe `key` mee om opnieuw te beginnen. */
-export default function CardSession({ label, cards, direction, autoplay, options, actions }) {
-  const [ids] = useState(() => cards.map((c) => c.id));
-  const session = useSessionQueue(ids);
-  const card = cards.find((c) => c.id === session.current);
   return (
-    <FocusShell label={label} pos={session.done + 1} done={session.done} total={ids.length} step={session.turn} autoplay options={options}>
+    <FocusShell label={label} pos={done + 1} done={done} total={ids.length} step={turn} autoplay options={options}>
       {card
-        ? <FlipCard card={card} turn={session.turn} left={session.left} direction={direction} autoplay={autoplay} announce onGrade={session.grade} />
-        : <QueueDone count={ids.length} missed={session.missed} noun={['kaart', 'kaarten']} actions={actions} />}
+        ? <FlipCard card={card} turn={turn} left={queue.length} direction={direction} autoplay={autoplay} onAnswer={onAnswer} />
+        : (
+          <SessionDone score={ids.length ? (ids.length - missed.size) / ids.length : 1} actions={actions}>
+            <p>Je hebt {ids.length} {ids.length === 1 ? 'kaart' : 'kaarten'} afgerond{missed.size ? `, waarvan ${missed.size} na extra herhaling.` : ', allemaal in één keer.'}</p>
+          </SessionDone>
+        )}
     </FocusShell>
   );
 }

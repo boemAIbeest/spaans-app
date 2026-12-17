@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-// Adressen: #/beginner, #/beginner/oefenen, #/beginner/modules, #/beginner/voortgang, #/beginner/<module>/<tab>
+// Adressen: #/beginner, #/beginner/oefenen, #/beginner/struikelblokken, #/beginner/modules, #/beginner/voortgang, #/beginner/<module>/<tab>
 // en #/beginner/<module>/<tab>/sessie voor de focusmodus. Omdat die een eigen adres heeft, sluit de
 // terugknop van de telefoon eerst de oefening en pas daarna de module.
 
@@ -17,6 +17,9 @@ export function useRoute() {
   const [, , page, tab, extra] = hash.split('/');
   return { level: 'beginner', page: page || null, tab: tab || 'woorden', session: extra === SESSION };
 }
+
+/** Pagina's die zelf een oefensessie zijn, zonder kop en menu. */
+export const PRACTICE = ['oefenen', 'struikelblokken'];
 
 export const inSession = () => window.location.hash.endsWith(`/${SESSION}`);
 

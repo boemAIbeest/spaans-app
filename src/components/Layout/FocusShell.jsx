@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { Check, SlidersHorizontal, X } from 'lucide-react';
 import Collapse from '../ui/Collapse.jsx';
@@ -11,6 +12,35 @@ import { closeSession } from '../../lib/route.js';
 
 const iconButton = 'grid size-12 shrink-0 place-items-center rounded-full transition-colors hover:bg-sunken';
 
+const FooterSlot = createContext(null);
+
+/** Zet iets in de vaste balk onderaan de focusmodus, los van de oefening die nog kan in- of uitschuiven. */
+export function ShellFooter({ children }) {
+  const slot = useContext(FooterSlot);
+  return slot && createPortal(children, slot);
+}
+
+/** Houdt in --kb bij hoe hoog het schermtoetsenbord is, zodat de knoppen erboven blijven staan. */
+function useKeyboardInset() {
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!view) return undefined;
+    const root = document.documentElement;
+    const update = () => {
+      const covered = view.scale > 1.01 ? 0 : root.clientHeight - view.height - view.offsetTop;
+      root.style.setProperty('--kb', `${covered > 80 ? Math.round(covered) : 0}px`); // kleine verschillen komen van de adresbalk
+    };
+    update();
+    view.addEventListener('resize', update);
+    view.addEventListener('scroll', update);
+    return () => {
+      view.removeEventListener('resize', update);
+      view.removeEventListener('scroll', update);
+      root.style.removeProperty('--kb');
+    };
+  }, []);
+}
+
 /**
  * Focusmodus: alleen een sluitkruis, een voortgangsbalk met teller en de oefening zelf.
  * `pos` is de hoeveelste oefening je doet (vanaf 1), `done` hoeveel er af zijn. Snelheid en stem zitten achter het schuifjes-knopje.
@@ -18,7 +48,9 @@ const iconButton = 'grid size-12 shrink-0 place-items-center rounded-full transi
  */
 export default function FocusShell({ label, pos, done = pos - 1, total, step = pos, closeHref, autoplay = false, voice = true, options, children }) {
   const [open, setOpen] = useState(false);
+  const [slot, setSlot] = useState(null);
   const { settings, set } = useProgress();
+  useKeyboardInset();
   useEffect(() => { window.scrollTo(0, 0); }, [step]);
   return (
     <div className="flex min-h-dvh flex-col">
@@ -30,7 +62,7 @@ export default function FocusShell({ label, pos, done = pos - 1, total, step = p
             <motion.div className="h-full rounded-full bg-brand" initial={false} animate={{ width: `${total ? (done / total) * 100 : 0}%` }} transition={{ ...SPRING, stiffness: 140 }} />
           </div>
           <p className="min-w-12 text-center text-sm font-semibold text-muted tabular-nums" aria-live="polite">{Math.min(Math.max(pos, 1), total)} / {total}</p>
-          <TactileButton className={`${iconButton} ${open ? 'bg-brand-soft text-brand' : ''}`} aria-label="Snelheid en stem" aria-expanded={open} data-eigen-toets onClick={() => setOpen(!open)}><SlidersHorizontal className="size-5" aria-hidden /></TactileButton>
+          <TactileButton className={`${iconButton} ${open ? 'bg-brand-soft text-brand' : ''}`} aria-label="Snelheid en stem" aria-expanded={open} onClick={() => setOpen(!open)}><SlidersHorizontal className="size-5" aria-hidden /></TactileButton>
         </div>
         <div className="mx-auto max-w-3xl px-4">
           <Collapse open={open} className="grid gap-3 pb-4 sm:grid-cols-2">
@@ -41,7 +73,8 @@ export default function FocusShell({ label, pos, done = pos - 1, total, step = p
           </Collapse>
         </div>
       </header>
-      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4">{children}</div>
+      <FooterSlot value={slot}><div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4">{children}</div></FooterSlot>
+      <div ref={setSlot} className="sticky bottom-[var(--kb,0px)] z-20 mx-auto w-full max-w-3xl" />
     </div>
   );
 }
@@ -51,7 +84,7 @@ export const Stage = ({ className = '', ...props }) => <div className={`my-auto 
 
 /** Vaste plek voor de knoppen: onderaan, waar je duim is. */
 export const ThumbZone = ({ className = '', children }) => (
-  <div className={`sticky bottom-0 z-10 -mx-4 bg-linear-to-t from-bg from-80% to-transparent px-4 pt-6 pb-[calc(env(safe-area-inset-bottom)+1rem)] ${className}`}>{children}</div>
+  <div className={`sticky bottom-[var(--kb,0px)] z-10 -mx-4 bg-linear-to-t from-bg from-80% to-transparent px-4 pt-6 pb-[calc(env(safe-area-inset-bottom)+1rem)] ${className}`}>{children}</div>
 );
 
 /** Afsluiting van een sessie. */

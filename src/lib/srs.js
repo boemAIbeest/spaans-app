@@ -1,16 +1,17 @@
-// Gespreide herhaling volgens SM-2 (zoals Anki), zonder React of opslag. Getest in tests/learning.test.js.
+// Leermotor zonder zelfbeoordeling: de app leidt uit je antwoord af hoe goed iets zit. Zonder React of opslag.
+// Getest in tests/srs.test.js.
 //
-// Per item: repetitions, intervalDays, easeFactor, nextReviewDate, lastReviewedDate, lapses,
-// plus seen (aantal beoordelingen), firstSeenDate (voor de daglimiet) en lastGrade (voor de filters).
+// Per item: difficulty (1-10), stabilityDays (interval), masteryStage (0-4), consecutiveErrors, cleanStreak,
+// totalLapses, isStruggle, redo (vandaag nog rechtzetten), history (laatste 5), nextReviewDate, lastReviewedDate,
+// firstSeenDate (voor de daglimiet) en seen (aantal beurten).
 
-export const GRADES = ['again', 'hard', 'good', 'easy'];
-export const START_EASE = 2.5;
-export const MIN_EASE = 1.3;
-const GOOD_STEPS = [1, 3, 7];
-const EASY_STEPS = [4, 7, 14];
-const MAX_INTERVAL = 365;
-const AGAIN_MS = 10 * 60 * 1000;
-const DAY_MS = 86400000;
+export const START_DIFFICULTY = 5;
+export const MAX_STAGE = 4;
+export const MAX_INTERVAL = 365;
+export const HISTORY = 5;
+export const MAX_RESPONSE_MS = 25000;
+const FRICTION = 1.4;
+const SLOW_FACTOR = 2.5;
 
 export function dayStart(now, offset = 0) {
   const d = new Date(now);
@@ -25,107 +26,127 @@ export function dayKey(now) {
 }
 
 const iso = (ms) => new Date(ms).toISOString();
-const ease = (x) => Math.max(MIN_EASE, Math.round(x * 100) / 100);
-const clamp = (days) => Math.min(MAX_INTERVAL, Math.max(1, Math.round(days)));
+const round1 = (x) => Math.round(x * 10) / 10;
+const harder = (d, step) => round1(Math.min(10, Math.max(1, d + step)));
+const isToday = (date, now) => !!date && dayKey(date) === dayKey(now);
+
+export const newRecord = (now) => ({
+  difficulty: START_DIFFICULTY, stabilityDays: 0, masteryStage: 0, consecutiveErrors: 0, cleanStreak: 0, totalLapses: 0,
+  isStruggle: false, redo: false, history: [], nextReviewDate: iso(now), lastReviewedDate: null, firstSeenDate: iso(now), seen: 0,
+});
 
 /** Aan de beurt = de herhaaldatum valt vandaag of eerder. */
-export const isDue = (item, now) => !!item && Date.parse(item.nextReviewDate) < dayStart(now, 1);
+export const isDue = (record, now) => !!record && Date.parse(record.nextReviewDate) < dayStart(now, 1);
 
-/** new | learning | difficult | learned: afgeleid uit het herhaalschema. */
-export function statusOf(item) {
-  if (!item) return 'new';
-  if (item.lastGrade === 'again' || item.lastGrade === 'hard') return 'difficult';
-  return item.repetitions > 0 ? 'learned' : 'learning';
+/** Beheerst = minstens één keer vlot zelf getypt (niveau 4). */
+export function statusOf(record) {
+  if (!record) return 'new';
+  if (record.isStruggle) return 'struggle';
+  return record.masteryStage >= MAX_STAGE ? 'mastered' : 'learning';
 }
 
+/** Geleerd = minstens één keer vlot goed, en geen struikelblok of openstaande fout. */
+export const isLearned = (record) => !!record && record.masteryStage >= 1 && !record.isStruggle && !record.redo;
+
+/** Niveau van de oefening: bij een struikelblok een trede makkelijker. */
+export const presentStage = (record) => (record ? Math.max(0, record.masteryStage - (record.isStruggle ? 1 : 0)) : 0);
+
+/** Zo lang mag een antwoord normaal duren. `length`: tekens, en bij blokjes het aantal blokjes. */
+export function expectedMs(mode, length) {
+  if (mode === 'tiles') return 3000 + 1600 * length;
+  return mode === 'typing' ? 3000 + 450 * length : 4000 + 50 * length;
+}
+
+/** clean = vlot goed, friction = goed met moeite, wrong = fout. Alleen traag zijn is nooit fout. */
+export function classify(a) {
+  if (!a.isCorrect || a.wrongAttemptsInTurn > 1) return 'wrong';
+  const slow = Math.min(a.responseTimeMs ?? 0, MAX_RESPONSE_MS) > SLOW_FACTOR * expectedMs(a.mode, a.length ?? 0);
+  return a.wrongAttemptsInTurn > 0 || a.hintsUsed > 0 || a.slowAudioReplays > 1 || slow ? 'friction' : 'clean';
+}
+
+/** Volgend interval na een vlot antwoord: 1, 4, 11, 28, 69 dagen. Moeilijke items groeien langzamer. */
+export function growInterval(days, difficulty) {
+  if (days < 1) return 1;
+  const growth = (1.4 * days + 1.6) * (1 - 0.08 * (difficulty - START_DIFFICULTY));
+  return Math.min(MAX_INTERVAL, Math.max(days + 1, Math.round(days + growth)));
+}
+const stretch = (days) => Math.min(MAX_INTERVAL, Math.max(1, Math.round(days * FRICTION)));
+
+const remember = (record, outcome, stage, now) => [...record.history, { at: iso(now), outcome, stage }].slice(-HISTORY);
+
 /**
- * Verwerkt een beoordeling. Naast de vier knoppen bestaat 'seen': herkend in de quiz,
- * maar nog niet zelf geproduceerd. Dat telt niet als een herhaling.
+ * Verwerkt één beurt. Interval en niveau stijgen alleen als het item nieuw of aan de beurt is: vijf keer
+ * goed op één dag is geen vijf weken onthouden. Een herkansing zet alleen de fout van vandaag recht.
  */
-export function schedule(item, grade, now) {
-  const prev = item ?? { repetitions: 0, intervalDays: 0, easeFactor: START_EASE, lapses: 0, seen: 0, firstSeenDate: iso(now), lastGrade: null };
-  const next = { ...prev, seen: prev.seen + 1, lastReviewedDate: iso(now), lastGrade: grade };
-  const plan = (days) => ({ ...next, intervalDays: days, nextReviewDate: iso(dayStart(now, days)) });
-  const early = prev.repetitions > 0 && !isDue(prev, now);
+export function gradeAttempt(record, attempt, now) {
+  const prev = record ?? newRecord(now);
+  const outcome = classify(attempt);
+  const tier = attempt.tier ?? prev.masteryStage;
+  const redeeming = prev.redo && (!!attempt.redemption || isToday(prev.lastReviewedDate, now));
+  const counts = !redeeming && !attempt.micro && (!record || isDue(prev, now));
+  const next = { ...prev, seen: prev.seen + 1, lastReviewedDate: iso(now), firstSeenDate: prev.firstSeenDate };
+  const plan = (days) => { next.stabilityDays = days; next.nextReviewDate = iso(dayStart(now, days)); };
 
-  if (grade === 'again')
-    return { ...next, repetitions: 0, intervalDays: 1, nextReviewDate: iso(now + AGAIN_MS), lapses: prev.lapses + (prev.repetitions > 0 ? 1 : 0) };
-
-  if (grade === 'seen') {
-    if (prev.repetitions > 0) return { ...next, lastGrade: prev.lastGrade };
-    return { ...plan(1), lastGrade: statusOf(item) === 'difficult' ? prev.lastGrade : 'seen' };
+  if (redeeming && outcome !== 'wrong') {
+    // Met een hint goed is nog niet rechtgezet.
+    if (!attempt.hintsUsed) { next.redo = false; next.nextReviewDate = iso(dayStart(now, 1)); }
+    next.cleanStreak = outcome === 'clean' ? prev.cleanStreak + 1 : 0;
+    if (next.cleanStreak >= 3) next.isStruggle = false;
+    return { record: next, outcome, struggleStarted: false, struggleCleared: prev.isStruggle && !next.isStruggle, stageUp: false };
   }
 
-  if (grade === 'hard') {
-    next.easeFactor = ease(prev.easeFactor - 0.15);
-    return plan(early || prev.repetitions === 0 ? 1 : clamp(prev.intervalDays * 1.2));
+  next.history = remember(prev, outcome, tier, now);
+  if (outcome === 'wrong') {
+    next.consecutiveErrors = prev.consecutiveErrors + 1;
+    next.cleanStreak = 0;
+    if (!redeeming) {
+      if (prev.stabilityDays > 0 && !prev.redo) next.totalLapses = prev.totalLapses + 1;
+      next.difficulty = harder(prev.difficulty, 1);
+      next.masteryStage = Math.max(0, prev.masteryStage - 1);
+      next.stabilityDays = 1;
+    }
+    next.redo = true;
+    next.nextReviewDate = iso(now); // blijft vandaag staan, ook als je de sessie afbreekt
+  } else {
+    next.consecutiveErrors = 0;
+    next.cleanStreak = outcome === 'clean' ? prev.cleanStreak + 1 : 0;
+    if (counts) {
+      next.redo = false;
+      if (outcome === 'friction') {
+        plan(stretch(prev.stabilityDays));
+        next.difficulty = harder(prev.difficulty, 0.5);
+      } else if (tier < prev.masteryStage) {
+        plan(stretch(prev.stabilityDays)); // makkelijkere vorm dan je aankunt: geen bewijs voor een hoger niveau
+      } else {
+        plan(growInterval(prev.stabilityDays, prev.difficulty));
+        next.difficulty = harder(prev.difficulty, -0.1);
+        next.masteryStage = Math.min(MAX_STAGE, prev.masteryStage + 1);
+      }
+    }
   }
 
-  // Extra oefenen vóór de herhaaldatum mag, maar schuift het schema niet op: anders lijkt
-  // vijf keer op één dag goed hetzelfde als vijf weken onthouden.
-  if (early) return next;
-
-  // De eerste herhalingen volgen vaste stappen. Is het interval al langer (na 'makkelijk'), dan telt de easeFactor.
-  const step = (steps, factor) => {
-    const fixed = steps[prev.repetitions] ?? 0;
-    if (prev.repetitions === 0) return fixed;
-    return clamp(fixed > prev.intervalDays ? fixed : Math.max(prev.intervalDays * factor, prev.intervalDays + 1));
+  if (outcome === 'wrong' && (next.consecutiveErrors >= 2 || next.history.filter((h) => h.outcome === 'wrong').length >= 3)) next.isStruggle = true;
+  if (next.cleanStreak >= 3) next.isStruggle = false;
+  return {
+    record: next, outcome,
+    struggleStarted: next.isStruggle && !prev.isStruggle,
+    struggleCleared: !next.isStruggle && prev.isStruggle,
+    stageUp: next.masteryStage > prev.masteryStage,
   };
-  const good = step(GOOD_STEPS, prev.easeFactor);
-  next.repetitions = prev.repetitions + 1;
-  if (grade === 'good') return plan(good);
-  next.easeFactor = ease(prev.easeFactor + 0.15);
-  return plan(clamp(Math.max(step(EASY_STEPS, next.easeFactor * 1.3), good + 1)));
+}
+
+/** Losse flipcard: 'Ik wist dit' of 'Nog oefenen'. Dat zeg je zelf, dus het niveau verandert er nooit door. */
+export function flipRecord(record, known, now) {
+  const prev = record ?? newRecord(now);
+  const next = { ...prev, seen: prev.seen + 1, lastReviewedDate: iso(now) };
+  if (!known) return { ...next, nextReviewDate: iso(now) };
+  if (prev.redo || (record && !isDue(prev, now))) return next;
+  const days = stretch(prev.stabilityDays);
+  return { ...next, stabilityDays: days, nextReviewDate: iso(dayStart(now, days)) };
 }
 
 export function formatInterval(days) {
   if (days < 30) return `${days} ${days === 1 ? 'dag' : 'dagen'}`;
   if (days < 360) return `${(days / 30.4).toLocaleString('nl-NL', { maximumFractionDigits: 1 })} mnd`;
   return `${(days / 365).toLocaleString('nl-NL', { maximumFractionDigits: 1 })} jaar`;
-}
-
-/** Wat er met het item gebeurt per knop, voor de live voorvertoning. */
-export function previewIntervals(item, now) {
-  return Object.fromEntries(GRADES.map((g) => {
-    if (g === 'again') return [g, '< 10 min'];
-    const days = Math.round((Date.parse(schedule(item, g, now).nextReviewDate) - dayStart(now)) / DAY_MS);
-    return [g, formatInterval(Math.max(1, days))];
-  }));
-}
-
-const V1_INTERVALS = [0, 1, 3, 7, 14, 30, 60];
-const number = (x, fallback) => (Number.isFinite(x) ? x : fallback);
-const date = (x) => (typeof x === 'string' && Number.isFinite(Date.parse(x)) ? x : null);
-
-/** Zet één opgeslagen item om naar SM-2. Herkent het oude formaat (status/box/due). Geeft null bij onbruikbare data. */
-export function migrateItem(x) {
-  if (x === null || typeof x !== 'object') return null;
-  if (date(x.nextReviewDate)) {
-    return {
-      repetitions: Math.max(0, Math.round(number(x.repetitions, 0))),
-      intervalDays: Math.min(MAX_INTERVAL, Math.max(0, number(x.intervalDays, 1))),
-      easeFactor: ease(number(x.easeFactor, START_EASE)),
-      nextReviewDate: x.nextReviewDate,
-      lastReviewedDate: date(x.lastReviewedDate),
-      lapses: Math.max(0, number(x.lapses, 0)),
-      seen: Math.max(0, number(x.seen, 0)),
-      firstSeenDate: date(x.firstSeenDate),
-      lastGrade: [...GRADES, 'seen'].includes(x.lastGrade) ? x.lastGrade : null,
-    };
-  }
-  if (!['learning', 'difficult', 'learned'].includes(x.status)) return null;
-  const learned = x.status === 'learned';
-  const box = Math.min(6, Math.max(0, Math.round(number(x.box, 0))));
-  const updated = number(x.updated, 0);
-  return {
-    repetitions: learned ? Math.max(1, box) : 0,
-    intervalDays: learned ? V1_INTERVALS[Math.max(1, box)] : 1,
-    easeFactor: START_EASE,
-    nextReviewDate: iso(number(x.due, updated)),
-    lastReviewedDate: updated ? iso(updated) : null,
-    lapses: Math.max(0, number(x.lapses, 0)),
-    seen: Math.max(1, number(x.seen, 1)),
-    firstSeenDate: null, // onbekend in het oude formaat, telt dus niet mee voor de daglimiet van vandaag
-    lastGrade: learned ? 'good' : x.status === 'difficult' ? 'again' : 'seen',
-  };
 }

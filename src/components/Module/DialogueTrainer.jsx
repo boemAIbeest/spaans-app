@@ -6,8 +6,8 @@ import AnimatedTabs from '../ui/AnimatedTabs.jsx';
 import { ItemWaveform } from '../ui/AudioWaveform.jsx';
 import Collapse from '../ui/Collapse.jsx';
 import TactileButton from '../ui/TactileButton.jsx';
-import { GradeBar, Toggle, useKeys, VoiceNotice } from '../ui.jsx';
-import { player, useAudioPlayer } from '../../hooks/useAudioPlayer.js';
+import { Key, Toggle, useKeys, VoiceNotice } from '../ui.jsx';
+import { player, SLOW_RATE, useAudioPlayer } from '../../hooks/useAudioPlayer.js';
 import { progress } from '../../hooks/useProgress.js';
 import { closeSession, openSession } from '../../lib/route.js';
 import { lineAudio } from '../../lib/session.js';
@@ -225,13 +225,12 @@ function LineDetail({ line, onPlay, onSlow }) {
     <div id={`${line.lineId}-detail`} className="mt-2 space-y-3 rounded-3xl border border-line bg-surface p-4">
       <div className="flex flex-wrap gap-2">
         <TactileButton className="btn-plain" onClick={onPlay}><RotateCcw className="size-5" aria-hidden /> Speel opnieuw</TactileButton>
-        <TactileButton className="btn-plain" onClick={onSlow}><Volume2 className="size-5" aria-hidden /> Langzaam (0,75×)</TactileButton>
+        <TactileButton className="btn-plain" onClick={onSlow}><Volume2 className="size-5" aria-hidden /> Langzaam (0,7×)</TactileButton>
       </div>
       <dl className="space-y-2">
         {line.literalNl && <div><dt className="text-sm text-muted">Woord voor woord</dt><dd>{line.literalNl}</dd></div>}
         {line.grammarNote && <div><dt className="text-sm text-muted">Let op</dt><dd>{line.grammarNote}</dd></div>}
       </dl>
-      <GradeBar compact showKeys={false} id={line.lineId} onGrade={(g) => progress.grade(line.lineId, g)} />
     </div>
   );
 }
@@ -255,7 +254,7 @@ function Session({ dialogue, mode, onNext }) {
 
   const rolePlay = mode === 'rollen';
   const isMine = (line) => rolePlay && line.speaker === role;
-  const pb = useDialoguePlayback({ lines, isMine, onComplete: () => setListened(true) });
+  const pb = useDialoguePlayback({ lines, isMine, onComplete: () => { setListened(true); progress.practise(); } });
 
   const answered = questions.every((q) => answers[q.id] !== undefined);
   const revealed = skipped || (listened && (questions.length === 0 || answered));
@@ -336,7 +335,7 @@ function Session({ dialogue, mode, onNext }) {
                       ) : <span className="mt-1 block text-lg break-words">{line.nl}</span>}
                     </div>
                   ) : (
-                    <button type="button" data-eigen-toets className={`${bubble} min-h-12`} aria-expanded={open} onClick={() => toggleLine(line)}>
+                    <button type="button" className={`${bubble} min-h-12`} aria-expanded={open} onClick={() => toggleLine(line)}>
                       {header}
                       <span lang="es" className="es mt-0.5 block text-xl break-words">{line.es}</span>
                       <Collapse as="span" open={open} className="mt-2 border-t border-current/15 pt-2">{line.nl}</Collapse>
@@ -344,7 +343,7 @@ function Session({ dialogue, mode, onNext }) {
                   )}
                   {isActive && pb.phase === 'beurt' && <Turn key={line.lineId} line={line} ms={pb.turnMs} onHold={pb.hold} onDone={pb.endTurn} />}
                   {isActive && pb.phase === 'controle' && <p className="mt-1 text-sm text-muted" role="status">Zo klinkt het voorbeeld: vergelijk met jouw uitspraak.</p>}
-                  <Collapse open={open}><LineDetail line={line} onPlay={() => playLine(line)} onSlow={() => playLine(line, { rate: 0.75 })} /></Collapse>
+                  <Collapse open={open}><LineDetail line={line} onPlay={() => playLine(line)} onSlow={() => playLine(line, { rate: SLOW_RATE })} /></Collapse>
                 </div>
               </li>
             );
@@ -360,7 +359,7 @@ function Session({ dialogue, mode, onNext }) {
         <VoiceNotice ids={lines.map((l) => l.lineId)} />
         <div className="mt-1 grid auto-cols-fr grid-flow-col gap-2">
           <TactileButton className={`${listened && onNext ? 'btn-plain' : 'btn-primary'} min-h-14`} disabled={!lines.length} onClick={() => (pb.running ? pb.stop() : pb.start())}>
-            {pb.running ? <><Square className="size-5 fill-current" aria-hidden /> Stop</> : <><Play className="size-5 fill-current" aria-hidden /> {listened ? 'Nog een keer' : 'Speel hele dialoog af'}</>}
+            {pb.running ? <><Square className="size-5 fill-current" aria-hidden /> Stop</> : <><Play className="size-5 fill-current" aria-hidden /> {listened ? 'Nog een keer' : 'Speel hele dialoog af'}</>} <Key>Spatie</Key>
           </TactileButton>
           {listened && onNext && <TactileButton className="btn-primary min-h-14" onClick={onNext}>Volgende dialoog</TactileButton>}
         </div>
@@ -383,7 +382,7 @@ export default function DialogueTrainer({ module, session }) {
   if (session) return <Session key={`${dialogue.id}:${mode}`} dialogue={dialogue} mode={mode} onNext={index < dialogues.length - 1 ? () => { window.scrollTo(0, 0); setIndex(index + 1); } : null} />;
 
   return (
-    <SetupPanel icon={MessagesSquare} title="Dialogen" text="Kies hoe je wilt oefenen en tik daarna op een gesprek.">
+    <SetupPanel icon={MessagesSquare} title="Dialogen" text="Kies hoe je wilt oefenen en tik daarna op een gesprek. Dit is vrij oefenen: het verandert niets aan je herhaalschema.">
       <AnimatedTabs stacked label="Oefenvorm" options={MODES} value={mode} onChange={setMode} />
       <ul className="space-y-3">
         {dialogues.map((d, i) => (

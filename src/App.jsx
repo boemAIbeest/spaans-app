@@ -9,7 +9,7 @@ import ModuleWorkspace from './components/Module/ModuleWorkspace.jsx';
 import DailySession from './components/Practice/DailySession.jsx';
 import { ErrorMessage, Loading } from './components/ui.jsx';
 import { loadIndex, loadVoices, useLoad } from './lib/data.js';
-import { useRoute } from './lib/route.js';
+import { PRACTICE, useRoute } from './lib/route.js';
 import { player } from './hooks/useAudioPlayer.js';
 import { useProgress } from './hooks/useProgress.js';
 
@@ -32,7 +32,7 @@ export default function App() {
   useEffect(() => () => player.reset(), [route.page, route.tab, route.session]);
 
   const entry = index?.find((m) => m.slug === route.page);
-  const focus = route.page === 'oefenen' || (route.session && !!entry?.isUnlocked);
+  const focus = PRACTICE.includes(route.page) || (route.session && !!entry?.isUnlocked);
   // Kop en menu wisselen pas als de vorige pagina weg is; anders verspringt die nog tijdens het vervagen.
   const [frame, setFrame] = useState({ page: route.page, focus });
   const latest = useRef(null);
@@ -47,7 +47,7 @@ export default function App() {
   else if (!index) content = <Loading />;
   else if (!route.page) content = <BeginnerHub index={index} />;
   else if (route.page === 'modules') content = <ModuleList index={index} />;
-  else if (route.page === 'oefenen') content = <DailySession index={index} />;
+  else if (PRACTICE.includes(route.page)) content = <DailySession key={route.page} index={index} micro={route.page === 'struikelblokken'} />;
   else if (entry?.isUnlocked) content = <ModuleWorkspace entry={entry} tab={route.tab} session={route.session} />;
   else content = <ErrorMessage>{entry ? 'Deze module is nog vergrendeld.' : 'Deze module bestaat niet.'}</ErrorMessage>;
 
