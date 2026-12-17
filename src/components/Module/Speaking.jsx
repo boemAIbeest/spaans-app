@@ -1,5 +1,8 @@
 import { useRef, useState } from 'react';
 import { Blocks, Check, Keyboard, LoaderCircle, Mic, Play, RotateCcw, Square, TriangleAlert, Voicemail } from 'lucide-react';
+import AnimatedTabs from '../ui/AnimatedTabs.jsx';
+import AudioWaveform from '../ui/AudioWaveform.jsx';
+import TactileButton from '../ui/TactileButton.jsx';
 import { Key } from '../ui.jsx';
 import { useSpeechRecognition } from '../../hooks/useSpeechRecognition.js';
 import { useVoiceRecorder } from '../../hooks/useVoiceRecorder.js';
@@ -27,42 +30,35 @@ export function useSpeaking() {
   return { mode, setMode, speech, rec, notice: mode === 'speak' ? null : speech.error };
 }
 
-export function ModePicker({ mode, setMode, modes }) {
-  return (
-    <div role="group" aria-label="Manier van antwoorden" className="grid auto-cols-fr grid-flow-col gap-1 rounded-xl bg-sunken p-1">
-      {modes.map((id) => {
-        const { label, icon: Icon } = MODES[id];
-        return (
-          <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}
-            className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-sm font-semibold ${mode === id ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'}`}>
-            <Icon className="size-5" aria-hidden /> {label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
+export const ModePicker = ({ mode, setMode, modes }) => (
+  <AnimatedTabs stacked label="Manier van antwoorden" options={modes.map((id) => ({ id, ...MODES[id] }))} value={mode} onChange={setMode} />
+);
 
 export const Notice = ({ children }) => children && (
-  <p className="flex items-start gap-2 rounded-xl bg-warn-soft p-3 text-sm font-medium text-warn" role="alert">
+  <p className="flex items-start gap-2 rounded-2xl bg-warn-soft p-3 text-sm font-medium text-warn" role="alert">
     <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /> {children}
   </p>
 );
 
-/** Grote microfoonknop met live de tekst die je telefoon verstaat. */
+/** Grote microfoonknop met live de tekst die je telefoon verstaat. Rimpels laten zien dat hij luistert. */
 export function SpeechPad({ speech }) {
   const { status, transcript, error, busy } = speech;
   const text = { idle: 'Tik en zeg de zin in het Spaans', starting: 'Microfoon gaat aan', listening: 'Ik luister, praat maar', finishing: 'Even verwerken', done: 'Dit heb ik verstaan' }[status];
   return (
-    <div className="flex flex-col items-center rounded-xl bg-sunken p-4 text-center">
-      <button type="button" aria-label={busy ? 'Stop met luisteren' : 'Begin met praten'} onClick={busy ? speech.stop : speech.start} disabled={status === 'finishing'}
-        className={`grid size-24 place-items-center rounded-full transition active:scale-95 ${busy ? 'bg-la-soft text-la' : 'bg-brand text-on-brand hover:brightness-110'} ${status === 'listening' ? 'animate-pulse' : ''}`}>
-        {status === 'starting' || status === 'finishing' ? <LoaderCircle className="size-10 animate-spin" aria-hidden /> : busy ? <Square className="size-9 fill-current" aria-hidden /> : <Mic className="size-11" aria-hidden />}
-      </button>
-      <p className="mt-3 text-sm font-semibold" role="status">{text}</p>
-      <p lang="es" className="mt-1 min-h-8 text-xl font-bold break-words">{transcript}</p>
+    <div className="flex flex-col items-center px-2 pt-6 text-center">
+      <div className="relative grid size-28 place-items-center">
+        {status === 'listening' && [0, 1, 2].map((i) => (
+          <span key={i} className={`ripple absolute inset-0 rounded-full border-2 ${i % 2 ? 'border-brand bg-brand/10' : 'border-accent bg-accent/10'}`} style={{ animationDelay: `${i * 0.8}s` }} aria-hidden />
+        ))}
+        <TactileButton aria-label={busy ? 'Stop met luisteren' : 'Begin met praten'} onClick={busy ? speech.stop : speech.start} disabled={status === 'finishing'}
+          className={`relative grid size-28 place-items-center rounded-full shadow-float transition-colors ${busy ? 'bg-accent text-bg' : 'bg-brand text-on-brand'}`}>
+          {status === 'starting' || status === 'finishing' ? <LoaderCircle className="size-10 animate-spin" aria-hidden /> : busy ? <Square className="size-9 fill-current" aria-hidden /> : <Mic className="size-11" aria-hidden />}
+        </TactileButton>
+      </div>
+      <p className="mt-6 font-semibold" role="status">{text}</p>
+      <p lang="es" className="es mt-2 min-h-9 text-2xl break-words">{transcript}</p>
       {error && <p className="mt-1 text-sm font-medium text-warn" role="alert">{error}</p>}
-      <p className="mt-2 text-xs text-muted">Voor het herkennen kan je telefoon het geluid naar Google of Apple sturen. Wil je dat niet, kies dan Opnemen of Typen.</p>
+      <p className="mt-3 max-w-prose text-xs text-muted">Voor het herkennen kan je telefoon het geluid naar Google of Apple sturen. Wil je dat niet, kies dan Opnemen of Typen.</p>
     </div>
   );
 }
@@ -73,7 +69,7 @@ const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 export function RecorderPanel({ rec }) {
   const { status, error, seconds, maxSeconds, playing, supported } = rec;
   return (
-    <div className="rounded-xl bg-sunken p-4">
+    <div className="rounded-3xl bg-sunken p-4">
       {!supported ? (
         <p className="flex items-start gap-2 text-sm" role="alert">
           <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warn" aria-hidden />
@@ -82,35 +78,35 @@ export function RecorderPanel({ rec }) {
       ) : (
         <div className="flex flex-wrap items-center gap-3">
           {status === 'idle' && (
-            <button type="button" className="btn-primary min-h-16 w-full text-lg" onClick={rec.start}>
+            <TactileButton className="btn-primary min-h-16 w-full text-lg" onClick={rec.start}>
               <Mic className="size-5" aria-hidden /> Neem op <Key>M</Key>
-            </button>
+            </TactileButton>
           )}
           {status === 'requesting' && (
-            <button type="button" className="btn-plain" disabled>
+            <TactileButton className="btn-plain" disabled>
               <LoaderCircle className="size-5 animate-spin" aria-hidden /> Wachten op toestemming
-            </button>
+            </TactileButton>
           )}
           {status === 'recording' && (
             <>
-              <button type="button" className="btn bg-la-soft text-la hover:brightness-95 dark:hover:brightness-125 min-h-16 flex-1 text-lg" onClick={rec.stop}>
+              <TactileButton className="btn min-h-16 flex-1 border border-current/15 bg-accent-soft text-lg text-accent" onClick={rec.stop}>
                 <Square className="size-5 fill-current" aria-hidden /> Stop <Key>M</Key>
-              </button>
+              </TactileButton>
               <p className="flex items-center gap-2 font-semibold tabular-nums">
-                <span className="size-3 animate-pulse rounded-full bg-la" aria-hidden />
+                <AudioWaveform active bars={5} className="h-6 text-accent" />
                 <span className="sr-only">Je neemt op: </span>{clock(seconds)} <span className="font-normal text-muted">/ {clock(maxSeconds)}</span>
               </p>
             </>
           )}
           {status === 'ready' && (
             <>
-              <button type="button" className="btn-plain" onClick={() => (playing ? rec.stopPlayback() : rec.play())}>
+              <TactileButton className="btn-plain" onClick={() => (playing ? rec.stopPlayback() : rec.play())}>
                 {playing ? <Square className="size-5 fill-current" aria-hidden /> : <Play className="size-5 fill-current" aria-hidden />}
                 {playing ? 'Stop' : 'Beluister je opname'}
-              </button>
-              <button type="button" className="btn-plain" onClick={rec.start}>
+              </TactileButton>
+              <TactileButton className="btn-plain" onClick={rec.start}>
                 <RotateCcw className="size-5" aria-hidden /> Opnieuw opnemen
-              </button>
+              </TactileButton>
               <p className="text-sm text-muted tabular-nums">{clock(seconds)}</p>
             </>
           )}
@@ -143,7 +139,7 @@ export function TypeInput({ text, setText, onEnter }) {
   };
   return (
     <div>
-      <input ref={ref} type="text" lang="es" className="field w-full text-lg" value={text} placeholder="Typ de zin in het Spaans"
+      <input ref={ref} type="text" lang="es" className="field min-h-14 w-full font-display text-xl" value={text} placeholder="Typ de zin in het Spaans"
         aria-label="Jouw Spaanse zin" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="done"
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); onEnter(); } }} />
@@ -151,7 +147,7 @@ export function TypeInput({ text, setText, onEnter }) {
       <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Speciale tekens">
         {ACCENTS.map((c) => (
           // mousedown tegenhouden zodat het tekstveld de focus (en de cursor) behoudt
-          <button key={c} type="button" className="btn-plain w-12 px-0 text-lg" aria-label={`Voeg ${c} in`}
+          <button key={c} type="button" className="btn-plain w-12 px-0 font-display text-xl" aria-label={`Voeg ${c} in`}
             onMouseDown={(e) => e.preventDefault()} onClick={() => insert(c)}>{c}</button>
         ))}
       </div>
@@ -160,9 +156,9 @@ export function TypeInput({ text, setText, onEnter }) {
 }
 
 const WORD_STYLE = {
-  ok: 'text-brand',
+  ok: 'text-good',
   different: 'rounded bg-warn-soft px-1 text-warn underline decoration-wavy underline-offset-4',
-  missing: 'rounded bg-la-soft px-1 text-la underline decoration-dashed underline-offset-4',
+  missing: 'rounded bg-bad-soft px-1 text-bad underline decoration-dashed underline-offset-4',
 };
 
 /** Score en per woord: groen = goed, oranje = je zei iets anders, rood = niet gehoord. */
@@ -173,10 +169,10 @@ export function WordFeedback({ result, input, spoken }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
-        <p className={`flex items-center gap-2 text-lg font-bold ${score === 100 ? 'text-brand' : ''}`} role="status">{score === 100 && <Check className="size-5" aria-hidden />} {title}</p>
-        <p className={`rounded-xl px-3 py-1 font-display text-2xl font-bold tabular-nums ${score >= 80 ? 'bg-brand-soft text-brand' : 'bg-warn-soft text-warn'}`}><span className="sr-only">Score: </span>{score}%</p>
+        <p className={`flex items-center gap-2 text-lg font-bold ${score === 100 ? 'text-good' : ''}`} role="status">{score === 100 && <Check className="size-5" aria-hidden />} {title}</p>
+        <p className={`rounded-2xl px-3 py-1 font-display text-2xl font-semibold tabular-nums ${score >= 80 ? 'bg-good-soft text-good' : 'bg-warn-soft text-warn'}`}><span className="sr-only">Score: </span>{score}%</p>
       </div>
-      <p lang="es" className="text-xl leading-relaxed font-semibold">
+      <p lang="es" className="es text-2xl leading-relaxed">
         {words.map((w, i) => (
           <span key={i}>{i > 0 && ' '}<span className={WORD_STYLE[w.status]}>{w.word}{w.status !== 'ok' && <span lang="nl" className="sr-only"> ({w.status === 'missing' ? 'niet gehoord' : `je zei ${w.heard}`})</span>}</span></span>
         ))}

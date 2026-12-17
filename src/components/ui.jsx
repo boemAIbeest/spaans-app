@@ -1,5 +1,10 @@
 import { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Check, LoaderCircle, TriangleAlert, Volume2 } from 'lucide-react';
+import AnimatedTabs from './ui/AnimatedTabs.jsx';
+import AudioWaveform from './ui/AudioWaveform.jsx';
+import TactileButton from './ui/TactileButton.jsx';
+import { SPRING } from './ui/motion.js';
 import { RANDOM, RATES, useAudioPlayer } from '../hooks/useAudioPlayer.js';
 import { progress, statusOf, useProgress } from '../hooks/useProgress.js';
 import { GRADES, previewIntervals } from '../lib/srs.js';
@@ -16,40 +21,41 @@ export const ErrorMessage = ({ children }) => (
   <div className="panel mx-auto my-12 max-w-xl p-6" role="alert">
     <h1 className="flex items-center gap-2 text-xl font-bold"><TriangleAlert className="size-5 text-warn" aria-hidden /> Dit kan niet worden geladen</h1>
     <p className="mt-2 text-muted">{children}</p>
-    <a href="#/beginner" className="btn-plain mt-4">Naar het overzicht</a>
+    <TactileButton href="#/beginner" className="btn-plain mt-4">Naar het overzicht</TactileButton>
   </div>
 );
 
-export function Bar({ label, learned, total }) {
+export function Bar({ label, learned, total, thin = false, tone = 'bg-brand' }) {
   const pct = total ? Math.round((learned / total) * 100) : 0;
   return (
     <div>
-      <div className="flex justify-between text-sm">
+      <div className={`flex justify-between gap-3 ${thin ? 'text-xs font-medium' : 'text-sm'}`}>
         <span>{label}</span>
         <span className="text-muted tabular-nums">{learned} / {total}</span>
       </div>
-      <div className="mt-1 h-2 overflow-hidden rounded-full bg-sunken" role="progressbar" aria-label={label} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-        <div className="h-full rounded-full bg-brand transition-[width] duration-500" style={{ width: `${pct}%` }} />
+      <div className={`mt-1.5 overflow-hidden rounded-full bg-sunken ${thin ? 'h-1.5' : 'h-2'}`} role="progressbar" aria-label={label} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className={`h-full rounded-full transition-[width] duration-500 ${tone}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
   );
 }
 
-/** Spaanse tekst met gekleurd lidwoord: blauw = mannelijk, roze = vrouwelijk. */
+const ARTICLE = { m: 'bg-brand-soft text-brand', v: 'bg-accent-soft text-accent' };
+
+/** Spaanse tekst met het lidwoord in een pil: groen = mannelijk, kastanjebruin = vrouwelijk. */
 export function Spanish({ es, gender, className = '' }) {
   const [article, rest] = splitArticle(es);
-  const color = gender === 'm' ? 'text-el' : gender === 'v' ? 'text-la' : '';
-  if (!article || !color) return <span lang="es" className={className}>{es}</span>;
-  return <span lang="es" className={className}><span className={color}>{article}</span> {rest}</span>;
+  if (!article || !ARTICLE[gender]) return <span lang="es" className={className}>{es}</span>;
+  return <span lang="es" className={className}><span className={`mr-0.5 inline-block rounded-full px-2.5 leading-snug ${ARTICLE[gender]}`}>{article}</span> {rest}</span>;
 }
 
 export function PlayButton({ item, label, className = 'btn-plain btn-icon' }) {
   const audio = useAudioPlayer();
   const active = audio.id === item.id && ['loading', 'playing'].includes(audio.status);
   return (
-    <button type="button" className={className} aria-label={label ?? `Luister naar ${item.es}`} onClick={(e) => { e.stopPropagation(); audio.play(item); }}>
-      <Volume2 className={`size-5 ${active ? 'animate-pulse text-brand' : ''}`} aria-hidden />
-    </button>
+    <TactileButton className={className} aria-label={label ?? `Luister naar ${item.es}`} onClick={(e) => { e.stopPropagation(); audio.play(item); }}>
+      {active ? <AudioWaveform active={audio.status === 'playing'} bars={4} className="h-5 text-brand" /> : <Volume2 className="size-5" aria-hidden />}
+    </TactileButton>
   );
 }
 
@@ -97,82 +103,63 @@ export function VoicePicker({ item, className = '' }) {
 }
 
 const GRADE_STYLE = {
-  again: ['Opnieuw', 'bg-la-soft text-la'],
+  again: ['Opnieuw', 'bg-bad-soft text-bad'],
   hard: ['Moeilijk', 'bg-warn-soft text-warn'],
-  good: ['Goed', 'bg-brand-soft text-brand'],
-  easy: ['Makkelijk', 'bg-el-soft text-el'],
+  good: ['Goed', 'bg-good-soft text-good'],
+  easy: ['Makkelijk', 'bg-brand-soft text-brand'],
 };
 
-/** De vier SM-2 knoppen, met per knop wanneer het item terugkomt. onGrade krijgt 'again' | 'hard' | 'good' | 'easy'. */
+/** De vier SM-2 knoppen, met erboven wanneer het item terugkomt. onGrade krijgt 'again' | 'hard' | 'good' | 'easy'. */
 export function GradeBar({ id, onGrade, compact = false, showKeys = true }) {
   const { items } = useProgress();
   const preview = previewIntervals(items[id], Date.now());
   return (
     <div className="grid grid-cols-4 gap-1.5 sm:gap-3" role="group" aria-label="Hoe ging het?">
       {GRADES.map((g, i) => (
-        <button key={g} type="button" onClick={() => onGrade(g)}
-          className={`btn flex-col gap-0 px-1 hover:brightness-95 dark:hover:brightness-125 ${compact ? 'min-h-13' : 'min-h-18'} ${GRADE_STYLE[g][1]}`}>
-          <span className={`flex items-center gap-2 ${compact ? 'text-sm' : 'text-sm sm:text-lg'}`}>{GRADE_STYLE[g][0]} {showKeys && <Key>{i + 1}</Key>}</span>
-          <span className="text-xs font-normal sm:text-sm">{preview[g]}</span>
-        </button>
+        <TactileButton key={g} onClick={() => onGrade(g)}
+          className={`btn flex-col gap-0.5 border border-current/15 px-1 ${compact ? 'min-h-14' : 'min-h-16'} ${GRADE_STYLE[g][1]}`}>
+          <span className="text-xs font-medium tabular-nums">{preview[g]}</span>
+          <span className={`flex items-center gap-2 font-bold ${compact ? 'text-sm' : 'text-sm sm:text-base'}`}>{GRADE_STYLE[g][0]} {showKeys && <Key>{i + 1}</Key>}</span>
+        </TactileButton>
       ))}
     </div>
   );
 }
 
+const RATE_LABEL = (r) => `${r.toLocaleString('nl-NL', { minimumFractionDigits: r === 1 || r === 0.7 ? 1 : 2 })}×`;
+
 export function RatePicker({ rates = RATES }) {
   const { setRate } = useAudioPlayer();
-  const { rate } = progress.get().settings;
-  return (
-    <div className="inline-flex rounded-xl bg-sunken p-1" role="group" aria-label="Afspeelsnelheid">
-      {rates.map((r) => (
-        <button key={r} type="button" aria-pressed={rate === r} onClick={() => setRate(r)}
-          className={`min-h-12 min-w-12 rounded-lg px-2.5 md:min-h-10 text-sm font-semibold tabular-nums transition ${rate === r ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'}`}>
-          {r.toLocaleString('nl-NL', { minimumFractionDigits: r === 1 || r === 0.7 ? 1 : 2 })}×
-        </button>
-      ))}
-    </div>
-  );
+  const { rate } = useProgress().settings;
+  return <AnimatedTabs label="Afspeelsnelheid" options={rates.map((r) => ({ id: r, label: RATE_LABEL(r) }))} value={rate} onChange={setRate} className="tabular-nums" />;
 }
 
 export function StatusButtons({ id, items, knownLabel = 'Ken ik', hardLabel = 'Moeilijk' }) {
   const status = statusOf(items, id);
-  const base = 'btn min-h-12 border px-3 text-sm';
+  const base = 'btn border px-4 text-sm';
   return (
     <div className="flex gap-2">
-      <button type="button" aria-pressed={status === 'learned'} onClick={() => progress.toggleStatus(id, 'learned')}
+      <TactileButton aria-pressed={status === 'learned'} onClick={() => progress.toggleStatus(id, 'learned')}
         className={`${base} ${status === 'learned' ? 'border-brand bg-brand text-on-brand' : 'border-line hover:bg-sunken'}`}>
         <Check className="size-4" aria-hidden /> {knownLabel}
-      </button>
-      <button type="button" aria-pressed={status === 'difficult'} onClick={() => progress.toggleStatus(id, 'difficult')}
+      </TactileButton>
+      <TactileButton aria-pressed={status === 'difficult'} onClick={() => progress.toggleStatus(id, 'difficult')}
         className={`${base} ${status === 'difficult' ? 'border-warn bg-warn-soft text-warn' : 'border-line hover:bg-sunken'}`}>
         {hardLabel}
-      </button>
+      </TactileButton>
     </div>
   );
 }
 
 export function Toggle({ checked, onChange, children }) {
   return (
-    <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="inline-flex min-h-12 items-center gap-2.5 text-left font-medium">
-      <span className={`relative h-6 w-10 shrink-0 rounded-full transition ${checked ? 'bg-brand' : 'bg-line'}`}>
-        <span className={`absolute top-1 left-1 size-4 rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-4' : ''}`} />
+    <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="inline-flex min-h-12 items-center gap-3 text-left font-medium">
+      <span className={`flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors ${checked ? 'justify-end bg-brand' : 'bg-muted/45'}`}>
+        <motion.span layout transition={SPRING} className="size-5 rounded-full bg-surface shadow" />
       </span>
       {children}
     </button>
   );
-}
-
-/** Scrolt terug naar de bovenkant van een oefening zodra `value` verandert, maar niet bij het openen. */
-export function useScrollOnChange(value) {
-  const ref = useRef(null);
-  const previous = useRef(value);
-  useEffect(() => {
-    if (previous.current === value) return;
-    previous.current = value;
-    if (ref.current?.getBoundingClientRect().top < 0) ref.current.scrollIntoView({ block: 'start' });
-  }, [value]);
-  return ref;
 }
 
 /** Sneltoetsen voor een oefenscherm. Doet niets tijdens typen of als er een venster openstaat. */
@@ -182,7 +169,7 @@ export function useKeys(handlers) {
   useEffect(() => {
     const onKey = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-      if (e.target.closest?.('input, textarea, select, summary, dialog, [role="tab"]') || document.querySelector('dialog[open]')) return;
+      if (e.target.closest?.('input, textarea, select, dialog, [role="tab"], [data-eigen-toets]') || document.querySelector('dialog[open]')) return;
       if (e.key === 'Enter' && e.target.closest?.('button, a')) return; // Enter op een knop drukt gewoon die knop in
       const handler = ref.current[e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (!handler) return;
@@ -196,5 +183,5 @@ export function useKeys(handlers) {
   }, []);
 }
 
-export const Key = ({ children }) => <kbd className="hidden rounded border border-current/30 px-1.5 text-xs font-medium opacity-70 md:inline">{children}</kbd>;
+export const Key = ({ children }) => <kbd className="hidden rounded-md border border-current/30 px-1.5 text-xs font-medium opacity-70 md:inline">{children}</kbd>;
 

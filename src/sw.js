@@ -30,6 +30,28 @@ registerRoute(
   }),
 );
 
+// Lettertypen van Google Fonts. Zelfde adres als in index.html.
+const FONTS = 'https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Plus+Jakarta+Sans:wght@400..800&display=swap';
+const FONT_CACHE = 'spaans-fonts';
+registerRoute(
+  ({ url }) => ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'].includes(url.origin),
+  new CacheFirst({ cacheName: FONT_CACHE, plugins: [new CacheableResponsePlugin({ statuses: [200] }), new ExpirationPlugin({ maxEntries: 30 })] }),
+);
+
+/** Haalt de letters meteen op, zodat ze er ook na één bezoek offline zijn. Alleen de Latijnse tekenset is nodig. */
+async function saveFonts() {
+  const cache = await caches.open(FONT_CACHE);
+  let css = await cache.match(FONTS);
+  if (!css) {
+    css = await fetch(FONTS);
+    if (!css.ok) return;
+    await cache.put(FONTS, css.clone());
+  }
+  const blocks = (await css.text()).split('/*').filter((b) => b.trim().startsWith('latin */'));
+  const urls = [...new Set(blocks.flatMap((b) => [...b.matchAll(/url\((https:[^)]+)\)/g)].map((m) => m[1])))];
+  await Promise.all(urls.map(async (url) => { if (!(await cache.match(url))) await cache.add(url); }));
+}
+
 /**
  * Apps op hetzelfde github.io-adres delen hun cache, en een andere app kan die leegmaken.
  * De app vraagt daarom bij elke start of alles er nog is; wat ontbreekt wordt opnieuw opgehaald.
@@ -46,5 +68,5 @@ async function repair() {
 
 self.addEventListener('message', (e) => {
   if (e.data?.type === 'SKIP_WAITING') self.skipWaiting();
-  if (e.data?.type === 'REPAIR') e.waitUntil(repair().catch(() => {}));
+  if (e.data?.type === 'REPAIR') e.waitUntil(Promise.allSettled([repair(), saveFonts()]));
 });

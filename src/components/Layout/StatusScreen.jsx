@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, Download, ShieldCheck, TriangleAlert, Upload } from 'lucide-react';
 import Heatmap from '../Hub/Heatmap.jsx';
 import { IosSteps } from './AppNotices.jsx';
+import TactileButton from '../ui/TactileButton.jsx';
 import { globalStats, parseProgress, progress, useProgress } from '../../hooks/useProgress.js';
 import { usePwa } from '../../hooks/usePwa.js';
 import { dayKey } from '../../lib/srs.js';
@@ -21,15 +22,15 @@ function Storage() {
   const ask = async () => { setRefused(!(await requestPersistence())); refresh(); };
   return (
     <section className="panel p-5 sm:p-6" aria-labelledby="opslag-title">
-      <h2 id="opslag-title" className="text-xl font-bold">Opslag</h2>
-      <p className={`mt-4 flex items-center gap-2 rounded-xl p-3 font-semibold ${status.persisted ? 'bg-brand-soft text-brand' : 'bg-warn-soft text-warn'}`} role="status">
+      <h2 id="opslag-title" className="text-xl font-semibold">Opslag</h2>
+      <p className={`mt-4 flex items-center gap-2 rounded-2xl p-3 font-semibold ${status.persisted ? 'bg-good-soft text-good' : 'bg-warn-soft text-warn'}`} role="status">
         {status.persisted ? <ShieldCheck className="size-5 shrink-0" aria-hidden /> : <TriangleAlert className="size-5 shrink-0" aria-hidden />}
         {status.persisted ? 'Permanente opslag actief' : 'Standaard browser-opslag'}
       </p>
       <p className="mt-3 text-muted">
         {status.persisted ? 'Je telefoon ruimt je voortgang niet automatisch op.' : 'Je voortgang is opgeslagen, maar de browser mag hem opruimen als je de app lang niet gebruikt. Installeer de app en maak af en toe een back-up.'}
       </p>
-      {!status.persisted && <button type="button" className="btn-plain mt-3" onClick={ask}>Vraag permanente opslag aan</button>}
+      {!status.persisted && <TactileButton className="btn-plain mt-3" onClick={ask}>Vraag permanente opslag aan</TactileButton>}
       {refused && !status.persisted && <p className="mt-2 text-sm text-muted" role="status">De browser geeft nog geen toestemming. Vaak lukt het wel nadat je de app hebt geïnstalleerd.</p>}
       <dl className="mt-4 space-y-2 border-t border-line pt-4">
         {status.usage !== null && <div className="flex justify-between gap-4"><dt className="text-muted">Gebruikte ruimte</dt><dd className="font-semibold tabular-nums">{size(status.usage)}{status.quota ? ` van ${size(status.quota)}` : ''}</dd></div>}
@@ -88,25 +89,25 @@ function Backup() {
 
   return (
     <section className="panel p-5 sm:p-6" aria-labelledby="backup-title">
-      <h2 id="backup-title" className="text-xl font-bold">Back-up</h2>
+      <h2 id="backup-title" className="text-xl font-semibold">Back-up</h2>
       <p className="mt-2 text-muted">Je voortgang staat alleen op dit toestel. Met een back-up zet je hem over naar een andere telefoon of browser.</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <button type="button" className="btn-primary" onClick={download}><Download className="size-5 shrink-0" aria-hidden /> Download Backup (.json)</button>
+        <TactileButton className="btn-primary" onClick={download}><Download className="size-5 shrink-0" aria-hidden /> Download Backup (.json)</TactileButton>
         <label className="btn-plain cursor-pointer focus-within:outline-3 focus-within:outline-brand">
           <Upload className="size-5 shrink-0" aria-hidden /> Herstel Backup (.json)
           <input type="file" accept="application/json,.json" className="sr-only" onChange={choose} />
         </label>
       </div>
       {pending && (
-        <div className="mt-4 rounded-xl bg-warn-soft p-4 text-warn">
+        <div className="mt-4 rounded-2xl bg-warn-soft p-4 text-warn">
           <p>De back-up bevat {globalStats(pending).learned} geleerde items. Je hebt er nu {globalStats(state).learned}. Terugzetten vervangt je huidige voortgang.</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" className="btn-primary" onClick={restore}>Vervang mijn voortgang</button>
-            <button type="button" className="btn-plain text-ink" onClick={() => setPending(null)}>Annuleren</button>
+            <TactileButton className="btn-primary" onClick={restore}>Vervang mijn voortgang</TactileButton>
+            <TactileButton className="btn-plain text-ink" onClick={() => setPending(null)}>Annuleren</TactileButton>
           </div>
         </div>
       )}
-      <p role="status" className={`mt-3 empty:hidden ${message?.error ? 'text-la' : 'text-brand'}`}>{message?.text}</p>
+      <p role="status" className={`mt-3 empty:hidden ${message?.error ? 'text-bad' : 'text-good'}`}>{message?.text}</p>
     </section>
   );
 }
@@ -115,19 +116,19 @@ function AppStatus() {
   const pwa = usePwa();
   return (
     <section className="panel p-5 sm:p-6" aria-labelledby="app-title">
-      <h2 id="app-title" className="text-xl font-bold">App</h2>
+      <h2 id="app-title" className="text-xl font-semibold">App</h2>
       <ul className="mt-4 space-y-3">
         <li className="flex items-start gap-2">
-          <CheckCircle2 className={`mt-0.5 size-5 shrink-0 ${pwa.installed ? 'text-brand' : 'text-muted'}`} aria-hidden />
+          <CheckCircle2 className={`mt-0.5 size-5 shrink-0 ${pwa.installed ? 'text-good' : 'text-muted'}`} aria-hidden />
           <span>{pwa.installed ? 'Geïnstalleerd op je beginscherm' : pwa.isIos ? <IosSteps /> : 'Nog niet geïnstalleerd'}</span>
         </li>
         <li className="flex items-start gap-2">
-          <CheckCircle2 className={`mt-0.5 size-5 shrink-0 ${pwa.offlineReady ? 'text-brand' : 'text-muted'}`} aria-hidden />
+          <CheckCircle2 className={`mt-0.5 size-5 shrink-0 ${pwa.offlineReady ? 'text-good' : 'text-muted'}`} aria-hidden />
           <span>{pwa.offlineReady ? 'Werkt zonder internet. Stemmen hoor je offline als je ze al eens hebt beluisterd.' : 'Nog niet klaar voor gebruik zonder internet'}</span>
         </li>
       </ul>
-      {pwa.isIos && !pwa.installed && <p className="mt-3 rounded-xl bg-sunken p-3 text-sm">Let op: op een iPhone heeft de app op je beginscherm een eigen opslag. Heb je hier in Safari al geoefend, maak dan eerst een back-up en zet die in de app terug.</p>}
-      {pwa.canPrompt && <button type="button" className="btn-primary mt-4" onClick={pwa.install}><Download className="size-5" aria-hidden /> Installeren</button>}
+      {pwa.isIos && !pwa.installed && <p className="mt-3 rounded-2xl bg-sunken p-3 text-sm">Let op: op een iPhone heeft de app op je beginscherm een eigen opslag. Heb je hier in Safari al geoefend, maak dan eerst een back-up en zet die in de app terug.</p>}
+      {pwa.canPrompt && <TactileButton className="btn-primary mt-4" onClick={pwa.install}><Download className="size-5" aria-hidden /> Installeren</TactileButton>}
     </section>
   );
 }
@@ -137,10 +138,10 @@ export default function StatusScreen() {
   const stats = globalStats(state);
   return (
     <>
-      <h1 className="text-2xl font-bold sm:text-3xl">Voortgang, opslag en app-status</h1>
+      <h1 className="text-3xl font-semibold sm:text-4xl">Voortgang, opslag en app-status</h1>
       <dl className="mt-5 grid grid-cols-3 gap-3 text-center">
         {[['Geleerd', stats.learned], ['Lastig', stats.difficult], ['Nu herhalen', stats.due]].map(([name, n]) => (
-          <div key={name} className="panel flex flex-col-reverse px-2 py-4"><dt className="text-sm text-muted">{name}</dt><dd className="font-display text-3xl font-bold tabular-nums">{n}</dd></div>
+          <div key={name} className="panel flex flex-col-reverse px-2 py-4"><dt className="text-sm text-muted">{name}</dt><dd className="font-display text-3xl font-semibold tabular-nums">{n}</dd></div>
         ))}
       </dl>
       <div className="mt-5 grid items-start gap-5 md:grid-cols-2">

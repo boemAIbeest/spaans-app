@@ -1,54 +1,61 @@
 import { Flame, GraduationCap, Lock, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { Pill } from '../ui/AnimatedTabs.jsx';
+import TactileButton from '../ui/TactileButton.jsx';
 import { LEVELS } from '../../lib/data.js';
 import { globalStats, useProgress } from '../../hooks/useProgress.js';
 
-export default function Navbar({ level, practising }) {
-  const { state, set, saveFailed } = useProgress();
+function LevelPicker({ level, className }) {
+  return (
+    <nav aria-label="Niveau" className={className}>
+      <ul className="grid auto-cols-fr grid-flow-col rounded-full bg-sunken p-1">
+        {LEVELS.map((l) => (
+          <li key={l.id} className="relative">
+            {l.available ? (
+              <a href={`#/${l.id}`} aria-current={l.id === level ? 'true' : undefined} className={`relative flex min-h-12 items-center justify-center rounded-full px-4 text-sm font-semibold ${l.id === level ? 'text-brand' : 'text-muted'}`}>
+                {l.id === level && <Pill group="niveau" />}<span className="relative">{l.label}</span>
+              </a>
+            ) : (
+              <button type="button" disabled title="Binnenkort beschikbaar" className="flex min-h-12 w-full flex-col items-center justify-center rounded-full px-3 text-sm leading-tight text-muted">
+                <span className="flex items-center gap-1.5 font-semibold"><Lock className="size-3.5" aria-hidden /> {l.label}</span>
+                <span className="text-xs whitespace-nowrap">Binnenkort</span>
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export default function Navbar({ level, page }) {
+  const { state, set, settings, saveFailed } = useProgress();
   const stats = globalStats(state);
-  const dark = document.documentElement.classList.contains('dark');
+  const dark = settings.theme === 'dark';
+  const overview = page === null || page === 'modules';
 
   return (
-    <header className="border-b border-line bg-surface pt-[env(safe-area-inset-top)]">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 sm:gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
-        <a href="#/beginner" className="flex min-h-12 items-center gap-2 font-display font-bold sm:text-lg">
-          <span className="grid size-9 place-items-center rounded-lg bg-forest text-xl leading-none text-white" aria-hidden>ñ</span>
-          Spaans leren
+    <header className="pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-3 px-4 pt-3 sm:gap-x-5 sm:px-6 sm:pt-5">
+        <a href="#/beginner" className="flex min-h-12 items-center gap-2.5 rounded-full pr-2 font-display text-xl font-semibold">
+          <img src="./favicon.svg" alt="" className="size-10 rounded-xl" />
+          <span className="max-[359px]:sr-only">Spaans leren</span>
         </a>
-
-        <nav aria-label="Niveau" className={`order-last w-full md:order-none md:block md:w-auto ${practising ? 'hidden' : ''}`}>
-          <ul className="flex gap-1 rounded-xl bg-sunken p-1">
-            {LEVELS.map((l) => (
-              <li key={l.id} className="flex-1">
-                {l.available ? (
-                  <a href={`#/${l.id}`} aria-current={l.id === level ? 'true' : undefined} className="flex min-h-12 items-center justify-center rounded-lg bg-surface px-4 font-semibold shadow-sm">{l.label}</a>
-                ) : (
-                  <button type="button" disabled title="Binnenkort beschikbaar" className="flex min-h-12 w-full flex-col items-center justify-center px-3 leading-tight text-muted">
-                    <span className="flex items-center gap-1.5 font-semibold"><Lock className="size-3.5" aria-hidden /> {l.label}</span>
-                    <span className="text-xs whitespace-nowrap"><span className="max-sm:sr-only">Binnenkort beschikbaar</span><span className="sm:hidden" aria-hidden>Binnenkort</span></span>
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="ml-auto flex items-center sm:gap-2">
-          <span className="flex items-center gap-1.5 px-1 font-semibold tabular-nums" title="Geleerde items">
-            <GraduationCap className="size-5 text-brand" aria-hidden /> {stats.learned}<span className="sr-only"> items geleerd</span>
+        <LevelPicker level={level} className={`order-last w-full md:order-none md:block md:w-96 ${overview ? '' : 'hidden'}`} />
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <span className="flex min-h-9 items-center gap-1.5 rounded-full px-2 text-sm font-bold text-brand tabular-nums" title="Geleerde items">
+            <GraduationCap className="size-5" aria-hidden /> {stats.learned}<span className="sr-only"> items geleerd</span>
           </span>
-          <span className="flex items-center gap-1.5 px-1 font-semibold tabular-nums" title="Dagen op rij geoefend">
-            <Flame className="size-5 text-warn" aria-hidden /> {stats.streak}<span className="sr-only"> dagen op rij geoefend</span>
+          <span className="flex min-h-9 items-center gap-1 rounded-full bg-accent-soft px-2.5 text-sm font-bold text-accent tabular-nums" title="Dagen op rij geoefend">
+            <Flame className="size-4.5" aria-hidden /> {stats.streak}<span className="sr-only"> dagen op rij geoefend</span>
           </span>
-          <button type="button" className="btn btn-icon hover:bg-sunken" aria-label={dark ? 'Licht thema' : 'Donker thema'} onClick={() => set({ theme: dark ? 'light' : 'dark' })}>
+          <TactileButton className="btn btn-icon rounded-full hover:bg-sunken" aria-label={dark ? 'Licht thema' : 'Donker thema'} onClick={() => set({ theme: dark ? 'light' : 'dark' })}>
             {dark ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
-          </button>
-          <a href={`#/${level}/voortgang`} className="btn-plain max-sm:w-12 max-sm:px-0">
-            <ShieldCheck className="size-5" aria-hidden /> <span className="max-sm:sr-only">Opslag &amp; status</span>
-          </a>
+          </TactileButton>
+          <TactileButton href={`#/${level}/voortgang`} className="btn-plain max-md:hidden"><ShieldCheck className="size-5" aria-hidden /> Opslag &amp; status</TactileButton>
         </div>
       </div>
       {saveFailed() && (
-        <p role="alert" className="bg-warn-soft px-4 py-2 text-center text-warn">Je voortgang kan niet worden opgeslagen in deze browser. Maak een back-up voordat je afsluit.</p>
+        <p role="alert" className="mt-3 bg-warn-soft px-4 py-2 text-center text-warn">Je voortgang kan niet worden opgeslagen in deze browser. Maak een back-up voordat je afsluit.</p>
       )}
     </header>
   );

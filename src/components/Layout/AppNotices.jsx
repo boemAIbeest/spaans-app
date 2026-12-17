@@ -1,4 +1,5 @@
 import { Download, RefreshCw, Share, X } from 'lucide-react';
+import TactileButton from '../ui/TactileButton.jsx';
 import { usePwa } from '../../hooks/usePwa.js';
 
 export const IosSteps = () => (
@@ -12,11 +13,11 @@ export default function AppNotices({ practising }) {
   const install = !pwa.installed && !pwa.dismissed && pwa.isTouch && (pwa.canPrompt || pwa.isIos);
   if (!pwa.updateReady && !install) return null;
   return (
-    <aside className="enter fixed inset-x-3 bottom-[calc(var(--nav)+0.75rem)] z-20 mx-auto max-w-md rounded-2xl border border-line bg-surface p-4 shadow-xl shadow-black/15" aria-label={pwa.updateReady ? 'Nieuwe versie' : 'Installeren'}>
+    <aside className="enter fixed inset-x-3 bottom-[calc(var(--nav)+0.75rem)] z-20 mx-auto max-w-md rounded-3xl border border-line bg-surface p-4 shadow-float" aria-label={pwa.updateReady ? 'Nieuwe versie' : 'Installeren'}>
       {pwa.updateReady ? (
         <div className="flex items-center gap-3">
           <p className="flex-1 font-semibold">Er is een nieuwe versie.</p>
-          <button type="button" className="btn-primary" onClick={pwa.update}><RefreshCw className="size-5" aria-hidden /> Vernieuwen</button>
+          <TactileButton className="btn-primary" onClick={pwa.update}><RefreshCw className="size-5" aria-hidden /> Vernieuwen</TactileButton>
         </div>
       ) : (
         <>
@@ -25,9 +26,9 @@ export default function AppNotices({ practising }) {
               <p className="font-bold">Installeer op je telefoon</p>
               <p className="mt-1 text-sm text-muted">{pwa.canPrompt ? 'Dan opent de app op volledig scherm, ook zonder internet.' : <IosSteps />}</p>
             </div>
-            <button type="button" className="btn btn-icon -mt-2 -mr-2" aria-label="Verberg deze melding" onClick={pwa.dismiss}><X className="size-5" aria-hidden /></button>
+            <TactileButton className="btn btn-icon -mt-2 -mr-2" aria-label="Verberg deze melding" onClick={pwa.dismiss}><X className="size-5" aria-hidden /></TactileButton>
           </div>
-          {pwa.canPrompt && <button type="button" className="btn-primary mt-3 w-full" onClick={pwa.install}><Download className="size-5" aria-hidden /> Installeren</button>}
+          {pwa.canPrompt && <TactileButton className="btn-primary mt-3 w-full" onClick={pwa.install}><Download className="size-5" aria-hidden /> Installeren</TactileButton>}
         </>
       )}
     </aside>

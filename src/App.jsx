@@ -1,4 +1,5 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import AppNotices from './components/Layout/AppNotices.jsx';
 import BottomNav from './components/Layout/BottomNav.jsx';
 import Navbar from './components/Layout/Navbar.jsx';
@@ -8,28 +9,14 @@ import ModuleWorkspace from './components/Module/ModuleWorkspace.jsx';
 import DailySession from './components/Practice/DailySession.jsx';
 import { ErrorMessage, Loading } from './components/ui.jsx';
 import { loadIndex, loadVoices, useLoad } from './lib/data.js';
+import { useRoute } from './lib/route.js';
 import { player } from './hooks/useAudioPlayer.js';
 import { useProgress } from './hooks/useProgress.js';
 
-const subscribe = (cb) => { window.addEventListener('hashchange', cb); return () => window.removeEventListener('hashchange', cb); };
-
-// Adressen: #/beginner, #/beginner/oefenen, #/beginner/modules, #/beginner/voortgang en #/beginner/<module>/<tab>
-function useRoute() {
-  const hash = useSyncExternalStore(subscribe, () => window.location.hash);
-  const [, , page, tab] = hash.split('/');
-  return { level: 'beginner', page: page || null, tab: tab || 'woorden' };
-}
-
 function useTheme(theme) {
   useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const apply = () => {
-      const dark = document.documentElement.classList.toggle('dark', theme === 'dark' || (theme !== 'light' && media.matches));
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#18231d' : '#ffffff'); // statusbalk kleurt mee met de kop
-    };
-    apply();
-    media.addEventListener('change', apply);
-    return () => media.removeEventListener('change', apply);
+    const dark = document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#171c18' : '#F4F1EA'); // statusbalk loopt door in de achtergrond
   }, [theme]);
 }
 
@@ -41,10 +28,19 @@ export default function App() {
 
   // Zonder stemprofielen werkt de app gewoon door, met alleen de standaardopnames.
   useEffect(() => { loadVoices().then(player.setVoices, (e) => console.warn(e.message)); }, []);
-  useEffect(() => { window.scrollTo(0, 0); }, [route.page]);
-  useEffect(() => () => player.reset(), [route.page, route.tab]);
+  useEffect(() => { window.scrollTo(0, 0); }, [route.session]);
+  useEffect(() => () => player.reset(), [route.page, route.tab, route.session]);
 
   const entry = index?.find((m) => m.slug === route.page);
+  const focus = route.page === 'oefenen' || (route.session && !!entry?.isUnlocked);
+  // Kop en menu wisselen pas als de vorige pagina weg is; anders verspringt die nog tijdens het vervagen.
+  const [frame, setFrame] = useState({ page: route.page, focus });
+  const latest = useRef(null);
+  useEffect(() => { latest.current = { page: route.page, focus }; });
+  useEffect(() => { setFrame((f) => (f.page === route.page ? { ...f, focus } : f)); }, [route.page, focus]);
+  const bare = frame.page === route.page ? focus : frame.focus;
+  const onExitComplete = () => { window.scrollTo(0, 0); setFrame(latest.current); };
+
   let content;
   if (route.page === 'voortgang') content = <StatusScreen />;
   else if (error) content = <ErrorMessage>{error}</ErrorMessage>;
@@ -52,16 +48,23 @@ export default function App() {
   else if (!route.page) content = <BeginnerHub index={index} />;
   else if (route.page === 'modules') content = <ModuleList index={index} />;
   else if (route.page === 'oefenen') content = <DailySession index={index} />;
-  else if (entry?.isUnlocked) content = <ModuleWorkspace key={entry.moduleId} entry={entry} tab={route.tab} />;
+  else if (entry?.isUnlocked) content = <ModuleWorkspace entry={entry} tab={route.tab} session={route.session} />;
   else content = <ErrorMessage>{entry ? 'Deze module is nog vergrendeld.' : 'Deze module bestaat niet.'}</ErrorMessage>;
 
-  const practising = !!route.page && !['modules', 'voortgang'].includes(route.page);
   return (
-    <div className="min-h-dvh">
-      <Navbar level={route.level} practising={practising} />
-      <main className="mx-auto max-w-6xl px-4 pt-3 pb-[calc(var(--nav)+6rem)] sm:px-6 sm:pt-6">{content}</main>
-      <AppNotices practising={practising} />
-      <BottomNav level={route.level} page={route.page} />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-dvh">
+        {!bare && <Navbar level={route.level} page={frame.page} />}
+        {/* Alleen doorzichtigheid: een verschuiving zou de vaste knoppen onderaan laten meebewegen. */}
+        <AnimatePresence mode="wait" initial={false} onExitComplete={onExitComplete}>
+          <motion.main key={route.page ?? 'dashboard'} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.14 }}
+            className={focus ? '' : 'mx-auto max-w-6xl px-4 pt-4 pb-[calc(var(--nav)+2.5rem)] sm:px-6 sm:pt-6'}>
+            {content}
+          </motion.main>
+        </AnimatePresence>
+        <AppNotices practising={!!route.page && !['modules', 'voortgang'].includes(route.page)} />
+        {!bare && <BottomNav level={route.level} page={route.page} />}
+      </div>
+    </MotionConfig>
   );
 }
