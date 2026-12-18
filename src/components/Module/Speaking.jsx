@@ -40,22 +40,39 @@ export const Notice = ({ children }) => children && (
   </p>
 );
 
-/** Grote microfoonknop met live de tekst die je telefoon verstaat. Rimpels laten zien dat hij luistert. */
-export function SpeechPad({ speech }) {
+/**
+ * De ronde microfoonknop. Terracotta zolang hij de hoofdknop is; tijdens luisteren of opnemen azulejo met rimpels;
+ * is er al iets ingesproken, dan wordt hij rustig, zodat de knop onderaan (controleren) de enige hoofdknop is.
+ */
+export function MicButton({ state = 'idle', label, onClick, disabled, size = 'size-24' }) {
+  const live = state === 'live';
+  const look = live ? 'bg-accent text-bg' : state === 'again' ? 'border border-line bg-surface text-brand hover:border-control' : 'bg-brand text-on-brand';
+  return (
+    <div className={`relative grid place-items-center ${size}`}>
+      {live && [0, 1, 2].map((i) => (
+        <span key={i} className={`ripple absolute inset-0 rounded-full border-2 ${i % 2 ? 'border-brand bg-brand/10' : 'border-accent bg-accent/10'}`} style={{ animationDelay: `${i * 0.8}s` }} aria-hidden />
+      ))}
+      <TactileButton aria-label={label} onClick={onClick} disabled={disabled}
+        className={`relative grid place-items-center rounded-full transition-colors ${size} ${look} ${state === 'again' ? 'shadow-card' : 'shadow-float'}`}>
+        {state === 'busy' ? <LoaderCircle className="size-9 animate-spin" aria-hidden />
+          : live ? <Square className="size-8 fill-current" aria-hidden />
+          : state === 'again' ? <RotateCcw className="size-8" aria-hidden />
+          : <Mic className="size-10" aria-hidden />}
+      </TactileButton>
+    </div>
+  );
+}
+
+/** Microfoon met live de tekst die je telefoon verstaat. */
+export function SpeechPad({ speech, keyHint = false }) {
   const { status, transcript, error, busy } = speech;
   const text = { idle: 'Tik en zeg de zin in het Spaans', starting: 'Microfoon gaat aan', listening: 'Ik luister, praat maar', finishing: 'Even verwerken', done: 'Dit heb ik verstaan' }[status];
+  const state = status === 'starting' || status === 'finishing' ? 'busy' : busy ? 'live' : status === 'done' ? 'again' : 'idle';
   return (
-    <div className="flex flex-col items-center px-2 pt-6 text-center">
-      <div className="relative grid size-28 place-items-center">
-        {status === 'listening' && [0, 1, 2].map((i) => (
-          <span key={i} className={`ripple absolute inset-0 rounded-full border-2 ${i % 2 ? 'border-brand bg-brand/10' : 'border-accent bg-accent/10'}`} style={{ animationDelay: `${i * 0.8}s` }} aria-hidden />
-        ))}
-        <TactileButton aria-label={busy ? 'Stop met luisteren' : 'Begin met praten'} onClick={busy ? speech.stop : speech.start} disabled={status === 'finishing'}
-          className={`relative grid size-28 place-items-center rounded-full shadow-float transition-colors ${busy ? 'bg-accent text-bg' : 'bg-brand text-on-brand'}`}>
-          {status === 'starting' || status === 'finishing' ? <LoaderCircle className="size-10 animate-spin" aria-hidden /> : busy ? <Square className="size-9 fill-current" aria-hidden /> : <Mic className="size-11" aria-hidden />}
-        </TactileButton>
-      </div>
-      <p className="mt-6 font-semibold" role="status">{text}</p>
+    <div className="flex flex-col items-center px-2 pt-4 text-center">
+      <MicButton state={state} label={busy ? 'Stop met luisteren' : status === 'done' ? 'Nog een keer praten' : 'Begin met praten'}
+        onClick={busy ? speech.stop : speech.start} disabled={status === 'finishing'} />
+      <p className="mt-5 font-semibold" role="status">{text} {keyHint && <Key>M</Key>}</p>
       <p lang="es" className="es mt-2 min-h-9 text-2xl break-words">{transcript}</p>
       {error && <p className="mt-1 text-sm font-medium text-warn" role="alert">{error}</p>}
       <p className="mt-3 max-w-prose text-xs text-muted">Voor het herkennen kan je telefoon het geluid naar Google of Apple sturen. Wil je dat niet, kies dan Opnemen of Typen.</p>
@@ -66,63 +83,43 @@ export function SpeechPad({ speech }) {
 const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 /** Jezelf opnemen en terugluisteren. Werkt ook zonder internet. */
-export function RecorderPanel({ rec }) {
+export function RecorderPanel({ rec, keyHint = false }) {
   const { status, error, seconds, maxSeconds, playing, supported } = rec;
-  return (
-    <div className="rounded-3xl bg-sunken p-4">
-      {!supported ? (
-        <p className="flex items-start gap-2 text-sm" role="alert">
-          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warn" aria-hidden />
-          Deze browser kan geen geluid opnemen. Je kunt de zin wel hardop zeggen en daarna typen of bouwen.
-        </p>
-      ) : (
-        <div className="flex flex-wrap items-center gap-3">
-          {status === 'idle' && (
-            <TactileButton className="btn-primary min-h-16 w-full text-lg" onClick={rec.start}>
-              <Mic className="size-5" aria-hidden /> Opnemen <Key>M</Key>
-            </TactileButton>
-          )}
-          {status === 'requesting' && (
-            <TactileButton className="btn-plain" disabled>
-              <LoaderCircle className="size-5 animate-spin" aria-hidden /> Wachten op toestemming
-            </TactileButton>
-          )}
-          {status === 'recording' && (
-            <>
-              <TactileButton className="btn min-h-16 flex-1 border border-current/15 bg-accent-soft text-lg text-accent" onClick={rec.stop}>
-                <Square className="size-5 fill-current" aria-hidden /> Stop <Key>M</Key>
-              </TactileButton>
-              <p className="flex items-center gap-2 font-semibold tabular-nums">
-                <AudioWaveform active bars={5} className="h-6 text-accent" />
-                <span className="sr-only">Je neemt op: </span>{clock(seconds)} <span className="font-normal text-muted">/ {clock(maxSeconds)}</span>
-              </p>
-            </>
-          )}
-          {status === 'ready' && (
-            <>
-              <TactileButton className="btn-plain" onClick={() => (playing ? rec.stopPlayback() : rec.play())}>
-                {playing ? <Square className="size-5 fill-current" aria-hidden /> : <Play className="size-5 fill-current" aria-hidden />}
-                {playing ? 'Stop' : 'Beluister je opname'}
-              </TactileButton>
-              <TactileButton className="btn-plain" onClick={rec.start}>
-                <RotateCcw className="size-5" aria-hidden /> Opnieuw opnemen
-              </TactileButton>
-              <p className="text-sm text-muted tabular-nums">{clock(seconds)}</p>
-            </>
-          )}
-        </div>
-      )}
-      <p className="mt-3 text-sm text-muted" role="status">
-        {status === 'requesting' && 'Kies in je browser "Toestaan" om de microfoon te gebruiken.'}
-        {status === 'recording' && 'Je neemt op. Zeg de zin hardop en druk daarna op Stop.'}
-        {status === 'idle' && !error && supported && 'Zeg de zin hardop. Daarna kun je jezelf terugluisteren naast de voice-over.'}
+  if (!supported)
+    return (
+      <p className="flex items-start gap-2 rounded-2xl bg-sunken p-4 text-sm" role="alert">
+        <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warn" aria-hidden />
+        Deze browser kan geen geluid opnemen. Je kunt de zin wel hardop zeggen en daarna typen of bouwen.
       </p>
+    );
+  const state = status === 'requesting' ? 'busy' : status === 'recording' ? 'live' : status === 'ready' ? 'again' : 'idle';
+  const label = { idle: 'Begin met opnemen', requesting: 'Wachten op toestemming', recording: 'Stop met opnemen', ready: 'Opnieuw opnemen' }[status];
+  return (
+    <div className="flex flex-col items-center px-2 pt-4 text-center">
+      <MicButton state={state} label={label} disabled={status === 'requesting'} onClick={status === 'recording' ? rec.stop : rec.start} />
+      <p className="mt-5 font-semibold" role="status">
+        {status === 'idle' && <>Tik en zeg de zin hardop {keyHint && <Key>M</Key>}</>}
+        {status === 'requesting' && 'Kies in je browser "Toestaan" voor de microfoon'}
+        {status === 'recording' && <>Je neemt op. Tik om te stoppen {keyHint && <Key>M</Key>}</>}
+        {status === 'ready' && 'Je opname staat klaar'}
+      </p>
+      {status === 'recording' && (
+        <p className="mt-2 flex items-center gap-2 font-mono text-sm tabular-nums">
+          <AudioWaveform active bars={7} className="h-6 text-accent" /> {clock(seconds)} <span className="text-muted">/ {clock(maxSeconds)}</span>
+        </p>
+      )}
+      {status === 'ready' && (
+        <TactileButton className="btn-plain mt-3" onClick={() => (playing ? rec.stopPlayback() : rec.play())}>
+          {playing ? <Square className="size-5 fill-current" aria-hidden /> : <Play className="size-5 fill-current" aria-hidden />}
+          {playing ? 'Stop' : 'Beluister je opname'} <span className="font-mono text-sm text-muted tabular-nums">{clock(seconds)}</span>
+        </TactileButton>
+      )}
       {error && (
-        <p className="mt-2 flex items-start gap-2 text-sm font-medium text-warn" role="alert">
+        <p className="mt-3 flex items-start gap-2 text-left text-sm font-medium text-warn" role="alert">
           <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /> {error}
         </p>
       )}
-      <p className="mt-2 text-xs text-muted">Je opname blijft op dit apparaat en wordt gewist zodra je verdergaat.</p>
+      <p className="mt-3 max-w-prose text-xs text-muted">Je opname blijft op dit apparaat en wordt gewist zodra je verdergaat.</p>
     </div>
   );
 }

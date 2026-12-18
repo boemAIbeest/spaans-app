@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight, Eye, Headphones, Languages, Lightbulb, List, Maximize, Pause, Play, Repeat, RotateCcw } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Eye, Headphones, Languages, Lightbulb, List, Maximize, Play, Puzzle, Repeat, RotateCcw } from 'lucide-react';
 import FocusShell, { Choice, SessionDone, SetupPanel, Stage, ThumbZone } from '../Layout/FocusShell.jsx';
 import AnimatedTabs from '../ui/AnimatedTabs.jsx';
-import AudioWaveform from '../ui/AudioWaveform.jsx';
+import AudioPill from '../ui/AudioPill.jsx';
 import Breakdown from '../ui/Breakdown.jsx';
 import Collapse from '../ui/Collapse.jsx';
 import TactileButton from '../ui/TactileButton.jsx';
-import { SPRING, stagger, staggerItem } from '../ui/motion.js';
+import { SPRING } from '../ui/motion.js';
 import { Key, PlayButton, RatePicker, Spanish, StatusBadge, Toggle, useKeys, VoiceNotice, VoicePicker } from '../ui.jsx';
 import { player, SLOW_RATE, useAudioPlayer } from '../../hooks/useAudioPlayer.js';
 import { progress, statusOf, useProgress } from '../../hooks/useProgress.js';
@@ -19,22 +19,17 @@ const LEVELS = { 1: 'Makkelijk', 2: 'Gemiddeld', 3: 'Pittig' };
 const SELECTIONS = [['all', 'Alle zinnen'], ['todo', 'Nog niet beheerst'], ['struggle', 'Struikelblokken']];
 const VIEWS = [{ id: 'focus', label: 'Focus', icon: Maximize }, { id: 'lijst', label: 'Lijst', icon: List }];
 
-function AudioControls({ sentence }) {
-  const audio = useAudioPlayer();
-  const mine = audio.id === sentence.id;
-  const busy = mine && ['loading', 'playing', 'waiting'].includes(audio.status);
+/** Een uitklapbaar deel onder de zin, zoals Uitleg in de feedbacklade. */
+function Part({ title, icon: Icon, open: initial = false, children }) {
+  const [open, setOpen] = useState(initial);
   return (
-    <div className="flex flex-col items-center">
-      <AudioWaveform active={mine && audio.status === 'playing'} bars={9} className="h-10 text-brand" />
-      <div className="mt-4 flex items-center justify-center gap-4">
-        <TactileButton className="btn-plain btn-icon rounded-full" aria-label="Speel opnieuw vanaf het begin" onClick={() => audio.play(toAudio(sentence), { loopable: true })}><RotateCcw className="size-5" aria-hidden /></TactileButton>
-        <TactileButton className="btn-primary size-18 rounded-full p-0" aria-label={busy ? 'Pauzeer' : 'Speel af'} onClick={() => audio.toggle(toAudio(sentence), { loopable: true })}>
-          {busy ? <Pause className="size-7 fill-current" aria-hidden /> : <Play className="ml-1 size-7 fill-current" aria-hidden />}
-        </TactileButton>
-        <TactileButton aria-pressed={audio.loop} aria-label="Herhaal zin" title="Herhaal de zin met 2 seconden pauze" onClick={() => audio.setLoop(!audio.loop)}
-          className={`btn btn-icon rounded-full border ${audio.loop ? 'border-brand bg-brand text-on-brand' : 'border-line bg-surface hover:bg-sunken'}`}><Repeat className="size-5" aria-hidden /></TactileButton>
-      </div>
-    </div>
+    <section className="border-t border-line">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-14 w-full items-center gap-3 text-left font-semibold">
+        <Icon className="size-5 shrink-0 text-muted" aria-hidden /> <span className="flex-1">{title}</span>
+        <ChevronDown className={`size-5 shrink-0 text-muted transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
+      </button>
+      <Collapse open={open}><div className="pb-5">{children}</div></Collapse>
+    </section>
   );
 }
 
@@ -43,8 +38,7 @@ function LinkedWords({ words }) {
   if (!words.length) return null;
   return (
     <section>
-      <h3 className="font-bold">Woorden uit deze module</h3>
-      <div className="mt-2 grid items-start gap-2 sm:grid-cols-2">
+      <div className="grid items-start gap-2 sm:grid-cols-2">
         {words.map((w) => (
           <button key={w.id} type="button" aria-expanded={open === w.id} onClick={() => { setOpen(open === w.id ? null : w.id); if (open !== w.id) player.play(w); }} className="option min-h-12 p-3.5 hover:border-brand">
             <Spanish es={w.es} gender={w.gender} className="es text-lg" /> <span className="text-muted">{w.nl}</span>
@@ -70,38 +64,56 @@ function SentenceCard({ sentence, words, blind, last, onNext, children }) {
     slow: () => player.play(toAudio(sentence), { loopable: true, rate: SLOW_RATE }),
     enter: understood ? onNext : translate,
   });
+  const audio = toAudio(sentence);
+  const linked = sentence.linkedWordIds.map((id) => words.get(id)).filter(Boolean);
   return (
     <>
       <Stage>
         {children}
         <article className="panel p-5 sm:p-9">
-          <AudioControls sentence={sentence} />
-          <div className="mt-3"><VoiceNotice ids={[sentence.id]} /></div>
-          <div className="flex min-h-36 items-center justify-center py-6 text-center">
+          <div className="flex min-h-32 flex-col justify-center">
             {textVisible
-              ? <p lang="es" className="es enter text-3xl text-balance sm:text-4xl">{sentence.es}</p>
-              : <p className="text-lg text-muted">Luister eerst. Wat heb je verstaan?</p>}
+              ? <p lang="es" className="es enter text-3xl text-balance sm:text-[2.5rem] sm:leading-tight">{sentence.es}</p>
+              : (
+                <div>
+                  <p className="font-display text-2xl font-semibold text-muted">Luister eerst. Wat heb je verstaan?</p>
+                  <button type="button" className="-ml-1 mt-1 inline-flex min-h-12 items-center gap-2 rounded-xl px-1 font-semibold text-brand underline-offset-4 hover:underline" onClick={() => setShown(true)}>
+                    <Eye className="size-5" aria-hidden /> Toon de Spaanse tekst
+                  </button>
+                </div>
+              )}
+            <Collapse open={understood}><p className="pt-3 text-xl text-muted">{sentence.nl}</p></Collapse>
+          </div>
+          <div className="mt-5 flex items-start gap-2">
+            <AudioPill item={audio} className="min-w-0 max-w-sm flex-1"
+              onPlay={() => player.play(audio, { loopable: true })} onSlow={() => player.play(audio, { loopable: true, rate: SLOW_RATE })} />
+            <Repeater />
           </div>
           <Collapse open={understood}>
-            <motion.div variants={stagger} initial="hidden" animate="shown" className="space-y-7 border-t border-line pt-6">
-              <motion.section variants={staggerItem}><h3 className="text-sm font-semibold text-muted">Natuurlijke vertaling</h3><p className="mt-1 text-xl font-semibold">{sentence.nl}</p></motion.section>
-              <motion.section variants={staggerItem}><h3 className="text-sm font-semibold text-muted">Letterlijk, woord voor woord</h3><p className="mt-1 text-lg">{sentence.literalNl}</p></motion.section>
-              <Breakdown id={sentence.id} chunks={sentence.wordBreakdown} />
-              <motion.section variants={staggerItem} className="rounded-2xl bg-accent-soft p-4"><h3 className="flex items-center gap-2 font-bold text-accent"><Lightbulb className="size-5" aria-hidden /> Grammatica-tip</h3><p className="mt-1">{sentence.grammarTip}</p></motion.section>
-            </motion.div>
+            <div className="mt-3">
+              <Part title="Zin in stukjes" icon={Puzzle} open><div className="[&_h3]:sr-only"><Breakdown id={sentence.id} chunks={sentence.wordBreakdown} /></div></Part>
+              {sentence.literalNl && <Part title="Letterlijk, woord voor woord" icon={Languages}><p className="text-lg">{sentence.literalNl}</p></Part>}
+              {sentence.grammarTip && <Part title="Grammatica-tip" icon={Lightbulb}><p className="rounded-2xl bg-accent-soft p-4">{sentence.grammarTip}</p></Part>}
+              {linked.length > 0 && <Part title="Woorden uit deze module" icon={BookOpen}><LinkedWords words={linked} /></Part>}
+            </div>
           </Collapse>
-          <Collapse open={textVisible && understood} className="pt-7"><LinkedWords words={sentence.linkedWordIds.map((id) => words.get(id)).filter(Boolean)} /></Collapse>
         </article>
       </Stage>
       <ThumbZone>
-        {understood ? <TactileButton className="btn-primary enter min-h-14 w-full text-lg" onClick={onNext}>{last ? 'Afronden' : 'Volgende zin'} <ArrowRight className="size-5" aria-hidden /> <Key>Enter</Key></TactileButton> : (
-          <div className={`grid gap-2 ${textVisible ? '' : 'sm:grid-cols-2'}`}>
-            {!textVisible && <TactileButton className="btn-plain min-h-14" onClick={() => setShown(true)}><Eye className="size-5" aria-hidden /> Toon Spaanse tekst</TactileButton>}
-            <TactileButton className="btn-primary min-h-14 text-lg" onClick={translate}><Languages className="size-5" aria-hidden /> Vertaal &amp; begrijp <Key>Enter</Key></TactileButton>
-          </div>
-        )}
+        {understood
+          ? <TactileButton className="btn-primary enter min-h-14 w-full text-lg" onClick={onNext}>{last ? 'Afronden' : 'Volgende zin'} <ArrowRight className="size-5" aria-hidden /> <Key>Enter</Key></TactileButton>
+          : <TactileButton className="btn-primary min-h-14 w-full text-lg" onClick={translate}><Languages className="size-5" aria-hidden /> Vertaal &amp; begrijp <Key>Enter</Key></TactileButton>}
       </ThumbZone>
     </>
+  );
+}
+
+/** Herhaal de zin steeds opnieuw, met een korte pauze. */
+function Repeater() {
+  const audio = useAudioPlayer();
+  return (
+    <TactileButton aria-pressed={audio.loop} aria-label="Herhaal de zin" title="Herhaal de zin met 2 seconden pauze" onClick={() => audio.setLoop(!audio.loop)}
+      className={`btn btn-icon mt-1 size-12 rounded-full border ${audio.loop ? 'border-brand bg-brand text-on-brand' : 'border-line bg-surface text-ink hover:border-control'}`}><Repeat className="size-5" aria-hidden /></TactileButton>
   );
 }
 
@@ -134,7 +146,7 @@ function Focus({ module, sentences, words }) {
     <FocusShell label={`Zinnen: ${module.title}`} pos={pos + 1} done={done ? sentences.length : pos} total={sentences.length} step={done ? 'klaar' : pos}
       options={<Toggle checked={settings.blind} onChange={(blind) => set({ blind })}>Blind luisteren</Toggle>}>
       {done ? (
-        <SessionDone actions={<>
+        <SessionDone score={1} actions={<>
           <TactileButton className="btn-primary" onClick={() => { setPos(0); setDone(false); }}><RotateCcw className="size-5" aria-hidden /> Nog een ronde</TactileButton>
           <TactileButton className="btn-plain" onClick={closeSession}>Terug naar de module</TactileButton>
         </>}><p>Dit was de laatste zin. Je dagelijkse sessie kijkt zelf welke zinnen je nog eens nodig hebt.</p></SessionDone>

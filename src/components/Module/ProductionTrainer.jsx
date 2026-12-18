@@ -47,8 +47,10 @@ function ProductionExercise({ sentence, last, onNext, children }) {
   const next = () => {
     player.stop();
     rec.stopPlayback();
-    onNext();
+    onNext(checked?.result ? checked.result.score / 100 : null);
   };
+  // Pas als er iets te controleren is, wordt controleren de hoofdknop. Tot dan is de microfoon (of het veld) dat.
+  const ready = { speak: speech.status === 'done' && !!speech.transcript.trim(), record: rec.status === 'ready', type: !!text.trim(), build: built.length > 0 }[mode];
   const toggleTile = (i) => {
     const id = tiles[i]?.id;
     if (id && mode === 'build' && !checked) setBuilt(built.includes(id) ? built.filter((x) => x !== id) : [...built, id]);
@@ -94,8 +96,8 @@ function ProductionExercise({ sentence, last, onNext, children }) {
           <section className="panel space-y-4 p-4 sm:p-6" aria-label="Stap 1: zeg het hardop">
             <ModePicker mode={mode} setMode={setMode} modes={['speak', 'record', 'type', 'build'].filter((m) => m !== 'speak' || speech.supported)} />
             <Notice>{notice}</Notice>
-            {mode === 'speak' && <SpeechPad speech={speech} />}
-            {mode === 'record' && <RecorderPanel rec={rec} />}
+            {mode === 'speak' && <SpeechPad speech={speech} keyHint />}
+            {mode === 'record' && <RecorderPanel rec={rec} keyHint />}
             {mode === 'type' && <TypeInput text={text} setText={setText} onEnter={check} />}
             {mode === 'build' && <WordBank tiles={tiles} value={built} onChange={setBuilt} />}
           </section>
@@ -124,10 +126,12 @@ function ProductionExercise({ sentence, last, onNext, children }) {
                 <ul className="mt-1 space-y-1">{sentence.acceptedAlternatives.map((a) => <li key={a} lang="es" className="es text-lg">{a}</li>)}</ul>
               </motion.div>
             )}
-            <motion.div variants={staggerItem} className="space-y-2 rounded-2xl bg-accent-soft p-4 text-sm">
-              {sentence.literalNl && <p><span className="font-semibold text-accent">Letterlijk: </span>{sentence.literalNl}</p>}
-              {sentence.grammarTip && <p><span className="font-semibold text-accent">Tip: </span>{sentence.grammarTip}</p>}
-            </motion.div>
+            {(sentence.literalNl || sentence.grammarTip) && (
+              <motion.div variants={staggerItem} className="space-y-2 rounded-2xl bg-accent-soft p-4">
+                {sentence.literalNl && <p><span className="font-semibold text-accent">Letterlijk: </span>{sentence.literalNl}</p>}
+                {sentence.grammarTip && <p><span className="font-semibold text-accent">Tip: </span>{sentence.grammarTip}</p>}
+              </motion.div>
+            )}
             <div className="space-y-2">
               <VoiceNotice ids={[sentence.id]} />
               <VoicePicker item={sentence} />
@@ -139,7 +143,9 @@ function ProductionExercise({ sentence, last, onNext, children }) {
       <ThumbZone>
         {checked ? (
           <TactileButton className="btn-primary enter min-h-14 w-full text-lg" onClick={next}>{last ? 'Afronden' : 'Volgende opdracht'} <ArrowRight className="size-5" aria-hidden /> <Key>Enter</Key></TactileButton>
-        ) : <TactileButton className="btn-primary min-h-14 w-full text-lg" onClick={check}>Controleer &amp; Vergelijk <Key>Enter</Key></TactileButton>}
+        ) : ready
+          ? <TactileButton className="btn-primary min-h-14 w-full text-lg" onClick={check}>Controleer &amp; vergelijk <Key>Enter</Key></TactileButton>
+          : <TactileButton className="btn-plain min-h-14 w-full" onClick={check}><Eye className="size-5" aria-hidden /> Toon het voorbeeld <Key>Enter</Key></TactileButton>}
       </ThumbZone>
     </>
   );
@@ -150,6 +156,7 @@ export default function ProductionTrainer({ module, session }) {
   const [run, setRun] = useState(0);
   const [pos, setPos] = useState(0);
   const [done, setDone] = useState(false);
+  const scores = useRef([]); // per opdracht 0..1, of null als er niets te vergelijken viel
 
   // Selectie vastleggen op het moment van kiezen, zodat de lijst niet verspringt terwijl je oefent.
   const sentences = useMemo(() => {
@@ -160,22 +167,26 @@ export default function ProductionTrainer({ module, session }) {
     });
   }, [module, selection, run, session]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const reset = () => { player.stop(); setPos(0); setDone(false); };
-  useEffect(() => { setPos(0); setDone(false); }, [session]);
+  const reset = () => { player.stop(); setPos(0); setDone(false); scores.current = []; };
+  useEffect(() => { setPos(0); setDone(false); scores.current = []; }, [session]);
   const go = (step) => { player.stop(); setPos((p) => Math.min(Math.max(p + step, 0), sentences.length - 1)); };
-  const onNext = () => {
+  const onNext = (score) => {
+    scores.current[pos] = score;
     if (pos >= sentences.length - 1) { player.stop(); setDone(true); } else setPos(pos + 1);
   };
 
   const sentence = sentences[pos];
+  // Gemiddelde van wat vergeleken kon worden. Alleen opgenomen of overgeslagen telt als gedaan: dan is de score 1.
+  const measured = scores.current.filter((x) => typeof x === 'number');
+  const score = measured.length ? measured.reduce((a, b) => a + b, 0) / measured.length : 1;
   if (session && sentence)
     return (
       <FocusShell label={`Spreken: ${module.title}`} pos={pos + 1} done={done ? sentences.length : pos} total={sentences.length} step={done ? 'klaar' : pos} voice={false}>
         {done ? (
-          <SessionDone actions={<>
+          <SessionDone score={score} actions={<>
             <TactileButton className="btn-primary" onClick={() => { setRun((x) => x + 1); reset(); if (selection !== 'all') setSelection('all'); }}><RotateCcw className="size-5" aria-hidden /> Opnieuw beginnen</TactileButton>
             <TactileButton className="btn-plain" onClick={closeSession}>Terug naar de module</TactileButton>
-          </>}><p>Je hebt {sentences.length} {sentences.length === 1 ? 'opdracht' : 'opdrachten'} gedaan. Vrij oefenen telt mee voor je activiteit, niet voor je herhaalschema.</p></SessionDone>
+          </>}><p>Je hebt {sentences.length} {sentences.length === 1 ? 'opdracht' : 'opdrachten'} gedaan{measured.length ? `, gemiddeld ${Math.round(score * 100)}% zoals het voorbeeld` : ''}. Vrij oefenen telt mee voor je activiteit, niet voor je herhaalschema.</p></SessionDone>
         ) : (
           <motion.div key={`${run}-${sentence.id}`} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={SPRING} className="flex flex-1 flex-col">
             <ProductionExercise sentence={sentence} last={pos === sentences.length - 1} onNext={onNext}>
