@@ -84,7 +84,7 @@ export default function WordListView({ module }) {
         <label className="relative block">
           <span className="sr-only">Zoek in Spaans en Nederlands</span>
           <Search className="pointer-events-none absolute top-3.5 left-4 size-5 text-muted" aria-hidden />
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Zoek in Spaans of Nederlands" className="field w-full pl-12" />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Zoek een woord" className="field w-full pl-12" />
         </label>
         <label><span className="sr-only">Woordsoort</span>
           <select value={pos} onChange={(e) => setPos(e.target.value)} className="field w-full">
