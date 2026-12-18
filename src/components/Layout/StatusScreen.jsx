@@ -99,14 +99,14 @@ function Backup() {
       <p className="mt-2 text-muted">Je voortgang staat alleen op dit apparaat. Met een back-up zet je hem over naar een andere telefoon of browser.</p>
       <p className={`mt-2 font-semibold ${last.warn ? 'text-warn' : 'text-good'}`}>{last.days === null ? 'Je hebt nog geen back-up gemaakt.' : `Laatste ${last.text.toLowerCase()}.`}</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <TactileButton className="btn-primary" onClick={download}><Download className="size-5 shrink-0" aria-hidden /> Download je back-up</TactileButton>
-        <label className="btn-plain cursor-pointer focus-within:outline-3 focus-within:outline-brand">
+        <TactileButton className={pending ? 'btn-plain' : 'btn-primary'} onClick={download}><Download className="size-5 shrink-0" aria-hidden /> Download je back-up</TactileButton>
+        <label className="btn-plain cursor-pointer focus-within:outline-3 focus-within:outline-accent">
           <Upload className="size-5 shrink-0" aria-hidden /> Zet een back-up terug
           <input type="file" accept="application/json,.json" className="sr-only" onChange={choose} />
         </label>
       </div>
       {pending && (
-        <div className="mt-4 rounded-2xl bg-warn-soft p-4 text-warn">
+        <div className="mt-4 rounded-2xl border border-warn bg-warn-soft p-4 text-ink">
           <p>De back-up bevat {globalStats(pending).learned} geleerde woorden en zinnen. Nu heb je er {globalStats(state).learned}. Terugzetten vervangt je huidige voortgang.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <TactileButton className="btn-primary" onClick={restore}>Ja, zet terug</TactileButton>
@@ -135,7 +135,7 @@ function AppStatus() {
         </li>
       </ul>
       {pwa.isIos && !pwa.installed && <p className="mt-3 rounded-2xl bg-sunken p-3 text-sm">Let op: op een iPhone heeft de app op je beginscherm een eigen opslag. Heb je hier in Safari al geoefend, maak dan eerst een back-up en zet die in de app terug.</p>}
-      {pwa.canPrompt && <TactileButton className="btn-primary mt-4" onClick={pwa.install}><Download className="size-5" aria-hidden /> Installeren</TactileButton>}
+      {pwa.canPrompt && <TactileButton className="btn-plain mt-4" onClick={pwa.install}><Download className="size-5" aria-hidden /> Installeren</TactileButton>}
     </section>
   );
 }
@@ -147,8 +147,8 @@ export default function StatusScreen() {
     <>
       <h1 className="text-3xl font-semibold sm:text-4xl">Voortgang</h1>
       <dl className="mt-5 grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
-        {[['Geleerd', stats.learned], ['Beheerst', stats.mastered], ['Struikelblokken', stats.struggles], ['Nu herhalen', stats.due]].map(([name, n]) => (
-          <div key={name} className="panel flex flex-col-reverse px-2 py-4"><dt className="text-sm text-muted">{name}</dt><dd className="font-display text-3xl font-semibold tabular-nums">{n}</dd></div>
+        {[['Geleerd', stats.learned, 'bg-mark'], ['Beheerst', stats.mastered, 'bg-good'], ['Struikelblokken', stats.struggles, 'bg-warn'], ['Nu herhalen', stats.due, 'bg-accent']].map(([name, n, dot]) => (
+          <div key={name} className="panel flex flex-col-reverse px-2 py-4"><dt className="flex items-center justify-center gap-2 text-sm text-muted"><span className={`size-2 rounded-full ${dot}`} aria-hidden />{name}</dt><dd className="font-mono text-3xl font-semibold tabular-nums">{n}</dd></div>
         ))}
       </dl>
       <div className="mt-5 grid items-start gap-5 md:grid-cols-2">

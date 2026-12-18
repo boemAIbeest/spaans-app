@@ -21,7 +21,10 @@
       // Thema zetten vóór de eerste weergave, zodat het scherm niet flitst.
       try {
         var s = JSON.parse(localStorage.getItem('spaans-leren:progress:v3') || localStorage.getItem('spaans-leren:progress') || '{}').settings;
-        if (s && s.theme === 'dark') document.documentElement.classList.add('dark');
+        if (s && s.theme === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.querySelector('meta[name=theme-color]').setAttribute('content', '#141210');
+        }
       } catch (e) {}
     </script>
   </head>

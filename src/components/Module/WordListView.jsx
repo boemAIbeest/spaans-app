@@ -1,7 +1,7 @@
 import { memo, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import TactileButton from '../ui/TactileButton.jsx';
-import { PlayButton, RatePicker, Spanish, STATUS_OPTIONS, StatusBadge, Toggle, VoiceNotice, VoicePicker } from '../ui.jsx';
+import { PlayButton, RatePicker, Spanish, STATUS_OPTIONS, Toggle, VoiceNotice, VoicePicker } from '../ui.jsx';
 import { statusOf, useProgress } from '../../hooks/useProgress.js';
 import { stripAccents } from '../../lib/text.js';
 
@@ -25,16 +25,29 @@ function Veil({ hidden, label, children }) {
   );
 }
 
-const badge = (w) => (w.gender === 'm' ? 'bg-brand-soft text-brand' : w.gender === 'v' ? 'bg-accent-soft text-accent' : 'bg-sunken text-muted');
 const genderLabel = { m: ' (m)', v: ' (v)', onzijdig: ' (o)' };
+
+// Elke status: een stip plus tekst, zodat kleur nooit het enige signaal is.
+const DOT = { new: 'bg-control', learning: 'bg-accent', mastered: 'bg-good', struggle: 'bg-warn' };
+const TEXT = { new: 'text-muted', learning: 'text-accent', mastered: 'text-good', struggle: 'text-warn' };
+const LABEL = Object.fromEntries(STATUS_OPTIONS);
+
+function StatusDot({ id, items }) {
+  const st = statusOf(items, id);
+  return (
+    <span className={`inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap ${TEXT[st]}`}>
+      <span className={`size-2.5 shrink-0 rounded-full ${DOT[st]}`} aria-hidden />{LABEL[st]}
+    </span>
+  );
+}
 
 const WordRow = memo(function WordRow({ word, items, hideNl, hideEs }) {
   return (
-    <li className="lazy-row grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-3 border-b border-line p-4 last:border-0 sm:p-5 md:grid-cols-[auto_1fr_1fr_auto]">
+    <li className="lazy-row grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-3 border-b border-line p-4 last:border-0 sm:p-5 md:grid-cols-[auto_1fr_1fr_9rem]">
       <PlayButton item={word} label={hideEs ? 'Luister naar het woord' : undefined} />
       <Veil hidden={hideEs} label="Spaans verborgen, klik om te tonen">
-        <Spanish es={word.es} gender={word.gender} className="es text-2xl font-semibold" />
-        <p lang="es" className="es mt-1 text-lg">{word.exampleEs}</p>
+        <Spanish es={word.es} gender={word.gender} className="es text-2xl" />
+        <p lang="es" className="mt-1 font-display text-lg font-normal">{word.exampleEs}</p>
       </Veil>
       <div className="max-md:col-start-2">
         <Veil hidden={hideNl} label="Nederlands verborgen, klik om te tonen">
@@ -43,8 +56,8 @@ const WordRow = memo(function WordRow({ word, items, hideNl, hideEs }) {
         </Veil>
       </div>
       <div className="flex flex-col items-start gap-2 max-md:col-start-2 md:row-span-2 md:items-end">
-        <StatusBadge id={word.id} items={items} />
-        <span className={`chip ${badge(word)}`}>{word.pos}{genderLabel[word.gender] ?? ''}</span>
+        <StatusDot id={word.id} items={items} />
+        <span className="text-sm text-muted">{word.pos}{genderLabel[word.gender] ?? ''}</span>
       </div>
       {!hideNl && !hideEs && <p className="col-start-2 text-sm text-muted md:col-end-4">{word.note}</p>}
     </li>
@@ -67,7 +80,7 @@ export default function WordListView({ module }) {
 
   return (
     <>
-      <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
+      <div className="panel grid gap-3 p-4 sm:grid-cols-[1fr_auto_auto] sm:p-5">
         <label className="relative block">
           <span className="sr-only">Zoek in Spaans en Nederlands</span>
           <Search className="pointer-events-none absolute top-3.5 left-4 size-5 text-muted" aria-hidden />
@@ -85,14 +98,14 @@ export default function WordListView({ module }) {
           </select>
         </label>
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
         <Toggle checked={hideNl} onChange={setHideNl}>Verberg Nederlands</Toggle>
         <Toggle checked={hideEs} onChange={setHideEs}>Verberg Spaans</Toggle>
         <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto"><VoicePicker className="w-full sm:w-64" /><RatePicker /></div>
       </div>
 
       <p className="mt-5 mb-2 text-sm text-muted" role="status">
-        {shown.length} van {module.words.length} woorden. <span lang="es" className="chip bg-brand-soft text-brand">el</span> is mannelijk, <span lang="es" className="chip bg-accent-soft text-accent">la</span> is vrouwelijk.
+        {shown.length} van {module.words.length} woorden. <span lang="es" className="chip bg-accent-soft text-accent">el</span> is mannelijk, <span lang="es" className="chip bg-brand-soft text-brand">la</span> is vrouwelijk.
       </p>
       {shown.length ? (
         <ul className="panel">{shown.map((w) => <WordRow key={w.id} word={w} items={items} hideNl={hideNl} hideEs={hideEs} />)}</ul>

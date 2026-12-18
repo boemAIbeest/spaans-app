@@ -13,7 +13,8 @@ export default function AppNotices({ practising }) {
   const install = !pwa.installed && !pwa.dismissed && pwa.isTouch && (pwa.canPrompt || pwa.isIos);
   if (!pwa.updateReady && !install) return null;
   return (
-    <aside className="enter fixed inset-x-3 bottom-[calc(var(--nav)+0.75rem)] z-20 mx-auto max-w-md rounded-3xl border border-line bg-surface p-4 shadow-float" aria-label={pwa.updateReady ? 'Nieuwe versie' : 'Installeren'}>
+    // Een nieuwe versie zweeft onderaan; de installatie-uitnodiging staat onder aan de pagina, zodat hij nooit een knop bedekt.
+    <aside className={`enter z-20 mx-auto max-w-md rounded-3xl ${pwa.updateReady ? 'fixed inset-x-3 bottom-[calc(var(--nav)+0.75rem)]' : 'mx-3 mt-6 mb-[calc(var(--nav)+1rem)] sm:mx-auto'} border border-line bg-surface p-4 shadow-float`} aria-label={pwa.updateReady ? 'Nieuwe versie' : 'Installeren'}>
       {pwa.updateReady ? (
         <div className="flex items-center gap-3">
           <p className="flex-1 font-semibold">Er is een nieuwe versie.</p>

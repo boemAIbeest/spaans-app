@@ -18,7 +18,7 @@ const TABS = [
   { id: 'woorden', label: 'Woordenlijst', short: 'Woorden', icon: BookOpen, View: WordListView },
   { id: 'kaarten', label: 'Flitskaarten', short: 'Kaarten', icon: Layers, View: FlashcardDeck },
   { id: 'zinnen', label: 'Volledige zinnen', short: 'Zinnen', icon: Headphones, View: SentenceTrainer },
-  { id: 'dialogen', label: 'Dialogen', short: 'Dialoog', icon: MessagesSquare, View: DialogueTrainer },
+  { id: 'dialogen', label: 'Dialogen', short: 'Dialogen', icon: MessagesSquare, View: DialogueTrainer },
   { id: 'spreken', label: 'Actief spreken', short: 'Spreken', icon: Mic, View: ProductionTrainer },
   { id: 'quiz', label: 'Quiz', short: 'Quiz', icon: ListChecks, View: QuizMix },
 ];
@@ -67,11 +67,12 @@ export default function ModuleWorkspace({ entry, tab, session }) {
       {!focus && (
         <>
           <a href="#/beginner" className="-ml-2 inline-flex min-h-12 items-center gap-2 rounded-full px-3 font-medium text-muted hover:text-ink"><ArrowLeft className="size-5" aria-hidden /> Alle modules</a>
-          <h1 className="mt-1 text-3xl leading-tight font-semibold sm:text-4xl">{entry.order}. {module.title}</h1>
+          <p className="mt-2 font-mono text-sm font-semibold text-muted">Module {entry.order}</p>
+          <h1 className="mt-0.5 text-3xl leading-tight font-semibold sm:text-4xl">{module.title}</h1>
           {active.id === 'woorden' && <p className="mt-2 max-w-prose text-muted sm:text-lg">{module.description}</p>}
 
           <section className="panel mt-5 overflow-hidden">
-            <button type="button" aria-expanded={grammar} onClick={() => setGrammar(!grammar)} className="flex min-h-14 w-full items-center gap-3 px-5 py-3 text-left font-semibold sm:px-6">
+            <button type="button" aria-expanded={grammar} onClick={() => setGrammar(!grammar)} className="flex min-h-14 w-full items-center gap-3 px-5 py-3 text-left font-display text-lg font-semibold sm:px-6">
               <NotebookText className="size-5 text-accent" aria-hidden /> Grammatica Spiekbriefje
               <ChevronDown className={`ml-auto size-5 transition-transform duration-300 ${grammar ? 'rotate-180' : ''}`} aria-hidden />
             </button>

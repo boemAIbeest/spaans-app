@@ -33,7 +33,7 @@ export default function QuizMix({ module, session }) {
           <p>{total - missed.length} van {total} zonder fouten</p>
           {missed.length > 0 && (
             <div className="panel mt-6 p-5 text-left text-base text-ink">
-              <h3 className="font-bold">Kijk hier nog eens naar</h3>
+              <h3 className="font-display text-lg font-semibold">Kijk hier nog eens naar</h3>
               <ul className="mt-2 divide-y divide-line">{missed.map((t) => <li key={t.id} className="grid grid-cols-2 gap-4 py-2.5"><Spanish es={spanishOf(t)} gender={t.raw.gender} className="es text-lg" /><span className="self-center text-muted">{dutchOf(t)}</span></li>)}</ul>
             </div>
           )}

@@ -79,7 +79,7 @@ export default function FeedbackDrawer({ exercise, result, outcome, onContinue }
               <span className={`relative grid size-9 shrink-0 place-items-center rounded-full text-on-brand ${mark}`}><Icon className="size-5" strokeWidth={2.75} aria-hidden />{outcome.struggleCleared && <Celebrate />}</span>
               <div className="min-w-0 flex-1 self-center break-words">
                 <p className={`font-display text-xl leading-tight font-semibold ${text}`}>{title}</p>
-                {result.verdict !== 'correct' && result.message && !/^nog niet goed\.?$/i.test(result.message) && <p className="mt-0.5">{result.message}</p>}
+                {result.verdict !== 'correct' && result.message?.replace(/^nog niet goed\.?\s*/i, '') && <p className="mt-0.5">{result.message.replace(/^nog niet goed\.?\s*/i, '')}</p>}
                 {news && <p className="mt-1 flex items-start gap-1.5 font-semibold">{!outcome.struggleStarted && <Sprout className={`mt-0.5 size-5 shrink-0 ${text}`} aria-hidden />}<span className="min-w-0">{news}</span></p>}
               </div>
             </div>

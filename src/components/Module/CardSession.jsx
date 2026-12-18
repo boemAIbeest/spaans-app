@@ -17,28 +17,28 @@ function Face({ card, side, back, flipped, hint, onHint }) {
   const spanish = side === 'es';
   const hidden = flipped !== !!back;
   return (
-    <div className={`flip-face relative flex min-h-[min(25rem,52dvh)] flex-col items-center justify-center overflow-hidden rounded-[2rem] p-6 text-center shadow-float sm:p-9 ${back ? 'flip-back' : ''} ${spanish ? 'bg-forest text-cream' : 'border border-line bg-surface'}`}
+    <div className={`flip-face relative flex min-h-[min(25rem,52dvh)] flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-line bg-surface p-6 text-center shadow-card sm:p-9 ${back ? 'flip-back' : ''}`}
       aria-hidden={hidden} inert={hidden}>
-      <p className={`text-sm font-semibold ${spanish ? 'text-cream/80' : 'text-muted'}`}>{spanish ? 'Spaans' : 'Nederlands'}</p>
-      <p lang={spanish ? 'es' : 'nl'} className={`my-auto py-5 leading-snug text-balance ${spanish ? 'font-display font-medium' : 'font-semibold'} ${textSize(card[side])}`}>{card[side]}</p>
+      <p className={`text-sm font-semibold ${spanish ? 'text-accent' : 'text-muted'}`}>{spanish ? 'Spaans' : 'Nederlands'}</p>
+      <p lang={spanish ? 'es' : 'nl'} className={`my-auto py-5 leading-snug text-balance ${spanish ? 'es' : 'font-semibold'} ${textSize(card[side])}`}>{card[side]}</p>
       {spanish && (
-        <TactileButton className="btn bg-cream/15 hover:bg-cream/25" onClick={(e) => { e.stopPropagation(); player.play(card); }}>
-          <Volume2 className="size-5" aria-hidden /> Luister <ItemWaveform id={card.id} bars={5} className="h-5 text-cream" /> <Key>Spatie</Key>
+        <TactileButton className="btn-plain" onClick={(e) => { e.stopPropagation(); player.play(card); }}>
+          <Volume2 className="size-5" aria-hidden /> Luister <ItemWaveform id={card.id} bars={5} className="h-5 text-mark" /> <Key>Spatie</Key>
         </TactileButton>
       )}
-      {back && <p className={`mt-5 max-w-prose ${spanish ? 'text-cream/90' : 'text-muted'}`}>{card.explanation}</p>}
+      {back && <p className="mt-5 max-w-prose text-muted">{card.explanation}</p>}
       {!back && card.hint && (
         <div className="mt-4 flex min-h-12 items-center">
           {hint ? <p className="enter">{card.hint}</p> : (
-            <TactileButton className={`btn ${spanish ? 'hover:bg-cream/15' : 'hover:bg-sunken'}`} onClick={(e) => { e.stopPropagation(); onHint(); }}>
-              <Lightbulb className="size-5" aria-hidden /> Hint <Key>H</Key>
+            <TactileButton className="btn hover:bg-sunken" onClick={(e) => { e.stopPropagation(); onHint(); }}>
+              <Lightbulb className="size-5" aria-hidden /> Tip <Key>H</Key>
             </TactileButton>
           )}
         </div>
       )}
       {/* Lichtglans die over de kaart trekt terwijl hij draait. */}
       <motion.span key={String(flipped)} initial={{ opacity: 0 }} animate={{ opacity: flipped || back ? [0, 0.35, 0] : 0 }} transition={{ duration: 0.45 }}
-        className="pointer-events-none absolute inset-0 bg-linear-120 from-transparent via-white/60 to-transparent" aria-hidden />
+        className="pointer-events-none absolute inset-0 bg-linear-120 from-transparent via-brand-soft to-transparent" aria-hidden />
     </div>
   );
 }
@@ -136,7 +136,7 @@ function FlipCard({ card, turn, left, direction, autoplay, onAnswer }) {
           ? (
             <div className="enter grid grid-cols-2 gap-3">
               <TactileButton className="btn-plain min-h-16 px-3 text-base sm:text-lg" onClick={() => answer(false)}><RotateCcw className="size-5 shrink-0" aria-hidden /> Nog oefenen <Key>←</Key></TactileButton>
-              <TactileButton className="btn-primary min-h-16 px-3 text-base sm:text-lg" onClick={() => answer(true)}><Check className="size-5 shrink-0" aria-hidden /> Ik wist dit <Key>→</Key></TactileButton>
+              <TactileButton className="btn min-h-16 border border-good bg-good-soft px-3 text-base text-good enabled:hover:bg-good-soft/70 sm:text-lg" onClick={() => answer(true)}><Check className="size-5 shrink-0" aria-hidden /> Ik wist dit <Key>→</Key></TactileButton>
             </div>
           )
           : <TactileButton className="btn-primary min-h-16 w-full text-lg" onClick={flip}><RotateCw className="size-5" aria-hidden /> Draai om <Key>Enter</Key></TactileButton>}
