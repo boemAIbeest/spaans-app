@@ -11,7 +11,7 @@ import { closeSession, openSession } from '../../lib/route.js';
 import { toCard } from '../../lib/session.js';
 import { shuffle } from '../../lib/text.js';
 
-const SELECTIONS = [['all', 'Alle kaarten'], ['todo', 'Alleen nog niet beheerst'], ['struggle', 'Alleen struikelblokken']];
+const SELECTIONS = [['all', 'Alle kaarten'], ['todo', 'Nog niet beheerst'], ['struggle', 'Struikelblokken']];
 const DIRECTIONS = [{ id: 'es-nl', label: 'Spaans → Nederlands' }, { id: 'nl-es', label: 'Nederlands → Spaans' }];
 
 function Direction() {
@@ -36,7 +36,7 @@ export default function FlashcardDeck({ module, session }) {
 
   if (session && cards.length)
     return (
-      <CardSession key={round} label={`Flipcards: ${module.title}`} cards={cards} direction={settings.direction} autoplay={settings.autoplay} options={<Direction />}
+      <CardSession key={round} label={`Flitskaarten: ${module.title}`} cards={cards} direction={settings.direction} autoplay={settings.autoplay} options={<Direction />}
         actions={<>
           <TactileButton className="btn-primary" onClick={() => { setMixed(true); setRound(round + 1); }}><RotateCcw className="size-5" aria-hidden /> Nog een ronde</TactileButton>
           <TactileButton className="btn-plain" onClick={closeSession}>Terug naar de module</TactileButton>
@@ -44,7 +44,7 @@ export default function FlashcardDeck({ module, session }) {
     );
 
   return (
-    <SetupPanel icon={Layers} title="Flipcards" text="Draai een kaart om en kijk of je het wist. Wat je nog wilt oefenen, komt een paar kaarten later terug."
+    <SetupPanel icon={Layers} title="Flitskaarten" text="Draai een kaart om en kijk of je het wist. Wat je nog wilt oefenen, komt een paar kaarten later terug."
       action={cards.length
         ? <TactileButton className="btn-primary min-h-14 w-full text-lg" onClick={openSession}><Play className="size-5 fill-current" aria-hidden /> Start met {cards.length} {cards.length === 1 ? 'kaart' : 'kaarten'}</TactileButton>
         : <div className="rounded-2xl bg-sunken p-4 text-center">

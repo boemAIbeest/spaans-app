@@ -6,6 +6,7 @@ import TactileButton from '../ui/TactileButton.jsx';
 import { globalStats, parseProgress, progress, useProgress } from '../../hooks/useProgress.js';
 import { usePwa } from '../../hooks/usePwa.js';
 import { dayKey } from '../../lib/srs.js';
+import { backupStatus } from '../../lib/stats.js';
 import { requestPersistence, storageStatus } from '../../utils/storageEngine.js';
 
 const size = (bytes) => {
@@ -28,13 +29,13 @@ function Storage() {
         {status.persisted ? 'Permanente opslag actief' : 'Standaard browser-opslag'}
       </p>
       <p className="mt-3 text-muted">
-        {status.persisted ? 'Je telefoon ruimt je voortgang niet automatisch op.' : 'Je voortgang is opgeslagen, maar de browser mag hem opruimen als je de app lang niet gebruikt. Installeer de app en maak af en toe een back-up.'}
+        {status.persisted ? 'Je apparaat ruimt je voortgang niet automatisch op.' : 'Je voortgang is opgeslagen, maar de browser mag hem opruimen als je de app lang niet gebruikt. Installeer de app en maak af en toe een back-up.'}
       </p>
       {!status.persisted && <TactileButton className="btn-plain mt-3" onClick={ask}>Vraag permanente opslag aan</TactileButton>}
       {refused && !status.persisted && <p className="mt-2 text-sm text-muted" role="status">De browser geeft nog geen toestemming. Vaak lukt het wel nadat je de app hebt geïnstalleerd.</p>}
       <dl className="mt-4 space-y-2 border-t border-line pt-4">
         {status.usage !== null && <div className="flex justify-between gap-4"><dt className="text-muted">Gebruikte ruimte</dt><dd className="font-semibold tabular-nums">{size(status.usage)}{status.quota ? ` van ${size(status.quota)}` : ''}</dd></div>}
-        <div className="flex justify-between gap-4"><dt className="text-muted">Hoofdopslag</dt><dd className="text-right font-semibold">{status.durable ? 'IndexedDB, met kopie' : 'Alleen localStorage'}</dd></div>
+        <div className="flex justify-between gap-4"><dt className="text-muted">Opslag</dt><dd className="text-right font-semibold">{status.durable ? 'In je browser, met een reservekopie' : 'In je browser, zonder reservekopie'}</dd></div>
       </dl>
     </section>
   );
@@ -45,6 +46,7 @@ function Backup() {
   const { isTouch } = usePwa();
   const [pending, setPending] = useState(null);
   const [message, setMessage] = useState(null);
+  const last = backupStatus(state.settings.lastBackupAt, true, Date.now());
 
   const download = async () => {
     const file = new File([progress.exportJson()], `spaans-backup-${dayKey(Date.now())}.json`, { type: 'application/json' });
@@ -52,6 +54,7 @@ function Backup() {
     if (isTouch && navigator.canShare?.({ files: [file] })) {
       try {
         await navigator.share({ files: [file], title: 'Back-up Spaans' });
+        progress.set({ lastBackupAt: new Date().toISOString() });
         return setMessage({ text: 'Back-up gedeeld.' });
       } catch (e) {
         if (e.name === 'AbortError') return undefined; // zelf geannuleerd
@@ -65,6 +68,7 @@ function Backup() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
+    progress.set({ lastBackupAt: new Date().toISOString() });
     return setMessage({ text: 'Back-up gedownload.' });
   };
 
@@ -79,7 +83,7 @@ function Backup() {
       if (Object.keys(backup.items).length) setPending(backup);
       else setMessage({ error: true, text: 'Deze back-up bevat geen voortgang. Er is niets veranderd.' });
     } catch (err) {
-      setMessage({ error: true, text: err instanceof SyntaxError ? 'Dit bestand is geen geldige JSON.' : err.message });
+      setMessage({ error: true, text: err instanceof SyntaxError ? 'Dit bestand is geen back-up van deze app.' : /back-up/.test(err.message) ? err.message : 'Terugzetten is niet gelukt. Probeer een ander bestand.' });
     }
   };
 
@@ -92,19 +96,20 @@ function Backup() {
   return (
     <section className="panel p-5 sm:p-6" aria-labelledby="backup-title">
       <h2 id="backup-title" className="text-xl font-semibold">Back-up</h2>
-      <p className="mt-2 text-muted">Je voortgang staat alleen op dit toestel. Met een back-up zet je hem over naar een andere telefoon of browser.</p>
+      <p className="mt-2 text-muted">Je voortgang staat alleen op dit apparaat. Met een back-up zet je hem over naar een andere telefoon of browser.</p>
+      <p className={`mt-2 font-semibold ${last.warn ? 'text-warn' : 'text-good'}`}>{last.days === null ? 'Je hebt nog geen back-up gemaakt.' : `Laatste ${last.text.toLowerCase()}.`}</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <TactileButton className="btn-primary" onClick={download}><Download className="size-5 shrink-0" aria-hidden /> Download Backup (.json)</TactileButton>
+        <TactileButton className="btn-primary" onClick={download}><Download className="size-5 shrink-0" aria-hidden /> Download je back-up</TactileButton>
         <label className="btn-plain cursor-pointer focus-within:outline-3 focus-within:outline-brand">
-          <Upload className="size-5 shrink-0" aria-hidden /> Herstel Backup (.json)
+          <Upload className="size-5 shrink-0" aria-hidden /> Zet een back-up terug
           <input type="file" accept="application/json,.json" className="sr-only" onChange={choose} />
         </label>
       </div>
       {pending && (
         <div className="mt-4 rounded-2xl bg-warn-soft p-4 text-warn">
-          <p>De back-up bevat {globalStats(pending).learned} geleerde onderdelen. Je hebt er nu {globalStats(state).learned}. Terugzetten vervangt je huidige voortgang.</p>
+          <p>De back-up bevat {globalStats(pending).learned} geleerde woorden en zinnen. Nu heb je er {globalStats(state).learned}. Terugzetten vervangt je huidige voortgang.</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <TactileButton className="btn-primary" onClick={restore}>Vervang mijn voortgang</TactileButton>
+            <TactileButton className="btn-primary" onClick={restore}>Ja, zet terug</TactileButton>
             <TactileButton className="btn-plain text-ink" onClick={() => setPending(null)}>Annuleren</TactileButton>
           </div>
         </div>
@@ -140,7 +145,7 @@ export default function StatusScreen() {
   const stats = globalStats(state);
   return (
     <>
-      <h1 className="text-3xl font-semibold sm:text-4xl">Voortgang, opslag en app-status</h1>
+      <h1 className="text-3xl font-semibold sm:text-4xl">Voortgang</h1>
       <dl className="mt-5 grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
         {[['Geleerd', stats.learned], ['Beheerst', stats.mastered], ['Struikelblokken', stats.struggles], ['Nu herhalen', stats.due]].map(([name, n]) => (
           <div key={name} className="panel flex flex-col-reverse px-2 py-4"><dt className="text-sm text-muted">{name}</dt><dd className="font-display text-3xl font-semibold tabular-nums">{n}</dd></div>

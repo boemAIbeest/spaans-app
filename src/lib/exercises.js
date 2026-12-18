@@ -266,7 +266,7 @@ function hintsFor(ex, { source, raw }) {
   if (!ex.promptNl && ex.options?.[0].lang !== 'nl') hints.push({ label: 'Vertaling', text: ex.explanation.nl });
   if (ex.options?.[0].lang === 'nl') {
     if (!ex.promptEs) hints.push({ label: 'Spaanse tekst', text: ex.explanation.es });
-    if (source === 'flashcard' && raw.hint) hints.push({ label: 'Tip', text: raw.hint });
+    if (source === 'flashcard' && raw.hint) hints.push({ label: 'Uitleg', text: raw.hint });
     if (source === 'word' && raw.exampleEs) hints.push({ label: 'Voorbeeldzin', text: raw.exampleEs });
   }
   if (ex.mode === 'tiles') hints.push({ label: 'Eerste blokje', text: ex.tiles.find((t) => t.id === ex.solution[0]).text });
@@ -290,9 +290,9 @@ export function checkExercise(exercise, answer) {
     const match = exercise.accepted.find((a) => same(a, given));
     if (match) return { verdict: 'correct', given, expected: match, diff: diffWords(match, given), message: 'Helemaal goed!' };
     const almost = oneSwap(ids, exercise.solution);
-    return { verdict: almost ? 'almost' : 'wrong', given, expected: exercise.target, diff: diffWords(exercise.target, given), message: almost ? 'Bijna goed. Twee blokjes staan nog verkeerd om.' : 'Nog niet goed.' };
+    return { verdict: almost ? 'almost' : 'wrong', given, expected: exercise.target, diff: diffWords(exercise.target, given), message: almost ? 'Bijna goed. Twee blokjes staan nog verkeerd om.' : 'Nog niet goed. Kijk goed naar het antwoord.' };
   }
   const text = (id) => exercise.options.find((o) => o.id === id)?.text ?? '';
   const correct = answer === exercise.correctId;
-  return { verdict: correct ? 'correct' : 'wrong', given: text(answer), expected: text(exercise.correctId), diff: [], message: correct ? 'Helemaal goed!' : 'Nog niet goed.' };
+  return { verdict: correct ? 'correct' : 'wrong', given: text(answer), expected: text(exercise.correctId), diff: [], message: correct ? 'Helemaal goed!' : 'Nog niet goed. Kijk goed naar het antwoord.' };
 }

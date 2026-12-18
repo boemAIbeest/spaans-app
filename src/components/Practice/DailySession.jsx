@@ -34,7 +34,7 @@ function Loaded({ modules, index, micro }) {
       </div>
     );
   return (
-    <PracticeRun key={round.n} label={micro ? 'Struikelblokken oefenen' : 'Dagelijkse sessie'} tasks={round.tasks} modules={modules} titleOf={titleOf} closeHref="#/beginner">
+    <PracticeRun key={round.n} label={micro ? 'Struikelblokken oefenen' : 'Dagelijkse training'} tasks={round.tasks} modules={modules} titleOf={titleOf} closeHref="#/beginner">
       {({ total, missed }) => (
         <SessionDone score={total ? (total - missed.length) / total : 1} actions={<><Home /><TactileButton className="btn-plain min-h-14" onClick={again}>{micro ? 'Oefen nog een keer' : 'Kijk of er nog meer is'}</TactileButton></>}>
           <p>Je hebt {total} {total === 1 ? 'oefening' : 'oefeningen'} afgerond{missed.length ? `, waarvan ${missed.length} na extra herhaling.` : ', allemaal zonder fouten.'}</p>

@@ -133,7 +133,7 @@ const GRAMMAR = { ending: 'Nog niet goed. Let op de uitgang.', verb: 'Nog niet g
 const NEAR = {
   article: 'Bijna goed. Kijk nog eens naar het lidwoord.',
   pronoun: 'Bijna goed. Kijk nog eens naar het voornaamwoord.',
-  typo: 'Bijna goed. Er zit nog een typefout in.',
+  typo: 'Bijna goed. Er zit nog een tikfout in.',
 };
 
 /**
@@ -148,7 +148,7 @@ export function checkTyped(input, accepted, nl = null) {
     const words = d.filter((x) => x.status === 'accent').map((x) => `${x.expected.toLowerCase()}, niet ${x.text.toLowerCase()}`);
     return result('accent', expected, `Goed! Let op het accent: ${words.join('; ')}.`, d);
   };
-  if (!given) return result('wrong', accepted[0], 'Nog niet goed.');
+  if (!given) return result('wrong', accepted[0], 'Nog niet goed. Kijk goed naar het antwoord.');
 
   const exact = accepted.find((a) => normalise(a) === given);
   if (exact) return result('correct', exact, 'Helemaal goed!');
@@ -166,5 +166,5 @@ export function checkTyped(input, accepted, nl = null) {
   const misses = (o) => o.diff.filter((d) => !['ok', 'accent'].includes(d.status)).length;
   const best = options.reduce((x, y) => (misses(y) < misses(x) ? y : x));
   const near = nearMiss(best.diff);
-  return NEAR[near] ? result('almost', best.a, NEAR[near], best.diff) : result('wrong', best.a, GRAMMAR[near] ?? 'Nog niet goed.', best.diff);
+  return NEAR[near] ? result('almost', best.a, NEAR[near], best.diff) : result('wrong', best.a, GRAMMAR[near] ?? 'Nog niet goed. Kijk goed naar het antwoord.', best.diff);
 }

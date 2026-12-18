@@ -79,7 +79,7 @@ export function RecorderPanel({ rec }) {
         <div className="flex flex-wrap items-center gap-3">
           {status === 'idle' && (
             <TactileButton className="btn-primary min-h-16 w-full text-lg" onClick={rec.start}>
-              <Mic className="size-5" aria-hidden /> Neem op <Key>M</Key>
+              <Mic className="size-5" aria-hidden /> Opnemen <Key>M</Key>
             </TactileButton>
           )}
           {status === 'requesting' && (
@@ -122,7 +122,7 @@ export function RecorderPanel({ rec }) {
           <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /> {error}
         </p>
       )}
-      <p className="mt-2 text-xs text-muted">Je opname blijft op je telefoon, en verdwijnt als je verdergaat.</p>
+      <p className="mt-2 text-xs text-muted">Je opname blijft op dit apparaat en wordt gewist zodra je verdergaat.</p>
     </div>
   );
 }
@@ -164,7 +164,7 @@ export function WordFeedback({ result, input, spoken }) {
           <span key={i}>{i > 0 && ' '}<span className={WORD_STYLE[w.status]}>{w.word}{w.status !== 'ok' && <span lang="nl" className="sr-only"> ({w.status === 'missing' ? 'niet gehoord' : `je zei ${w.heard}`})</span>}</span></span>
         ))}
       </p>
-      <p className="text-sm text-muted">{spoken ? 'Verstaan' : 'Jouw zin'}: <span lang="es" className="font-semibold text-ink">{input}</span></p>
+      <p className="text-sm text-muted">{spoken ? 'Zo heb ik je verstaan' : 'Jouw zin'}: <span lang="es" className="font-semibold text-ink">{input}</span></p>
       {score < 100 && (
         <div className="text-sm text-muted">
           <p aria-hidden><span className={WORD_STYLE.ok}>goed</span>, <span className={WORD_STYLE.different}>anders</span>, <span className={WORD_STYLE.missing}>gemist</span></p>

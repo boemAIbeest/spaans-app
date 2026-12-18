@@ -17,7 +17,7 @@ export default function AppNotices({ practising }) {
       {pwa.updateReady ? (
         <div className="flex items-center gap-3">
           <p className="flex-1 font-semibold">Er is een nieuwe versie.</p>
-          <TactileButton className="btn-primary" onClick={pwa.update}><RefreshCw className="size-5" aria-hidden /> Vernieuwen</TactileButton>
+          <TactileButton className="btn-plain" onClick={pwa.update}><RefreshCw className="size-5" aria-hidden /> Vernieuwen</TactileButton>
         </div>
       ) : (
         <>
@@ -28,7 +28,7 @@ export default function AppNotices({ practising }) {
             </div>
             <TactileButton className="btn btn-icon -mt-2 -mr-2" aria-label="Verberg deze melding" onClick={pwa.dismiss}><X className="size-5" aria-hidden /></TactileButton>
           </div>
-          {pwa.canPrompt && <TactileButton className="btn-primary mt-3 w-full" onClick={pwa.install}><Download className="size-5" aria-hidden /> Installeren</TactileButton>}
+          {pwa.canPrompt && <TactileButton className="btn-plain mt-3 w-full" onClick={pwa.install}><Download className="size-5" aria-hidden /> Installeren</TactileButton>}
         </>
       )}
     </aside>

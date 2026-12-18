@@ -16,11 +16,11 @@ import { useProgress } from '../../hooks/useProgress.js';
 
 const TABS = [
   { id: 'woorden', label: 'Woordenlijst', short: 'Woorden', icon: BookOpen, View: WordListView },
-  { id: 'kaarten', label: 'Flipcards', short: 'Kaarten', icon: Layers, View: FlashcardDeck },
+  { id: 'kaarten', label: 'Flitskaarten', short: 'Kaarten', icon: Layers, View: FlashcardDeck },
   { id: 'zinnen', label: 'Volledige zinnen', short: 'Zinnen', icon: Headphones, View: SentenceTrainer },
-  { id: 'dialogen', label: 'Dialogen & Context', short: 'Dialoog', icon: MessagesSquare, View: DialogueTrainer },
-  { id: 'spreken', label: 'Actief Produceren & Spreken', short: 'Spreken', icon: Mic, View: ProductionTrainer },
-  { id: 'quiz', label: 'Quiz / Mix', short: 'Quiz', icon: ListChecks, View: QuizMix },
+  { id: 'dialogen', label: 'Dialogen', short: 'Dialoog', icon: MessagesSquare, View: DialogueTrainer },
+  { id: 'spreken', label: 'Actief spreken', short: 'Spreken', icon: Mic, View: ProductionTrainer },
+  { id: 'quiz', label: 'Quiz', short: 'Quiz', icon: ListChecks, View: QuizMix },
 ];
 
 /** Eenvoudige opmaak voor grammarSummary: **kop**, '- ' voor een opsomming en lege regels als scheiding. */

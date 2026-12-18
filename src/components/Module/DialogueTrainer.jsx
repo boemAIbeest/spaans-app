@@ -155,7 +155,7 @@ function Turn({ line, ms, onHold, onDone }) {
             <span className="w-10 text-right tabular-nums text-muted" aria-hidden>{Math.ceil(left / 1000)} s</span>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
-            <TactileButton className="btn-primary min-h-14" onClick={speakNow}><Mic className="size-5" aria-hidden /> {{ speak: 'Praat en controleer', record: 'Neem op' }[mode] ?? 'Typ je regel'}</TactileButton>
+            <TactileButton className="btn-primary min-h-14" onClick={speakNow}><Mic className="size-5" aria-hidden /> {{ speak: 'Spreek en laat controleren', record: 'Opnemen' }[mode] ?? 'Typ je regel'}</TactileButton>
             <TactileButton className="btn-plain min-h-14" onClick={onDone}><Check className="size-5" aria-hidden /> Klaar met spreken</TactileButton>
           </div>
         </>
@@ -194,8 +194,8 @@ function Questions({ questions, answers, onAnswer, intro }) {
                   let style = 'border-line hover:bg-sunken';
                   let label = null;
                   if (picked !== undefined) {
-                    if (right) { style = 'border-good bg-good-soft text-good'; label = mine ? 'Juist' : 'Het goede antwoord'; }
-                    else if (mine) { style = 'border-bad bg-bad-soft text-bad'; label = 'Niet juist'; }
+                    if (right) { style = 'border-good bg-good-soft text-good'; label = mine ? 'Goed' : 'Dit is het goede antwoord'; }
+                    else if (mine) { style = 'border-bad bg-bad-soft text-bad'; label = 'Nog niet goed'; }
                     else style = 'border-line text-muted';
                   }
                   return (
@@ -228,7 +228,7 @@ function LineDetail({ line, onPlay, onSlow }) {
         <TactileButton className="btn-plain" onClick={onSlow}><Volume2 className="size-5" aria-hidden /> Langzaam (0,7×)</TactileButton>
       </div>
       <dl className="space-y-2">
-        {line.literalNl && <div><dt className="text-sm text-muted">Woord voor woord</dt><dd>{line.literalNl}</dd></div>}
+        {line.literalNl && <div><dt className="text-sm text-muted">Letterlijk, woord voor woord</dt><dd>{line.literalNl}</dd></div>}
         {line.grammarNote && <div><dt className="text-sm text-muted">Let op</dt><dd>{line.grammarNote}</dd></div>}
       </dl>
     </div>

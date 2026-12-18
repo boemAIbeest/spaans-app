@@ -150,7 +150,7 @@ export default function ExercisePlayer({ exercise, run, onResult, onContinue, ch
           <div className="mt-4 flex flex-col items-start gap-2">
             {exercise.hints.map((h, i) => (hints.includes(i)
               ? <p key={h.label} className="enter rounded-2xl bg-sunken px-4 py-3"><span className="font-semibold">{h.label}: </span>{h.text}</p>
-              : <TactileButton key={h.label} className="btn -ml-3 px-3 text-accent hover:bg-sunken" onClick={() => openHint(i)}><Lightbulb className="size-5" aria-hidden /> Hint: {h.label}</TactileButton>))}
+              : <TactileButton key={h.label} className="btn -ml-3 px-3 text-accent hover:bg-sunken" onClick={() => openHint(i)}><Lightbulb className="size-5" aria-hidden /> Tip: {h.label}</TactileButton>))}
           </div>
         )}
       </motion.div>
@@ -160,7 +160,7 @@ export default function ExercisePlayer({ exercise, run, onResult, onContinue, ch
           <div className="mx-auto flex max-w-2xl gap-3 bg-linear-to-t from-bg from-80% to-transparent px-4 pt-5 pb-[calc(env(safe-area-inset-bottom)+1rem)] sm:px-0">
             {mode === 'tiles' && answer.length > 0
               ? <TactileButton className="btn-plain min-h-14 shrink-0 px-4" onClick={() => setAnswer([])}><RotateCcw className="size-5" aria-hidden /> Wissen</TactileButton>
-              : !copy && <TactileButton className="btn-plain min-h-14 shrink-0 px-4" onClick={giveUp}>Weet ik niet</TactileButton>}
+              : !copy && <TactileButton className="btn-plain min-h-14 shrink-0 px-4" onClick={giveUp}>Ik weet het niet</TactileButton>}
             <TactileButton className="btn-primary min-h-14 flex-1 text-lg" disabled={empty} onMouseDown={(e) => e.preventDefault()} onClick={check}>Controleer <Key>Enter</Key></TactileButton>
           </div>
         </ShellFooter>
