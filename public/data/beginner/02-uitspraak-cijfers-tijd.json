@@ -3,7 +3,7 @@
   "moduleId": "beg-02",
   "title": "Uitspraak, Cijfers & Tijd",
   "description": "Je leest Spaanse woorden hardop, telt, vraagt hoe laat het is en spreekt een dag af.",
-  "grammarSummary": "**Uitspraak in het kort**\nSpaans spreek je bijna altijd uit zoals je het schrijft.\n- h: hoor je nooit (hola, hora)\n- j, en g voor e of i: harde g (jueves, gente)\n- ll: ongeveer als j (calle)\n- ñ: nj (año)\n- z, en c voor e of i: in Spanje als de Engelse th (diez, cinco)\n- qu: k (quince)\n- v en b klinken hetzelfde\n- rr, en r aan het begin: rollend (reloj)\n\n**Klemtoon**\nEindigt een woord op een klinker, n of s? Dan ligt de klemtoon op de voorlaatste lettergreep: seMAna. Anders op de laatste: reLOJ. Een accent wijst een uitzondering aan: MIÉRcoles.\n\n**Hoe laat is het?**\nAlleen bij één uur gebruik je es, daarna altijd son.\n- Es la una. (1 uur)\n- Son las dos y cuarto. (kwart over 2)\n- Son las dos y media. (half 3!)\n- Son las tres menos diez. (10 voor 3)\nHet Spaans telt het halve uur bij het vorige uur op. 'Las dos y media' is dus 2.30 uur.\n\n**Om hoe laat en op welke dag?**\nEen tijdstip krijgt a: a las ocho. Een dag krijgt el: el lunes = (op) maandag, los lunes = elke maandag.",
+  "grammarSummary": "**Uitspraak in het kort**\nSpaans spreek je bijna altijd uit zoals je het schrijft.\n- h: hoor je nooit (hola, hora), maar ch klinkt als tsj (noche)\n- j, en g voor e of i: harde g (jueves, gente)\n- ll: ongeveer als j (calle)\n- ñ: nj (año)\n- z, en c voor e of i: in Spanje als de Engelse th (diez, cinco)\n- u: als onze oe (uno, jueves)\n- qu: k, de u hoor je niet (quince)\n- v en b klinken hetzelfde\n- rr, en r aan het begin: rollend (reloj)\n\n**Klemtoon**\nEindigt een woord op een klinker, n of s? Dan ligt de klemtoon op de voorlaatste lettergreep: seMAna. Anders op de laatste: reLOJ. Een accent wijst een uitzondering aan: MIÉRcoles.\n\n**Hoe laat is het?**\nAlleen bij één uur gebruik je es, daarna altijd son.\n- Es la una. (1 uur)\n- Son las dos y cuarto. (kwart over 2)\n- Son las dos y media. (half 3!)\n- Son las tres menos diez. (10 voor 3)\nHet Spaans telt het halve uur bij het vorige uur op. 'Las dos y media' is dus 2.30 uur.\n\n**Om hoe laat en op welke dag?**\nEen tijdstip krijgt a: a las ocho. Een dag krijgt el: el lunes = (op) maandag, los lunes = elke maandag.",
   "words": [
     {
       "id": "beg-02-w-001",
@@ -27,7 +27,7 @@
       "exampleNl": "twee dagen",
       "note": "Kort uitspreken, met een scherpe s.",
       "audio": "/audio/beginner/words/beg-02-w-002.mp3",
-      "voiceId": "es-m-mateo"
+      "voiceId": "es-m-diego"
     },
     {
       "id": "beg-02-w-003",
@@ -73,7 +73,7 @@
       "gender": null,
       "exampleEs": "seis meses",
       "exampleNl": "zes maanden",
-      "note": "Klinkt als 'sees' met een i-klank erin. Verwar het niet met siete.",
+      "note": "Klinkt als 'sejs', één lettergreep. Verwar het niet met siete.",
       "audio": "/audio/beginner/words/beg-02-w-006.mp3",
       "voiceId": "es-m-mateo"
     },
@@ -85,7 +85,7 @@
       "gender": null,
       "exampleEs": "siete días",
       "exampleNl": "zeven dagen",
-      "note": "Uitspraak: 'sjè-te', met een duidelijke i-klank vooraan.",
+      "note": "Uitspraak: 'si-è-te', snel achter elkaar. Dus geen 'sj' zoals in sjaal.",
       "audio": "/audio/beginner/words/beg-02-w-007.mp3",
       "voiceId": "es-f-valeria"
     },
@@ -277,7 +277,7 @@
       "gender": "v",
       "exampleEs": "por la tarde",
       "exampleNl": "'s middags",
-      "note": "Als bijwoord betekent tarde 'laat'.",
+      "note": "La tarde duurt in Spanje tot een uur of acht 's avonds. Los woord tarde: 'laat'.",
       "audio": "/audio/beginner/words/beg-02-w-023.mp3",
       "voiceId": "es-f-valeria"
     },
@@ -788,7 +788,6 @@
       },
       "productionPrompt": "Het is 10.15 uur 's ochtends. Zeg hoe laat het is.",
       "acceptedAlternatives": [
-        "Son las diez y cuarto.",
         "Son las diez y quince de la mañana."
       ]
     },
@@ -869,7 +868,6 @@
       ],
       "grammarTip": "Na ser staat een dag zonder lidwoord. Mañana zonder lidwoord betekent 'morgen'.",
       "linkedWordIds": [
-        "beg-02-w-022",
         "beg-02-w-026",
         "beg-02-w-027",
         "beg-02-w-029"
@@ -1005,9 +1003,8 @@
       "audioVariants": {
         "es-f-sofia": "/audio/beginner/sentences/beg-02-s-007__es-f-sofia.mp3"
       },
-      "productionPrompt": "Vraag iemand hoe je zijn of haar naam schrijft.",
+      "productionPrompt": "Vraag een leeftijdgenoot hoe je zijn of haar naam schrijft.",
       "acceptedAlternatives": [
-        "¿Cómo se escribe su nombre?",
         "¿Cómo escribes tu nombre?"
       ]
     },
@@ -1614,7 +1611,7 @@
           "es": "Perfecto. ¿Nos vemos a las ocho?",
           "nl": "Perfect. Zien we elkaar om acht uur?",
           "literalNl": "Perfect. Ons zien-wij op de acht?",
-          "grammarNote": "Nos vemos is we zien elkaar.",
+          "grammarNote": "Nos vemos betekent 'we zien elkaar'.",
           "audio": "/audio/beginner/dialogues/beg-02-d-001-l-06.mp3"
         },
         {

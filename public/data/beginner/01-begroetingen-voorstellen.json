@@ -3,7 +3,7 @@
   "moduleId": "beg-01",
   "title": "Begroetingen & Voorstellen",
   "description": "Je begroet mensen, stelt jezelf voor en vertelt waar je vandaan komt en welke talen je spreekt.",
-  "grammarSummary": "**Persoonlijke voornaamwoorden**\nyo (ik), tú (jij), él / ella / usted (hij / zij / u), nosotros (wij), vosotros (jullie), ellos / ellas / ustedes (zij / u, meervoud).\nIn het Spaans laat je het voornaamwoord meestal weg: de uitgang van het werkwoord zegt al wie het is. 'Soy Ana' is dus compleet.\n\n**Ser (zijn): wie of wat je bent**\n- yo soy\n- tú eres\n- él / ella / usted es\n- nosotros somos\n- vosotros sois\n- ellos / ellas / ustedes son\nGebruik ser voor je naam, herkomst, beroep en eigenschappen.\n\n**Llamarse (heten)**\n- me llamo (ik heet)\n- te llamas (jij heet)\n- se llama (hij, zij heet / u heet)\nLetterlijk zeg je 'ik noem mij'. Daarom staat er altijd me, te of se voor.\n\n**Tú of usted?**\nTú is informeel, usted is beleefd. Bij usted hoort de werkwoordsvorm van hij/zij: ¿Cómo se llama usted?\n\n**Leestekens**\nEen vraag begint met ¿ en een uitroep met ¡.",
+  "grammarSummary": "**Persoonlijke voornaamwoorden**\nyo (ik), tú (jij), él / ella / usted (hij / zij / u), nosotros (wij), vosotros (jullie), ellos / ellas / ustedes (zij / u, meervoud).\nIn het Spaans laat je het voornaamwoord meestal weg: de uitgang van het werkwoord zegt al wie het is. 'Soy Ana' is dus compleet.\n\n**Ser (zijn): wie of wat je bent**\n- yo soy\n- tú eres\n- él / ella / usted es\n- nosotros somos\n- vosotros sois\n- ellos / ellas / ustedes son\nGebruik ser voor je naam, herkomst, beroep en eigenschappen.\n\n**Llamarse (heten)**\n- me llamo (ik heet)\n- te llamas (jij heet)\n- se llama (hij, zij heet / u heet)\nLetterlijk zeg je 'ik noem mij'. Daarom staat er altijd een woordje voor: me, te of se (meervoud: nos, os, se).\n\n**Tú of usted?**\nTú is informeel, usted is beleefd. Bij usted hoort de werkwoordsvorm van hij/zij: ¿Cómo se llama usted?\n\n**Leestekens**\nEen vraag begint met ¿ en een uitroep met ¡.",
   "words": [
     {
       "id": "beg-01-w-001",
@@ -938,7 +938,7 @@
       "audioVariants": {
         "es-f-valeria": "/audio/beginner/sentences/beg-01-s-005__es-f-valeria.mp3"
       },
-      "productionPrompt": "Je heet Lucía. Zeg dat de ontmoeting je aangenaam is en wie je bent.",
+      "productionPrompt": "Je heet Lucía. Zeg 'aangenaam' en vertel wie je bent.",
       "acceptedAlternatives": [
         "Encantada, soy Lucía.",
         "Encantada, me llamo Lucía.",
@@ -986,8 +986,7 @@
       },
       "productionPrompt": "Iemand vraagt hoe het gaat. Zeg dat het heel goed gaat, bedank en vraag het terug.",
       "acceptedAlternatives": [
-        "Estoy muy bien, gracias. ¿Y tú?",
-        "Muy bien, gracias. ¿Y usted?"
+        "Estoy muy bien, gracias. ¿Y tú?"
       ]
     },
     {
@@ -1021,7 +1020,7 @@
           "nl": "Spaans"
         }
       ],
-      "grammarTip": "Talen schrijf je met een kleine letter. Na un poco komt de als er een zelfstandig naamwoord volgt.",
+      "grammarTip": "Talen schrijf je met een kleine letter. Volgt er een zelfstandig naamwoord, dan zet je 'de' na un poco.",
       "linkedWordIds": [
         "beg-01-w-031",
         "beg-01-w-033",
@@ -1227,7 +1226,7 @@
       "id": "beg-01-s-012",
       "es": "Muchas gracias por todo, señor García.",
       "nl": "Heel erg bedankt voor alles, meneer García.",
-      "literalNl": "Vele dankjes voor alles, meneer García.",
+      "literalNl": "Vele bedankjes voor alles, meneer García.",
       "wordBreakdown": [
         {
           "es": "Muchas gracias",
@@ -1472,7 +1471,7 @@
     {
       "id": "beg-01-s-018",
       "es": "¿Qué idiomas hablan ustedes?",
-      "nl": "Welke talen spreken jullie? (beleefd)",
+      "nl": "Welke talen spreekt u? (tegen meerdere mensen)",
       "literalNl": "Welke talen spreken u (meervoud)?",
       "wordBreakdown": [
         {
@@ -1689,7 +1688,7 @@
           "es": "Soy de Valencia. Estoy aquí de vacaciones.",
           "nl": "Ik kom uit Valencia. Ik ben hier op vakantie.",
           "literalNl": "Ik-ben van Valencia. Ik-ben hier van vakantie.",
-          "grammarNote": "Soy voor herkomst, estoy voor waar je nu bent. Op vakantie is de vacaciones.",
+          "grammarNote": "Soy voor herkomst, estoy voor waar je nu bent. 'Op vakantie' is 'de vacaciones'.",
           "audio": "/audio/beginner/dialogues/beg-01-d-001-l-07.mp3"
         },
         {
@@ -1766,7 +1765,7 @@
           "speaker": "A",
           "voiceId": "es-f-valeria",
           "es": "¿Cómo se escribe su apellido?",
-          "nl": "Hoe schrijf je uw achternaam?",
+          "nl": "Hoe schrijft u uw achternaam?",
           "literalNl": "Hoe zich schrijft uw achternaam?",
           "grammarNote": "Su betekent uw, maar ook zijn, haar en hun. De situatie maakt het duidelijk.",
           "audio": "/audio/beginner/dialogues/beg-01-d-002-l-03.mp3"
@@ -1798,7 +1797,7 @@
           "es": "Soy de los Países Bajos, de Utrecht.",
           "nl": "Ik kom uit Nederland, uit Utrecht.",
           "literalNl": "Ik-ben van de Lage Landen, van Utrecht.",
-          "grammarNote": "Je herhaalt de voor elk deel van het antwoord.",
+          "grammarNote": "Je herhaalt 'de' voor elk deel van het antwoord.",
           "audio": "/audio/beginner/dialogues/beg-01-d-002-l-06.mp3"
         },
         {

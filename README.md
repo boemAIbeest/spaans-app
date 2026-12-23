@@ -41,8 +41,11 @@ Met Kokoro op deze computer gaat stap 2 automatisch, per module:
 
 ```
 npm run export-voice-script -- --voices=two
+python scripts/losse_woorden.py beg-02
 python scripts/maak-stemmen.py beg-02
 ```
+
+`losse_woorden.py` maakt per kort woord ruim twintig varianten en kiest de beste op klemtoon en verstaanbaarheid; een regel met `??` moet je zelf naluisteren. Draai delen naast elkaar met `--deel 1/3`. `maak-stemmen.py` doet de zinnen en dialogen en laat ja/nee-vragen aan het eind omhooggaan.
 
 Klinkt één opname niet goed, verwijder dan het mp3-bestand, pas eventueel `scripts/uitspraak.json` aan en herhaal beide regels.
 

@@ -3,3 +3,5 @@ dist
 voiceover-queue.json
 voiceover-queue.csv
 .claude
+luisterpagina.html
+__pycache__
